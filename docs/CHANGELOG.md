@@ -10,7 +10,7 @@ Axiom 改用新的金屬 A 圖示；原本的「同屆」改名為 Axiom communi
 - 導覽、登入回跳、社群頁標題與說明，把「同屆」改成 Axiom community
 - 路徑仍是 `/tongjie`
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
-- 尚未 commit，也尚未推上 GitHub
+- 已 commit，並已推上 GitHub
 
 ---
 
@@ -25,7 +25,7 @@ Axiom 改用新的金屬 A 圖示；原本的「同屆」改名為 Axiom communi
 - 探索頁「書榜前幾名」改跟已售排序
 - 已售數字仍是先前賣家頁紀錄，只作參考
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie/books`
-- 尚未 commit，也尚未推上 GitHub
+- 已 commit，並已推上 GitHub
 
 ---
 
@@ -43,7 +43,7 @@ Axiom 改用新的金屬 A 圖示；原本的「同屆」改名為 Axiom communi
 - 往下捲時隱藏頁首，往回捲再出現
 - 同屆捲軸隱藏，仍可上下滑
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie`
-- 上述改動尚未 commit，也尚未推上 GitHub
+- 已 commit，並已推上 GitHub
 
 ---
 
