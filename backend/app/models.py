@@ -757,6 +757,34 @@ class ArenaSolution(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
 
+class QuizMatch(Base):
+    __tablename__ = "quiz_matches"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    stage: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
+    player_score: Mapped[int] = mapped_column(Integer, default=0)
+    opponent_score: Mapped[int] = mapped_column(Integer, default=0)
+    opponent_name: Mapped[str] = mapped_column(String(40), default="關主")
+    won: Mapped[bool] = mapped_column(Boolean, default=False)
+    answers_json: Mapped[str] = mapped_column(Text, default="[]")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+    user = relationship("User")
+
+
+class FeedbackNote(Base):
+    __tablename__ = "feedback_notes"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    kind: Mapped[str] = mapped_column(String(20), default="意見")
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    page: Mapped[str] = mapped_column(String(160), default="")
+    contact: Mapped[str] = mapped_column(String(120), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+
 class ResourceItem(Base):
     __tablename__ = "resource_items"
 

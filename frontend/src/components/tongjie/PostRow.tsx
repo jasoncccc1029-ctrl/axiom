@@ -6,7 +6,7 @@ import { Bookmark, Check, ChevronRight, Heart, MessageCircle, Send, Star } from 
 import { Avatar } from "@/components/tongjie/Avatar";
 import { BookCover } from "@/components/tongjie/BookCover";
 import { LINE, Tag } from "@/components/tongjie/ui";
-import { ago, POST_KIND_LABEL, type CommunityPost } from "@/lib/community";
+import { ago, type CommunityPost } from "@/lib/community";
 import { reportContent, toggleBookmarkApi } from "@/lib/cohort";
 import { isBookmarked, toggleBookmark } from "@/lib/tongjie-bookmarks";
 import { useAuth } from "@/lib/auth";
@@ -34,8 +34,12 @@ export const PostRow = memo(function PostRow({
   const profileHref = anonymous ? `/tongjie/p/${post.id}` : `/tongjie/u/${post.author_handle || post.author_id}`;
   const meta = anonymous
     ? "匿名"
-    : [post.author_handle ? `@${post.author_handle}` : "", post.author_grade, post.author_city].filter(Boolean).join(" · ");
-  const kindLabel = POST_KIND_LABEL[post.kind];
+    : [post.author_handle || "", post.author_grade, post.author_city].filter(Boolean).join(" · ");
+  const showBoard = Boolean(post.board) && !post.book;
+  const hashtags = post.hashtags || [];
+  const showTags = Boolean(
+    showBoard || post.highlight || post.topic || post.exam_year || post.question_no || hashtags.length
+  );
 
   useEffect(() => {
     setSaved(Boolean(post.bookmarked) || isBookmarked(post.id));
@@ -90,11 +94,10 @@ export const PostRow = memo(function PostRow({
           </p>
         ) : null}
 
-        {post.board || post.highlight || kindLabel || post.topic || (post.hashtags && post.hashtags.length > 0) ? (
+        {showTags ? (
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
-            {kindLabel ? <Tag>{kindLabel}</Tag> : null}
             {post.topic ? <Tag tone="warm">{post.topic}</Tag> : null}
-            {post.board ? (
+            {showBoard ? (
               <Link href={`/tongjie?board=${encodeURIComponent(post.board)}`} className="rounded-full transition active:scale-95">
                 <Tag tone="accent">{post.board}</Tag>
               </Link>
@@ -102,7 +105,7 @@ export const PostRow = memo(function PostRow({
             {post.highlight ? <Tag tone="warm">{post.highlight}</Tag> : null}
             {post.exam_year ? <Tag>{post.exam_year} 年</Tag> : null}
             {post.question_no ? <Tag>第 {post.question_no} 題</Tag> : null}
-            {(post.hashtags || []).map((tag) => (
+            {hashtags.map((tag) => (
               <Link key={tag} href={`/tongjie/discuss?hashtag=${encodeURIComponent(tag)}`} className="rounded-full">
                 <Tag tone="accent">#{tag}</Tag>
               </Link>

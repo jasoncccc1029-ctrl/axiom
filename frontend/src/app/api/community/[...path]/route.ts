@@ -25,6 +25,10 @@ function emptyGet(path: string) {
     return { stage: exam.phase === "before" ? "early" : exam.phase, label, days_left: days, phase: exam.phase, exam };
   }
   if (path === "challenges/today") return { day: examSnapshot().today, items: [], stats: null };
+  if (path === "quiz/lobby") {
+    return { stages: ["國文", "英文", "數學A", "數學B", "社會", "自然", "混合"], note: "Axiom 自編學測練習對戰。", stats: { played: 0, won: 0, best: 0 }, mine: [], recent: [] };
+  }
+  if (path === "feedback") return [];
   if (path === "leaderboard") {
     return { week_start: examSnapshot().today, note: "分數來自本週答對挑戰、發文、回覆與完成計畫，不看模擬考或學測成績。", rows: [] };
   }

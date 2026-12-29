@@ -12,6 +12,7 @@ const LINKS = [
   { href: "/tongjie/exam-talk", label: "考題討論", hint: "年度、科目、題號" },
   { href: "/tongjie/resources", label: "資源交換", hint: "只分享你有權提供的內容" },
   { href: "/tongjie/showcase", label: "學習展示", hint: "真實做過的紀錄" },
+  { href: "/tongjie/quiz", label: "學測對戰", hint: "限時四選一，最後一題翻倍" },
   { href: "/tongjie/challenges", label: "每日挑戰", hint: "自編練習，不是官方試題" },
   { href: "/tongjie/arena", label: "解題擂台", hint: "只公開已確認的解法" },
   { href: "/tongjie/groups", label: "讀書會", hint: "自組讀書小組" },
@@ -24,6 +25,7 @@ const LINKS = [
   { href: "/tongjie/essays", label: "範文", hint: "既有範文頁" },
   { href: "/tongjie/plan", label: "今晚計畫", hint: "既有讀書計畫" },
   { href: "/tongjie/books", label: "書榜", hint: "依蝦皮已售排，可連去購買" },
+  { href: "/tongjie/feedback", label: "意見回饋", hint: "哪裡不好用、想加什麼，都可以寫" },
   { href: "/tongjie/settings", label: "設定", hint: "外觀、帳號與學習工具" },
 ];
 

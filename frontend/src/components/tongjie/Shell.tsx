@@ -47,6 +47,7 @@ const NAV = [
   { href: "/tongjie/resources", label: "資源", icon: FolderOpen },
   { href: "/tongjie/exams", label: "考場", icon: Swords },
   { href: "/tongjie/groups", label: "讀書會", icon: Users },
+  { href: "/tongjie/quiz", label: "對戰", icon: Swords },
   { href: "/tongjie/challenges", label: "挑戰", icon: Target },
   { href: "/tongjie/trending", label: "熱門", icon: Flame },
   { href: "/tongjie/more", label: "更多", icon: LayoutGrid },

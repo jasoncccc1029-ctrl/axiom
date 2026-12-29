@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Search, SearchX, X } from "lucide-react";
-import { BookCover } from "@/components/tongjie/BookCover";
+import { HoldEnlargeBookLink } from "@/components/tongjie/HoldEnlargeBookLink";
 import { PostRow } from "@/components/tongjie/PostRow";
 import { AxiomMark } from "@/components/brand/AxiomMark";
 import { EmptyState, FIELD, GLASS, HeaderCollapseButton, LINE, PostSkeleton, SectionLabel, StickyHeader } from "@/components/tongjie/ui";
@@ -101,8 +101,17 @@ export default function SearchPage() {
               { href: "/tongjie/essays", label: "範文" },
               { href: "/tongjie/exams", label: "考卷" },
               { href: "/tongjie/plan", label: "今晚計畫" },
+              { href: "/tongjie/quiz", label: "學測對戰" },
+              { href: "/tongjie/feedback", label: "意見回饋" },
             ].map((item) => (
-              <Link key={item.href} href={item.href} className={cn("rounded-2xl border px-3.5 py-3 text-[14px] font-medium transition hover:bg-neutral-50 dark:hover:bg-white/[0.04]", LINE)}>
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "tj-metal-shine rounded-2xl border px-3.5 py-3 text-[14px] font-medium transition hover:bg-neutral-50 active:scale-[0.98] dark:hover:bg-white/[0.04]",
+                  LINE
+                )}
+              >
                 {item.label}
               </Link>
             ))}
@@ -114,10 +123,7 @@ export default function SearchPage() {
           <SectionLabel>{searching ? "書" : "書榜前幾名"}</SectionLabel>
           <div className="tj-noscroll flex gap-3.5 overflow-x-auto px-4 pb-1 pt-1">
             {books.slice(0, 8).map((book) => (
-              <Link key={book.id} href={`/tongjie/books/${book.id}`} className="group w-[92px] shrink-0 transition active:scale-95">
-                <BookCover title={book.title} publisher={book.publisher} subject={book.subject} palette={book.palette} cover={book.cover} className="transition duration-200 group-hover:-translate-y-0.5" />
-                <p className="mt-2 line-clamp-2 text-[12.5px] font-medium leading-4">{book.title}</p>
-              </Link>
+              <HoldEnlargeBookLink key={book.id} book={book} />
             ))}
           </div>
         </section>

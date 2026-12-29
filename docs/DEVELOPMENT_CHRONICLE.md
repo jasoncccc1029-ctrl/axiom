@@ -31,5 +31,12 @@ real development process and project history of Axiom.
 9. **同屆介面（2026-12-28）** — Threads 版面、示意標示、書封、捲動時收起頁首、隱藏捲軸；已部屬 Vercel，並於 2026-12-29 推上 GitHub  
 10. **書榜蝦皮排序（2026-12-29）** — 書榜預設依蝦皮已售排，每本書可連到蝦皮購買；已部屬 Vercel，並已推上 GitHub  
 11. **新圖示與 Axiom community（2026-12-29）** — Axiom 改用金屬 A 圖示，同屆改名為 Axiom community；已部屬 Vercel，並已推上 GitHub  
+12. **手機頁首 Axiom community 互動品牌（2026-12-29）** — 手機頁首品牌改成可點選單，含回到頂端、探索、書榜、回 Axiom；尚未部屬 Vercel，已寫入本機 git，尚未推上 GitHub  
+13. **探索頁學習工具金屬掃光（2026-12-29）** — 書榜、範文、考卷、今晚計畫加上金屬閃痕掃過；尚未部屬 Vercel，已寫入本機 git，尚未推上 GitHub  
+14. **探索頁書封停留放大（2026-12-29）** — 書榜前幾名書封滑鼠停留超過 1 秒後放大預覽；尚未部屬 Vercel，已寫入本機 git，尚未推上 GitHub  
+15. **學測對戰與意見回饋（2026-12-29）** — Axiom community 新增學測限時對戰與意見回饋表；尚未部屬 Vercel，已寫入本機 git，尚未推上 GitHub  
+16. **社群帳號拿掉 @（2026-12-29）** — 貼文列與個人頁帳號不再顯示 `@`；尚未部屬 Vercel，已寫入本機 git，尚未推上 GitHub  
+17. **貼文列拿掉重複標籤（2026-12-29）** — 貼文不再重複顯示類型與書卡已有的科目；尚未部屬 Vercel，已寫入本機 git，尚未推上 GitHub  
+18. **首頁載入更多重新設計（2026-12-29）** — 「載入更多」改成顯示剩餘則數的膠囊按鈕；尚未部屬 Vercel，已寫入本機 git，尚未推上 GitHub  
 
-Note: timeline dates follow CHANGELOG / autonomous reports; remote git was compressed (large init + 2026-10-12 follow-up commits). Later 同屆 / Axiom community work was deployed to Vercel first, then pushed to GitHub on 2026-12-29.
+Note: timeline dates follow CHANGELOG / autonomous reports; remote git was compressed (large init + 2026-10-12 follow-up commits). Later 同屆 / Axiom community work was deployed to Vercel first, then pushed to GitHub on 2026-12-29. The 2026-12-29 interactive brand menu, learning-tool shine, book-cover hold preview, quiz battle, feedback form, handle display without `@`, simplified post tags, and redesigned load-more button are committed locally and have not been pushed to GitHub or deployed.

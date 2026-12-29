@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { MessageSquareText, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, LoaderCircle, MessageSquareText, SlidersHorizontal, X } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Composer } from "@/components/tongjie/Composer";
 import { PostRow } from "@/components/tongjie/PostRow";
-import { AxiomMark } from "@/components/brand/AxiomMark";
+import { CommunityBrand } from "@/components/tongjie/CommunityBrand";
 import { Chip, ChipRow, EmptyState, GLASS, LINE, PostSkeleton, StickyHeader, Tabs, ThemeIconButton, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
 import { listThreadPosts, SUBJECTS, toggleLike, type CommunityPost } from "@/lib/community";
@@ -31,12 +31,19 @@ function Feed() {
   const [visible, setVisible] = useState(PAGE_SIZE);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const loadMoreTimer = useRef<number | null>(null);
   const compose = params.get("compose") === "1";
   const board = params.get("board") || "";
   const [filtersOpen, setFiltersOpen] = useState(false);
   const tabLabel = TABS.find((item) => item.id === tab)?.label || "為你";
 
   const load = useCallback(async () => {
+    if (loadMoreTimer.current != null) {
+      window.clearTimeout(loadMoreTimer.current);
+      loadMoreTimer.current = null;
+    }
+    setLoadingMore(false);
     setLoading(true);
     setError(null);
     try {
@@ -51,6 +58,9 @@ function Feed() {
 
   useEffect(() => {
     void load();
+    return () => {
+      if (loadMoreTimer.current != null) window.clearTimeout(loadMoreTimer.current);
+    };
   }, [load]);
 
   async function like(post: CommunityPost) {
@@ -81,10 +91,7 @@ function Feed() {
     <div>
       <StickyHeader className={cn(LINE, GLASS)}>
         <div className="flex items-center gap-3 px-4 py-1.5 md:px-6">
-          <Link href="/tongjie" className="flex items-center gap-2 md:hidden">
-            <AxiomMark size={24} />
-            <span className="text-[16px] font-semibold">Axiom community</span>
-          </Link>
+          <CommunityBrand />
           <h1 className="sr-only">{tabLabel}</h1>
           <Tabs items={TABS} value={tab} onChange={setTab} compact scroll className="hidden min-w-0 flex-1 md:flex" />
           <div className="ml-auto flex items-center">
@@ -155,9 +162,34 @@ function Feed() {
         <PostRow key={post.id} post={post} onLike={like} />
       ))}
       {visible < posts.length ? (
-        <div className="px-4 py-5 text-center">
-          <button type="button" onClick={() => setVisible((count) => count + PAGE_SIZE)} className={btn("soft", "md")}>
-            載入更多
+        <div className="px-4 py-6">
+          <button
+            type="button"
+            disabled={loadingMore}
+            onClick={() => {
+              if (loadingMore) return;
+              setLoadingMore(true);
+              loadMoreTimer.current = window.setTimeout(() => {
+                setVisible((count) => count + PAGE_SIZE);
+                setLoadingMore(false);
+                loadMoreTimer.current = null;
+              }, 280);
+            }}
+            className="tj-load-more group flex w-full items-center gap-3 rounded-2xl px-1 py-1 text-left transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950/15 disabled:cursor-wait dark:focus-visible:ring-white/20"
+          >
+            <span className="h-px flex-1 bg-black/[0.08] dark:bg-white/[0.1]" />
+            <span className="inline-flex h-11 items-center gap-2 rounded-full border border-black/[0.08] bg-white px-4 text-[14px] font-semibold text-neutral-800 shadow-[0_1px_0_rgba(9,11,16,0.03)] transition duration-150 group-hover:-translate-y-0.5 group-hover:border-black/[0.12] group-hover:shadow-[0_10px_24px_rgba(9,11,16,0.08)] group-active:translate-y-0 group-active:scale-[0.98] dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-neutral-100 dark:group-hover:border-white/[0.16]">
+              {loadingMore ? (
+                <LoaderCircle className="h-4 w-4 animate-spin text-neutral-500" strokeWidth={1.9} />
+              ) : (
+                <ChevronDown className="tj-load-more-icon h-4 w-4 text-neutral-500 transition duration-150 group-hover:translate-y-0.5 dark:text-neutral-300" strokeWidth={1.9} />
+              )}
+              <span>{loadingMore ? "載入中" : "載入更多"}</span>
+              <span className="text-[12.5px] font-medium tabular-nums text-neutral-400">
+                還有 {posts.length - visible} 則
+              </span>
+            </span>
+            <span className="h-px flex-1 bg-black/[0.08] dark:bg-white/[0.1]" />
           </button>
         </div>
       ) : null}

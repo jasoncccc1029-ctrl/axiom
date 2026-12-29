@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from datetime import date
 
-from fastapi import APIRouter, Depends, Header, Request, Response
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.auth import require_auth_user, user_from_authorization
-from app.community import cohort, service
+from app.community import cohort, quiz, service
 from app.database import get_db
 from app.guest import provide_user_id
 from app.models import User
@@ -114,6 +114,21 @@ class ArenaCreate(BaseModel):
 
 class ArenaSolutionIn(BaseModel):
     body: str
+
+
+class QuizMatchIn(BaseModel):
+    stage: str
+    player_score: int = Field(ge=0, le=4000)
+    opponent_score: int = Field(ge=0, le=4000)
+    opponent_name: str = "關主"
+    answers: list[dict] = Field(default_factory=list)
+
+
+class FeedbackIn(BaseModel):
+    kind: str = "意見"
+    body: str
+    page: str = ""
+    contact: str = ""
 
 
 class ResourceCreate(BaseModel):
@@ -642,3 +657,58 @@ async def community_intel(
     viewer: User | None = Depends(optional_auth_user),
 ) -> dict:
     return await cohort.intel_with_ai(db, viewer.id if viewer else None)
+
+
+@router.get("/quiz/lobby")
+def community_quiz_lobby(
+    db: Session = Depends(get_db),
+    user_id: int = Depends(provide_user_id),
+) -> dict:
+    return quiz.lobby(db, user_id)
+
+
+@router.post("/quiz/matches")
+def community_quiz_save(
+    body: QuizMatchIn,
+    db: Session = Depends(get_db),
+    user_id: int = Depends(provide_user_id),
+) -> dict:
+    user = db.get(User, user_id)
+    if user is None:
+        raise HTTPException(status_code=401, detail="請先登入")
+    return quiz.save_match(
+        db,
+        user,
+        stage=body.stage,
+        player_score=body.player_score,
+        opponent_score=body.opponent_score,
+        opponent_name=body.opponent_name,
+        answers=body.answers,
+    )
+
+
+@router.get("/feedback")
+def community_feedback_mine(
+    db: Session = Depends(get_db),
+    user_id: int = Depends(provide_user_id),
+) -> list[dict]:
+    return quiz.list_my_feedback(db, user_id)
+
+
+@router.post("/feedback")
+def community_feedback_create(
+    body: FeedbackIn,
+    db: Session = Depends(get_db),
+    user_id: int = Depends(provide_user_id),
+) -> dict:
+    user = db.get(User, user_id)
+    if user is None:
+        raise HTTPException(status_code=401, detail="請先登入")
+    return quiz.submit_feedback(
+        db,
+        user,
+        kind=body.kind,
+        body=body.body,
+        page=body.page,
+        contact=body.contact,
+    )

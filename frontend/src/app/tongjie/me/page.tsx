@@ -73,7 +73,7 @@ export default function MePage() {
               <p className="text-[13px] text-neutral-500">{user.email}</p>
               {handle ? (
                 <Link href={`/tongjie/u/${handle}`} className="mt-1 inline-block text-[13px] text-accent-600 hover:underline">
-                  公開頁 @{handle}
+                  公開頁 {handle}
                 </Link>
               ) : null}
             </div>

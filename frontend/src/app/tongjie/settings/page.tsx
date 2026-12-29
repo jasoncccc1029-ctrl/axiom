@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { BookOpen, FileDown, FileText, ListChecks, LogOut, Moon, Sun } from "lucide-react";
+import { BookOpen, FileDown, FileText, ListChecks, LogOut, MessageSquareText, Moon, Sun, Swords } from "lucide-react";
 import { PageHeader, LINE, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
 import { useTheme } from "@/lib/theme";
@@ -13,6 +13,8 @@ const LINKS = [
   { href: "/tongjie/exams", label: "考卷", hint: "歷屆試題與模擬考", icon: FileDown },
   { href: "/tongjie/plan", label: "今晚計畫", hint: "選科目、加入任務、勾選完成", icon: ListChecks },
   { href: "/tongjie/books", label: "書榜", hint: "依蝦皮已售排，可連去購買", icon: BookOpen },
+  { href: "/tongjie/quiz", label: "學測對戰", hint: "限時四選一，最後一題翻倍", icon: Swords },
+  { href: "/tongjie/feedback", label: "意見回饋", hint: "哪裡不好用、想加什麼，都可以寫", icon: MessageSquareText },
 ];
 
 export default function SettingsPage() {

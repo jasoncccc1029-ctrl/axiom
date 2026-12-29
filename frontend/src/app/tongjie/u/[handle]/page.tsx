@@ -54,7 +54,7 @@ export default function ProfilePage() {
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
       <PageHeader
-        title={`@${params.handle}`}
+        title={params.handle}
         subtitle={profile ? `${profile.post_count} 則貼文` : undefined}
         back={() => (window.history.length > 1 ? router.back() : router.push("/tongjie"))}
       />
@@ -72,7 +72,7 @@ export default function ProfilePage() {
               </span>
             ) : null}
           </h2>
-          <p className="text-[14px] text-neutral-500">@{params.handle}</p>
+          <p className="text-[14px] text-neutral-500">{params.handle}</p>
           {profile?.demo ? (
             <p className="mt-2 text-[13px] leading-6 text-neutral-500">這是示範帳號，不是真實學生。</p>
           ) : null}
