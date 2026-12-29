@@ -31,6 +31,7 @@ import {
 } from "@/lib/api";
 import { History, MessageSquarePlus } from "lucide-react";
 import { TutorStatus, resolveTutorPhase } from "@/components/learning/TutorStatus";
+import { useI18n } from "@/lib/i18n";
 import { cn, learnerNote } from "@/lib/utils";
 import {
   loadBrainPreference,
@@ -61,6 +62,7 @@ function difficultyLabel(value: number): string {
 
 export default function TutorPage() {
   const { push } = useToast();
+  const { t } = useI18n();
   const [materials, setMaterials] = useState<Material[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
@@ -743,15 +745,15 @@ export default function TutorPage() {
                   ? "border-accent-200 bg-accent-50 text-accent-900 dark:border-accent-800 dark:bg-accent-400/15 dark:text-accent-100"
                   : "border-ink-200 bg-white text-ink-600 hover:bg-ink-50 dark:border-white/10 dark:bg-ink-900 dark:text-ink-200 dark:hover:bg-ink-800"
               )}
-              title="對話紀錄"
+              title={t("tutor.history")}
             >
               <History className="h-3.5 w-3.5" />
-              紀錄
+              {t("tutor.history")}
             </button>
             <div className="min-w-0 flex-1">
               {materials.length > 0 ? (
                 <label className="block">
-                  <span className="sr-only">教材</span>
+                  <span className="sr-only">{t("nav.materials")}</span>
                   <select
                     className="w-full max-w-md truncate rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-sm text-ink-900 outline-none ring-accent-400/30 focus:ring-2 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-100"
                     value={selectedId ?? ""}
@@ -766,9 +768,9 @@ export default function TutorPage() {
                 </label>
               ) : (
                 <p className="text-sm text-ink-500">
-                  Axiom 教學
+                  Axiom {t("nav.tutor")}
                   <Link href="/materials" className="ml-2 text-accent-700 hover:underline">
-                    上傳教材
+                    {t("tutor.uploadShort")}
                   </Link>
                 </p>
               )}
@@ -782,10 +784,10 @@ export default function TutorPage() {
               type="button"
               onClick={startNewConversation}
               className="inline-flex items-center gap-1 rounded-btn px-3 py-1.5 text-xs text-ink-500 transition hover:bg-ink-100 hover:text-ink-800 dark:hover:bg-white/[0.06] dark:hover:text-ink-100"
-              title="開始新的對話串"
+              title={t("tutor.newChat")}
             >
               <MessageSquarePlus className="h-3.5 w-3.5" />
-              新對話
+              {t("tutor.newChat")}
             </button>
           </div>
 
@@ -937,12 +939,12 @@ export default function TutorPage() {
                 <p className="text-3xl font-semibold leading-[1.15] tracking-tight text-ink-900 dark:text-ink-50 sm:text-4xl">
                   {focusSubject && focusTopic
                     ? [focusSubject, focusTopic].filter(Boolean).join(" · ")
-                    : "從卡住的那一步開始"}
+                    : t("tutor.start")}
                 </p>
                 <p className="mt-2 max-w-md text-sm leading-6 text-ink-500 dark:text-ink-400">
                   {previewProblem && !practiceStarted
                     ? "按開始練習，或直接提問。"
-                    : "選一個開場，或在下方輸入問題。"}
+                    : t("tutor.startHint")}
                 </p>
                 {!previewProblem ? (
                   <div className="mt-6 flex flex-col gap-2">
@@ -1049,7 +1051,7 @@ export default function TutorPage() {
                       }
                     }
                   }}
-                  placeholder="訊息"
+                  placeholder={t("tutor.message")}
                   rows={2}
                   className="max-h-40 min-h-[52px] w-full resize-none bg-transparent px-3 py-2.5 text-[15px] leading-relaxed text-ink-900 outline-none placeholder:text-ink-400 dark:text-ink-100"
                   disabled={sending || analyzing}
@@ -1059,7 +1061,7 @@ export default function TutorPage() {
                     accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
                     onSelect={(file) => void handlePickImage(file)}
                     disabled={sending || analyzing}
-                    label="附加圖片"
+                    label={t("tutor.attach")}
                     iconOnly
                   />
                   <TeachingModeSelector value={mode} onChange={setMode} disabled={sending} />
@@ -1076,7 +1078,7 @@ export default function TutorPage() {
                     disabled={sending || analyzing || (!message.trim() && !image)}
                     className="btn-primary px-4 py-2 disabled:opacity-40"
                   >
-                    {sending ? "…" : "送出"}
+                    {sending ? "…" : t("tutor.send")}
                   </button>
                 </div>
               </div>

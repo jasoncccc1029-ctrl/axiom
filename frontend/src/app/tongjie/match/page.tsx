@@ -5,11 +5,13 @@ import Link from "next/link";
 import { UserRoundSearch } from "lucide-react";
 import { EmptyState, PageHeader, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { SUBJECTS } from "@/lib/community";
 import { getCohortMe, listMatches, updateCohortMe, type CohortProfile, type MatchPerson } from "@/lib/cohort";
 
 export default function MatchPage() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const [me, setMe] = useState<CohortProfile | null>(null);
   const [rows, setRows] = useState<MatchPerson[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -31,7 +33,7 @@ export default function MatchPage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="讀書配對" subtitle="只有你選擇公開後，別人才看得到科目與時段。" />
+      <PageHeader title={t("more.match")} subtitle={t("page.matchSubtitle")} />
       {!user ? (
         <p className="px-4 py-4 text-[14px] text-neutral-500">
           登入後才能決定要不要公開配對資料。<Link href="/login?next=/tongjie/match" className="ml-2 text-accent-600">登入</Link>

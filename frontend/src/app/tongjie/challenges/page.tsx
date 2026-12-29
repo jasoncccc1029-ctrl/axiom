@@ -5,10 +5,12 @@ import Link from "next/link";
 import { Target } from "lucide-react";
 import { EmptyState, FIELD, PageHeader, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { answerChallenge, getChallengeToday, type ChallengeToday } from "@/lib/cohort";
 
 export default function ChallengesPage() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const [data, setData] = useState<ChallengeToday | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -50,7 +52,7 @@ export default function ChallengesPage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="每日挑戰" subtitle="Axiom 自編練習，不是大考中心試題。" />
+      <PageHeader title={t("more.challenges")} subtitle={t("page.challengesSubtitle")} />
       {data?.stats ? (
         <p className="px-4 py-3 text-[13px] tabular-nums text-neutral-500">
           連續 {data.stats.streak} 天 · 作答 {data.stats.attempted} · 正確 {data.stats.correct}

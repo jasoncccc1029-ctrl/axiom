@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowUp, BookOpen, Compass, House } from "lucide-react";
 import { AxiomMark } from "@/components/brand/AxiomMark";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 function findScrollParent(node: HTMLElement | null) {
@@ -16,13 +17,13 @@ function findScrollParent(node: HTMLElement | null) {
   return null;
 }
 
-const ACTIONS = [
-  { href: "/tongjie/search", label: "探索", icon: Compass },
-  { href: "/tongjie/books", label: "書榜", icon: BookOpen },
-  { href: "/", label: "回 Axiom", icon: House },
-] as const;
-
 export function CommunityBrand({ className }: { className?: string }) {
+  const { t } = useI18n();
+  const actions = [
+    { href: "/tongjie/search", label: t("nav.explore"), icon: Compass },
+    { href: "/tongjie/books", label: t("nav.books"), icon: BookOpen },
+    { href: "/", label: t("community.backToAxiom"), icon: House },
+  ];
   const menuId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -58,7 +59,7 @@ export function CommunityBrand({ className }: { className?: string }) {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={menuId}
-        aria-label="Axiom community 選單"
+        aria-label={t("community.menu")}
         onClick={() => setOpen((value) => !value)}
         onPointerDown={() => setPressed(true)}
         onPointerUp={() => setPressed(false)}
@@ -102,9 +103,9 @@ export function CommunityBrand({ className }: { className?: string }) {
             className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13.5px] text-neutral-800 transition hover:bg-neutral-100 active:scale-[0.98] dark:text-neutral-100 dark:hover:bg-white/[0.06]"
           >
             <ArrowUp className="h-4 w-4 text-neutral-500" strokeWidth={1.8} />
-            回到頂端
+            {t("community.backToTop")}
           </button>
-          {ACTIONS.map((item) => {
+          {actions.map((item) => {
             const Icon = item.icon;
             return (
               <Link

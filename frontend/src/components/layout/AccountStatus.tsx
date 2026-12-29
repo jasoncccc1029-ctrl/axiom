@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth";
 import { getAiUsage, type AiUsageStatus } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 let sharedUsage: AiUsageStatus | null = null;
@@ -62,10 +63,11 @@ export function AccountStatus({
   className?: string;
 }) {
   const { user, loading } = useAuth();
+  const { t } = useI18n();
   const quota = useAiQuota();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  const name = !mounted || loading ? "訪客" : user?.name || "訪客";
+  const name = !mounted || loading ? t("common.guest") : user?.name || t("common.guest");
   const shownQuota = mounted ? quota : null;
   const title = shownQuota ? `${name} · AI ${shownQuota}` : name;
 
@@ -90,7 +92,7 @@ export function AccountStatus({
               href="/login"
               className="text-accent-700 hover:underline dark:text-accent-300"
             >
-              登入
+              {t("common.login")}
             </Link>
           </>
         )}
@@ -107,7 +109,7 @@ export function AccountStatus({
         )}
         title={title}
       >
-        {shownQuota ?? (mounted && user ? "已登入" : "訪客")}
+        {shownQuota ?? (mounted && user ? t("account.signedIn") : t("common.guest"))}
       </p>
     );
   }

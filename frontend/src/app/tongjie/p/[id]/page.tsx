@@ -8,6 +8,7 @@ import { Avatar } from "@/components/tongjie/Avatar";
 import { PostRow } from "@/components/tongjie/PostRow";
 import { Button, EmptyState, FIELD, GLASS, LINE, PageHeader, PostSkeleton, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { ago, commentOnPost, getPost, toggleLike, type CommunityPostDetail } from "@/lib/community";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +16,7 @@ export default function ThreadPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const { user } = useAuth();
+  const { t } = useI18n();
   const [post, setPost] = useState<CommunityPostDetail | null>(null);
   const [body, setBody] = useState("");
   const [parentId, setParentId] = useState<number | null>(null);
@@ -56,7 +58,7 @@ export default function ThreadPage() {
   if (!post && !error) {
     return (
       <div className="flex min-h-0 flex-1 flex-col">
-        <PageHeader title="討論串" back="/tongjie" />
+        <PageHeader title={t("page.thread")} back="/tongjie" />
         <div className="min-h-0 flex-1 overflow-y-auto">
           <PostSkeleton count={2} />
           <p className="sr-only">載入這則…</p>
@@ -67,7 +69,7 @@ export default function ThreadPage() {
   if (!post) {
     return (
       <div className="flex min-h-0 flex-1 flex-col">
-        <PageHeader title="討論串" back="/tongjie" />
+        <PageHeader title={t("page.thread")} back="/tongjie" />
         <EmptyState
           icon={MessagesSquare}
           title="找不到這則貼文"
@@ -84,7 +86,7 @@ export default function ThreadPage() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <PageHeader title="討論串" subtitle={post.comment_count > 0 ? `${post.comment_count} 則回覆` : undefined} back="/tongjie" />
+      <PageHeader title={t("page.thread")} subtitle={post.comment_count > 0 ? t("page.replies", { count: post.comment_count }) : undefined} back="/tongjie" />
       <div className="min-h-0 flex-1 overflow-y-auto">
         <PostRow post={post} onLike={() => void like()} linked={false} detail />
         <div className={cn("flex items-center justify-between border-b bg-neutral-50/70 px-4 py-2.5 dark:bg-white/[0.02]", LINE)}>

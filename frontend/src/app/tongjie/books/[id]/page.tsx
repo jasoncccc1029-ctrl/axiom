@@ -8,6 +8,7 @@ import { BookCover } from "@/components/tongjie/BookCover";
 import { PostRow } from "@/components/tongjie/PostRow";
 import { btn, CARD, EmptyState, FIELD_BOX, LINE, PageHeader, SectionLabel, Tag } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { getBook, listThreadPosts, shopeeBuyUrl, STAGES, toggleLike, voteBook, type Book, type CommunityPost } from "@/lib/community";
 import { listBookReviews, writeBookReview, type BookReview } from "@/lib/cohort";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,7 @@ export default function BookDetailPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const { user } = useAuth();
+  const { t } = useI18n();
   const [book, setBook] = useState<Book | null>(null);
   const [posts, setPosts] = useState<CommunityPost[]>([]);
   const [reviews, setReviews] = useState<BookReview[]>([]);
@@ -62,7 +64,7 @@ export default function BookDetailPage() {
   if (!book && !error) {
     return (
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <PageHeader title="書榜" back="/tongjie/books" />
+        <PageHeader title={t("nav.books")} back="/tongjie/books" />
         <div aria-hidden className="flex gap-4 px-4 py-6">
           <div className="tj-skel aspect-[3/4] w-36 shrink-0 rounded-md" />
           <div className="flex-1 space-y-3">
@@ -79,7 +81,7 @@ export default function BookDetailPage() {
   if (!book) {
     return (
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <PageHeader title="書榜" back="/tongjie/books" />
+        <PageHeader title={t("nav.books")} back="/tongjie/books" />
         <EmptyState
           icon={BookX}
           title="找不到這本書"

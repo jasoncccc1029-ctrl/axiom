@@ -7,6 +7,7 @@ import { Avatar } from "@/components/tongjie/Avatar";
 import { PostRow } from "@/components/tongjie/PostRow";
 import { EmptyState, LINE, PageHeader, PostSkeleton, Tag } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { getProfile, listThreadPosts, toggleLike, type CommunityPost, type CommunityProfile } from "@/lib/community";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +15,7 @@ export default function ProfilePage() {
   const params = useParams<{ handle: string }>();
   const router = useRouter();
   const { user } = useAuth();
+  const { t } = useI18n();
   const [posts, setPosts] = useState<CommunityPost[]>([]);
   const [profile, setProfile] = useState<CommunityProfile | null>(null);
   const [missing, setMissing] = useState(false);
@@ -55,7 +57,7 @@ export default function ProfilePage() {
     <div className="min-h-0 flex-1 overflow-y-auto">
       <PageHeader
         title={params.handle}
-        subtitle={profile ? `${profile.post_count} 則貼文` : undefined}
+        subtitle={profile ? t("page.postCount", { count: profile.post_count }) : undefined}
         back={() => (window.history.length > 1 ? router.back() : router.push("/tongjie"))}
       />
       <section className={cn("border-b", LINE)}>

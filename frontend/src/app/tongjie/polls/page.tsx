@@ -5,10 +5,12 @@ import Link from "next/link";
 import { Vote } from "lucide-react";
 import { EmptyState, FIELD_BOX, PageHeader, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { createPoll, listPolls, votePoll, type Poll } from "@/lib/cohort";
 
 export default function PollsPage() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const [rows, setRows] = useState<Poll[]>([]);
   const [question, setQuestion] = useState("");
   const [options, setOptions] = useState("英文\n數學A");
@@ -40,7 +42,7 @@ export default function PollsPage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="投票" subtitle="一人一票，結果只統計真實投票。" />
+      <PageHeader title={t("more.polls")} subtitle={t("page.pollsSubtitle")} />
       {user ? (
         <form onSubmit={(e) => void submit(e)} className="space-y-2 border-b border-black/[0.08] px-4 py-4 dark:border-white/[0.1]">
           <input value={question} onChange={(e) => setQuestion(e.target.value)} placeholder="投票題目" className={FIELD_BOX} />

@@ -6,7 +6,6 @@ import {
   BookOpen,
   Brain,
   ClipboardCheck,
-  GraduationCap,
   LayoutDashboard,
   LogIn,
   LogOut,
@@ -14,6 +13,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Search,
+  Settings,
   Sparkles,
   TrendingUp,
   X,
@@ -25,30 +25,31 @@ import { AccountStatus } from "@/components/layout/AccountStatus";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { openCommandPalette } from "@/components/layout/CommandPalette";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 
 const STORAGE_KEY = "axiom-sidebar-collapsed";
 
 type NavItem = {
   href: string;
   label: string;
-  icon: typeof LayoutDashboard;
+  icon?: typeof LayoutDashboard;
+  mark?: boolean;
   badge?: string;
 };
-
-const learnNav: NavItem[] = [
-  { href: "/home", label: "總覽", icon: LayoutDashboard },
-  { href: "/tutor", label: "教學", icon: Sparkles },
-  { href: "/solver", label: "解題", icon: Brain },
-  { href: "/materials", label: "教材", icon: BookOpen },
-  { href: "/progress", label: "進度", icon: TrendingUp },
-  { href: "/evaluation", label: "試驗", icon: ClipboardCheck },
-];
-
-const communityNav: NavItem[] = [{ href: "/tongjie", label: "Axiom community", icon: GraduationCap, badge: "116" }];
 
 export function Sidebar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
+  const { t } = useI18n();
+  const learnNav: NavItem[] = [
+    { href: "/home", label: t("nav.overview"), icon: LayoutDashboard },
+    { href: "/tutor", label: t("nav.tutor"), icon: Sparkles },
+    { href: "/solver", label: t("nav.solver"), icon: Brain },
+    { href: "/materials", label: t("nav.materials"), icon: BookOpen },
+    { href: "/progress", label: t("nav.progress"), icon: TrendingUp },
+    { href: "/evaluation", label: t("nav.evaluation"), icon: ClipboardCheck },
+  ];
+  const communityNav: NavItem[] = [{ href: "/tongjie", label: t("nav.community"), mark: true, badge: "116" }];
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [ready, setReady] = useState(false);
@@ -107,10 +108,20 @@ export function Sidebar() {
           {active && !compact ? (
             <span aria-hidden className="absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-full bg-accent-500" />
           ) : null}
-          <Icon
-            className={cn("h-[18px] w-[18px] shrink-0", active ? "" : "opacity-70")}
-            strokeWidth={active ? 2.1 : 1.75}
-          />
+          {item.mark ? (
+            <AxiomMark
+              size={20}
+              className={cn(
+                "rounded-[6px] ring-1 ring-ink-950/15 dark:ring-white/25",
+                active && featured ? "ring-white/55 dark:ring-ink-950/25" : ""
+              )}
+            />
+          ) : Icon ? (
+            <Icon
+              className={cn("h-[18px] w-[18px] shrink-0", active ? "" : "opacity-70")}
+              strokeWidth={active ? 2.1 : 1.75}
+            />
+          ) : null}
           {!compact ? (
             <span className="flex min-w-0 flex-1 items-center justify-between gap-2">
               <span className="whitespace-nowrap">{item.label}</span>
@@ -153,7 +164,7 @@ export function Sidebar() {
           type="button"
           onClick={() => openCommandPalette()}
           className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-btn text-ink-500 hover:bg-ink-100 dark:hover:bg-white/[0.06]"
-          aria-label="開啟指令列"
+          aria-label={t("nav.openCommand")}
         >
           <Search className="h-4 w-4" />
         </button>
@@ -191,12 +202,12 @@ export function Sidebar() {
             "mb-3 flex items-center rounded-btn border border-ink-200/80 text-[12.5px] text-ink-500 hover:bg-ink-50 dark:border-white/10 dark:hover:bg-white/[0.04]",
             collapsed ? "justify-center py-2" : "gap-2 px-2.5 py-2"
           )}
-          title="指令列 Ctrl+K"
+          title={t("nav.commandHint")}
         >
           <Search className="h-3.5 w-3.5" />
           {!collapsed ? (
             <>
-              <span className="flex-1 text-left">搜尋</span>
+              <span className="flex-1 text-left">{t("common.search")}</span>
               <kbd className="font-mono text-[10px] text-ink-400">Ctrl K</kbd>
             </>
           ) : null}
@@ -206,6 +217,7 @@ export function Sidebar() {
           {navLinks(learnNav, { compact: collapsed })}
           <div className={cn("my-3 h-px bg-ink-100 dark:bg-white/[0.06]", collapsed && "mx-1")} />
           {navLinks(communityNav, { compact: collapsed })}
+          {navLinks([{ href: "/settings", label: t("common.settings"), icon: Settings }], { compact: collapsed })}
         </nav>
 
         <div className={cn("mt-3 flex flex-col gap-1.5", collapsed && "items-stretch")}>
@@ -215,19 +227,19 @@ export function Sidebar() {
             <button
               type="button"
               onClick={() => logout()}
-              title="登出"
+              title={t("common.logout")}
               className={cn(
                 "flex items-center rounded-lg text-sm text-ink-500 hover:bg-ink-100 hover:text-ink-900 dark:hover:bg-ink-800 dark:hover:text-ink-50",
                 collapsed ? "justify-center py-2.5" : "gap-2 px-2.5 py-2"
               )}
             >
               <LogOut className="h-4 w-4 shrink-0" />
-              {!collapsed ? <span className="truncate">登出</span> : null}
+              {!collapsed ? <span className="truncate">{t("common.logout")}</span> : null}
             </button>
           ) : (
             <Link
               href="/login"
-              title="登入"
+              title={t("common.login")}
               className={cn(
                 "flex items-center rounded-lg text-sm text-ink-500 hover:bg-ink-100 hover:text-ink-900 dark:hover:bg-ink-800 dark:hover:text-ink-50",
                 collapsed ? "justify-center py-2.5" : "gap-2 px-2.5 py-2",
@@ -235,7 +247,7 @@ export function Sidebar() {
               )}
             >
               <LogIn className="h-4 w-4 shrink-0" />
-              {!collapsed ? <span>登入</span> : null}
+              {!collapsed ? <span>{t("common.login")}</span> : null}
             </Link>
           )}
           <button
@@ -245,15 +257,15 @@ export function Sidebar() {
               "flex items-center rounded-lg text-ink-400 hover:bg-ink-100 hover:text-ink-700 dark:hover:bg-ink-800",
               collapsed ? "justify-center py-2.5" : "gap-2 px-2.5 py-2 text-xs"
             )}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            title={collapsed ? "展開" : "收合"}
+            aria-label={collapsed ? t("nav.expandSidebar") : t("nav.collapseSidebar")}
+            title={collapsed ? t("common.expand") : t("common.collapse")}
           >
             {collapsed ? (
               <PanelLeftOpen className="h-4 w-4" />
             ) : (
               <PanelLeftClose className="h-4 w-4" />
             )}
-            {!collapsed ? <span>收合</span> : null}
+            {!collapsed ? <span>{t("common.collapse")}</span> : null}
           </button>
         </div>
       </aside>
@@ -290,6 +302,7 @@ export function Sidebar() {
               {navLinks(learnNav, { onNavigate: () => setMobileOpen(false) })}
               <div className="my-3 h-px bg-ink-100 dark:bg-ink-800" />
               {navLinks(communityNav, { onNavigate: () => setMobileOpen(false) })}
+              {navLinks([{ href: "/settings", label: t("common.settings"), icon: Settings }], { onNavigate: () => setMobileOpen(false) })}
             </nav>
             <div className="mt-3 border-t border-ink-100 pt-3 dark:border-ink-800">
               {user ? (
@@ -302,7 +315,7 @@ export function Sidebar() {
                   }}
                 >
                   <LogOut className="h-4 w-4" />
-                  登出
+                  {t("common.logout")}
                 </button>
               ) : (
                 <Link
@@ -311,7 +324,7 @@ export function Sidebar() {
                   onClick={() => setMobileOpen(false)}
                 >
                   <LogIn className="h-4 w-4" />
-                  登入
+                  {t("common.login")}
                 </Link>
               )}
             </div>

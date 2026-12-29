@@ -6,11 +6,13 @@ import { ChevronRight, FileSearch, Search, Shuffle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { btn, Chip, EmptyState, FIELD, LINE, PageHeader, ROW_HOVER, Tag } from "@/components/tongjie/ui";
 import { ESSAYS } from "@/lib/essays";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const FILTERS = ["全部", "知性", "情意"] as const;
 
 export default function EssaysPage() {
+  const { t } = useI18n();
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("全部");
   const [q, setQ] = useState("");
   const router = useRouter();
@@ -27,7 +29,7 @@ export default function EssaysPage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="範文" subtitle={`${ESSAYS.length} 篇原創練習文，附題目和寫法重點。`} />
+      <PageHeader title={t("settings.essays")} subtitle={t("page.essaysSubtitle", { count: ESSAYS.length })} />
       <div className={cn("border-b px-4 pb-3 pt-3", LINE)}>
         <div>
           <div className="relative">

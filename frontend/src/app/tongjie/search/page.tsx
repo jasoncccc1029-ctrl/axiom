@@ -10,6 +10,7 @@ import { EmptyState, FIELD, GLASS, HeaderCollapseButton, LINE, PostSkeleton, Sec
 import { useTongjieChrome } from "@/components/tongjie/chrome";
 import { listBooks, listThreadPosts, toggleLike, topSoldBooks, type Book, type CommunityPost } from "@/lib/community";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 
@@ -19,6 +20,7 @@ export default function SearchPage() {
   const [books, setBooks] = useState<Book[]>([]);
   const [loaded, setLoaded] = useState(false);
   const { user } = useAuth();
+  const { t } = useI18n();
   const router = useRouter();
   const { headerCollapsed } = useTongjieChrome();
 
@@ -56,13 +58,13 @@ export default function SearchPage() {
     <div className="min-h-0 flex-1 overflow-y-auto">
       <StickyHeader className={cn("px-4", headerCollapsed ? "py-2.5" : "py-3", LINE, GLASS)}>
         <div className={cn("flex items-center justify-between", !headerCollapsed && "mb-2")}>
-          <h1 className="text-[19px] font-semibold tracking-tight">探索</h1>
+          <h1 className="text-[19px] font-semibold tracking-tight">{t("nav.explore")}</h1>
           <div className="flex items-center">
             <HeaderCollapseButton />
             <Link
               href="/"
-              aria-label="Axiom 首頁"
-              title="Axiom 首頁"
+              aria-label={t("nav.axiomHome")}
+              title={t("nav.axiomHome")}
               className="flex h-9 w-9 items-center justify-center rounded-full transition duration-150 hover:bg-neutral-100 active:scale-90 dark:hover:bg-white/[0.07] md:hidden"
             >
               <AxiomMark size={22} />
@@ -76,7 +78,7 @@ export default function SearchPage() {
               autoFocus
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="搜科目、書名"
+              placeholder={t("search.placeholder")}
               className={cn(FIELD, "pl-11 pr-10")}
             />
             {q ? (
@@ -99,7 +101,7 @@ export default function SearchPage() {
             {[
               { href: "/tongjie/books", label: "書榜" },
               { href: "/tongjie/essays", label: "範文" },
-              { href: "/tongjie/exams", label: "考卷" },
+              { href: "/tongjie/exams", label: t("nav.examHall") },
               { href: "/tongjie/plan", label: "今晚計畫" },
               { href: "/tongjie/quiz", label: "學測對戰" },
               { href: "/tongjie/feedback", label: "意見回饋" },

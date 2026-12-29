@@ -13,9 +13,11 @@ import {
   updateTask,
   type StudyTask,
 } from "@/lib/community";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export default function TongjiePlanPage() {
+  const { t } = useI18n();
   const [tasks, setTasks] = useState<StudyTask[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -97,8 +99,8 @@ export default function TongjiePlanPage() {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <PageHeader
-        title="今晚"
-        subtitle="先做還沒勾掉的第一件。做完再看下一件。"
+        title={t("page.planTitle")}
+        subtitle={t("page.planTonight")}
         right={
           tasks.length > 0 ? (
             <span className="shrink-0 rounded-full bg-neutral-100 px-2.5 py-1 font-mono text-[12px] tabular-nums text-neutral-600 dark:bg-white/[0.07] dark:text-neutral-300">

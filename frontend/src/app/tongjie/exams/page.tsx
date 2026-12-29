@@ -9,6 +9,7 @@ import practice from "@/lib/practice-exams.json";
 import Link from "next/link";
 import { ScoreLog } from "@/components/tongjie/ScoreLog";
 import { btn, CARD, Chip, ChipRow, EmptyState, FIELD, LINE, PageHeader, ROW_HOVER, Tabs } from "@/components/tongjie/ui";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type PaperFile = { label: string; ext: string; url: string };
@@ -41,6 +42,7 @@ function practiceHaystack(subject: PracticeSubject, paperNo?: number) {
 }
 
 export default function ExamsPage() {
+  const { t } = useI18n();
   const data = papers as Paper[];
   const practiceData = practice as { title: string; note: string; subjects: PracticeSubject[] };
   const [tab, setTab] = useState<(typeof TABS)[number]>("歷屆試題");
@@ -99,7 +101,7 @@ export default function ExamsPage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="考場" subtitle="大考中心歷屆學測試題、自編練習卷，和同學整理的模擬考。">
+      <PageHeader title={t("nav.examHall")} subtitle={t("page.examsSubtitle")}>
         <Tabs items={TAB_ITEMS} value={tab} onChange={setTab} />
         <div className="px-4 pb-3">
           <Link href="/tongjie/exam-talk" className="text-[13px] text-accent-600 hover:underline">

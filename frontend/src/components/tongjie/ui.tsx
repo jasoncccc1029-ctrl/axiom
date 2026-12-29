@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ComponentType, type ReactNode } from "react";
 import { ChevronDown, ChevronLeft, ChevronUp, Moon, Sun } from "lucide-react";
 import { AxiomMark } from "@/components/brand/AxiomMark";
+import { AxiomLoader } from "@/components/ui/AxiomLoader";
 import { useTongjieChrome } from "@/components/tongjie/chrome";
+import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -204,18 +206,19 @@ export function StickyHeader({ className, children }: { className?: string; chil
 
 export function HeaderCollapseButton() {
   const { headerCollapsed, toggleHeader } = useTongjieChrome();
+  const { t } = useI18n();
   const Icon = headerCollapsed ? ChevronDown : ChevronUp;
   return (
     <button
       type="button"
       onClick={toggleHeader}
       aria-expanded={!headerCollapsed}
-      aria-label={headerCollapsed ? "展開頁首" : "收合頁首"}
-      title={headerCollapsed ? "展開" : "收合"}
+      aria-label={headerCollapsed ? t("community.headerExpand") : t("community.headerCollapse")}
+      title={headerCollapsed ? t("common.expand") : t("common.collapse")}
       className="flex h-9 items-center justify-center gap-1 rounded-full px-2 text-[12.5px] text-neutral-600 transition duration-150 hover:bg-neutral-100 active:scale-90 dark:text-neutral-300 dark:hover:bg-white/[0.07]"
     >
       <Icon className="h-4 w-4" strokeWidth={1.75} />
-      <span className="sr-only">{headerCollapsed ? "展開" : "收合"}</span>
+      <span className="sr-only">{headerCollapsed ? t("common.expand") : t("common.collapse")}</span>
     </button>
   );
 }
@@ -236,17 +239,18 @@ export function PageHeader({
   className?: string;
 }) {
   const { headerCollapsed, toggleHeader } = useTongjieChrome();
+  const { t } = useI18n();
   const backCls =
     "-ml-2 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-neutral-600 transition duration-150 hover:bg-neutral-100 active:scale-90 dark:text-neutral-300 dark:hover:bg-white/[0.07]";
   return (
     <StickyHeader className={cn(LINE, GLASS, className)}>
       <div className={cn("flex items-center gap-2 px-4", headerCollapsed ? "py-2.5" : "pb-3 pt-3.5")}>
         {typeof back === "string" ? (
-          <Link href={back} aria-label="返回" className={backCls}>
+          <Link href={back} aria-label={t("common.back")} className={backCls}>
             <ChevronLeft className="h-5 w-5" />
           </Link>
         ) : back ? (
-          <button type="button" onClick={back} aria-label="返回" className={backCls}>
+          <button type="button" onClick={back} aria-label={t("common.back")} className={backCls}>
             <ChevronLeft className="h-5 w-5" />
           </button>
         ) : null}
@@ -259,8 +263,8 @@ export function PageHeader({
           <HeaderCollapseButton />
           <Link
             href="/"
-            aria-label="Axiom 首頁"
-            title="Axiom 首頁"
+            aria-label={t("nav.axiomHome")}
+            title={t("nav.axiomHome")}
             className="flex h-9 w-9 items-center justify-center rounded-full transition duration-150 hover:bg-neutral-100 active:scale-90 dark:hover:bg-white/[0.07] md:hidden"
           >
             <AxiomMark size={22} />
@@ -274,7 +278,7 @@ export function PageHeader({
           onClick={toggleHeader}
           className="px-4 pb-2 text-left text-[12.5px] text-neutral-500 transition hover:text-neutral-800 dark:hover:text-neutral-200"
         >
-          篩選
+          {t("common.filter")}
         </button>
       ) : null}
     </StickyHeader>
@@ -314,41 +318,54 @@ export function EmptyState({
 }
 
 export function PostSkeleton({ count = 4 }: { count?: number }) {
+  const { t } = useI18n();
   return (
-    <div aria-hidden>
-      {Array.from({ length: count }, (_, i) => (
-        <div key={i} className={cn("flex gap-3.5 border-b px-5 py-4 md:px-6", LINE)}>
-          <div className="tj-skel h-[42px] w-[42px] shrink-0 rounded-full" />
-          <div className="flex-1 space-y-2.5 pt-0.5">
-            <div className="tj-skel h-3.5 w-28" />
-            <div className="tj-skel h-3 w-44" />
-            <div className="tj-skel h-3.5 w-full" />
-            <div className="tj-skel h-3.5 w-4/5" />
+    <div>
+      <div className="flex justify-center px-5 py-8">
+        <AxiomLoader label={t("common.loadingFeed")} />
+      </div>
+      <div aria-hidden>
+        {Array.from({ length: count }, (_, i) => (
+          <div key={i} className={cn("flex gap-3.5 border-b px-5 py-4 md:px-6", LINE)}>
+            <div className="tj-skel h-[42px] w-[42px] shrink-0 rounded-full" />
+            <div className="flex-1 space-y-2.5 pt-0.5">
+              <div className="tj-skel h-3.5 w-28" />
+              <div className="tj-skel h-3 w-44" />
+              <div className="tj-skel h-3.5 w-full" />
+              <div className="tj-skel h-3.5 w-4/5" />
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }
 
 export function BlockSkeleton({ count = 4, className = "h-20" }: { count?: number; className?: string }) {
+  const { t } = useI18n();
   return (
-    <div aria-hidden className="space-y-3 px-4 py-4">
-      {Array.from({ length: count }, (_, i) => (
-        <div key={i} className={cn("tj-skel rounded-2xl", className)} />
-      ))}
+    <div className="space-y-3 px-4 py-4">
+      <div className="flex justify-center py-4">
+        <AxiomLoader label={t("common.loading")} />
+      </div>
+      <div aria-hidden className="space-y-3">
+        {Array.from({ length: count }, (_, i) => (
+          <div key={i} className={cn("tj-skel rounded-2xl", className)} />
+        ))}
+      </div>
     </div>
   );
 }
 
 export function ThemeIconButton({ className }: { className?: string }) {
   const { resolved, toggle } = useTheme();
+  const { t } = useI18n();
   const Icon = resolved === "dark" ? Sun : Moon;
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label="切換外觀"
+      aria-label={t("theme.toggle")}
       className={cn(
         "flex h-9 w-9 items-center justify-center rounded-full text-neutral-600 transition duration-150 hover:bg-neutral-100 active:scale-90 dark:text-neutral-300 dark:hover:bg-white/[0.07]",
         className

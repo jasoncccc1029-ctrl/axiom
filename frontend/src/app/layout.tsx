@@ -31,6 +31,8 @@ const themeBootScript = `
     var dark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.classList.toggle('dark', dark);
     document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    var lang = localStorage.getItem('axiom_lang');
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
   } catch (e) {}
 })();
 `;

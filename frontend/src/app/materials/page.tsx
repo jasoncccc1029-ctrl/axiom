@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState, ErrorState, LoadingBlock, UploadProgress } from "@/components/ui/States";
 import { useToast } from "@/components/ui/Toast";
+import { useI18n } from "@/lib/i18n";
 import {
   apiDelete,
   apiGet,
@@ -16,6 +17,7 @@ import {
 const BASE_SUBJECTS = ["高二數學", "英文", "物理", "程式"];
 
 export default function MaterialsPage() {
+  const { t } = useI18n();
   const { push } = useToast();
   const [items, setItems] = useState<Material[]>([]);
   const [loading, setLoading] = useState(true);
@@ -110,14 +112,14 @@ export default function MaterialsPage() {
   return (
     <div>
       <PageHeader
-        title="教材"
+        title={t("page.materialsTitle")}
         action={
           <button
             type="button"
             onClick={() => setOpen(true)}
             className="btn-primary"
           >
-            新增
+            {t("common.add")}
           </button>
         }
       />

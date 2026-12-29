@@ -3,23 +3,24 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Brain, LayoutDashboard, Sparkles, TrendingUp } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-
-const TABS = [
-  { href: "/home", label: "總覽", icon: LayoutDashboard },
-  { href: "/tutor", label: "教學", icon: Sparkles },
-  { href: "/solver", label: "解題", icon: Brain },
-  { href: "/progress", label: "進度", icon: TrendingUp },
-];
 
 export function MobileTabBar() {
   const pathname = usePathname();
+  const { t } = useI18n();
+  const tabs = [
+    { href: "/home", label: t("nav.overview"), icon: LayoutDashboard },
+    { href: "/tutor", label: t("nav.tutor"), icon: Sparkles },
+    { href: "/solver", label: t("nav.solver"), icon: Brain },
+    { href: "/progress", label: t("nav.progress"), icon: TrendingUp },
+  ];
   if (pathname === "/tutor") return null;
 
   return (
     <nav className="glass-nav fixed inset-x-0 bottom-0 z-40 rounded-none border-x-0 border-b-0 border-t border-white/40 pb-[env(safe-area-inset-bottom)] md:hidden dark:border-white/15">
       <div className="grid grid-cols-4">
-        {TABS.map((tab) => {
+        {tabs.map((tab) => {
           const active = pathname === tab.href || pathname.startsWith(`${tab.href}/`);
           const Icon = tab.icon;
           return (

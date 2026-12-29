@@ -8,6 +8,7 @@ import { GlassRoot } from "@/components/layout/GlassRoot";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { ToastProvider } from "@/components/ui/Toast";
 import { AuthProvider } from "@/lib/auth";
+import { LocaleProvider } from "@/lib/i18n";
 import { ThemeProvider } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
@@ -41,14 +42,16 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <ThemeProvider>
-      <AuthProvider>
-        <ToastProvider>
-          <GlassRoot atmosphere={marketing}>
-            {standalone ? children : <ShellBody>{children}</ShellBody>}
-            <CommandPalette />
-          </GlassRoot>
-        </ToastProvider>
-      </AuthProvider>
+      <LocaleProvider>
+        <AuthProvider>
+          <ToastProvider>
+            <GlassRoot atmosphere={marketing}>
+              {standalone ? children : <ShellBody>{children}</ShellBody>}
+              <CommandPalette />
+            </GlassRoot>
+          </ToastProvider>
+        </AuthProvider>
+      </LocaleProvider>
     </ThemeProvider>
   );
 }

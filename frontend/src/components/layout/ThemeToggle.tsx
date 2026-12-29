@@ -1,14 +1,9 @@
 "use client";
 
 import { Monitor, Moon, Sun } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 import { useTheme, type ThemeMode } from "@/lib/theme";
 import { cn } from "@/lib/utils";
-
-const options: { id: ThemeMode; label: string; icon: typeof Sun }[] = [
-  { id: "light", label: "淺色", icon: Sun },
-  { id: "dark", label: "深色", icon: Moon },
-  { id: "system", label: "系統", icon: Monitor },
-];
 
 export function ThemeToggle({
   compact,
@@ -18,15 +13,22 @@ export function ThemeToggle({
   inline?: boolean;
 }) {
   const { mode, setMode, resolved, toggle } = useTheme();
+  const { t } = useI18n();
+  const options: { id: ThemeMode; label: string; icon: typeof Sun }[] = [
+    { id: "light", label: t("theme.light"), icon: Sun },
+    { id: "dark", label: t("theme.dark"), icon: Moon },
+    { id: "system", label: t("theme.system"), icon: Monitor },
+  ];
 
   if (compact || inline) {
     const Icon = resolved === "dark" ? Moon : Sun;
+    const label = resolved === "dark" ? t("theme.toLight") : t("theme.toDark");
     return (
       <button
         type="button"
         onClick={toggle}
-        title={resolved === "dark" ? "切換淺色" : "切換深色"}
-        aria-label={resolved === "dark" ? "切換淺色" : "切換深色"}
+        title={label}
+        aria-label={label}
         className={cn(
           "flex items-center justify-center rounded-btn text-ink-500 transition duration-150 hover:bg-ink-100 hover:text-ink-900 dark:hover:bg-white/[0.06] dark:hover:text-white",
           inline ? "h-9 w-9" : "w-full py-2.5"
@@ -41,7 +43,7 @@ export function ThemeToggle({
     <div
       className="flex rounded-btn bg-ink-50 p-0.5 dark:bg-white/[0.04]"
       role="group"
-      aria-label="外觀主題"
+      aria-label={t("theme.appearance")}
     >
       {options.map((opt) => {
         const Icon = opt.icon;

@@ -8,6 +8,7 @@ import { Avatar } from "@/components/tongjie/Avatar";
 import { PostRow } from "@/components/tongjie/PostRow";
 import { EmptyState, LINE, PageHeader, PostSkeleton, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { listThreadPosts, toggleLike, type CommunityPost } from "@/lib/community";
 import { listBookmarkPosts } from "@/lib/cohort";
 import { listBookmarks } from "@/lib/tongjie-bookmarks";
@@ -15,6 +16,7 @@ import { cn } from "@/lib/utils";
 
 export default function MePage() {
   const { user, loading: authLoading } = useAuth();
+  const { t } = useI18n();
   const router = useRouter();
   const [posts, setPosts] = useState<CommunityPost[]>([]);
   const [savedIds, setSavedIds] = useState<number[]>([]);
@@ -54,7 +56,7 @@ export default function MePage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="個人" subtitle={user ? user.name : "登入後可以看自己的貼文"} />
+      <PageHeader title={t("nav.me")} subtitle={user ? user.name : t("page.meSubtitle")} />
       <section className={cn("border-b px-4 py-5", LINE)}>
         {authLoading ? <p className="text-[14px] text-neutral-500">載入帳號…</p> : null}
         {!authLoading && !user ? (

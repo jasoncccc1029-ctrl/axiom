@@ -1,16 +1,25 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { AxiomLoader } from "@/components/ui/AxiomLoader";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function LoadingBlock({ rows = 3, className }: { rows?: number; className?: string }) {
   return (
-    <div className={cn("space-y-3", className)}>
-      {Array.from({ length: rows }).map((_, i) => (
-        <div
-          key={i}
-          className="skeleton h-11 w-full"
-          style={{ width: i === rows - 1 ? "65%" : "100%" }}
-        />
-      ))}
+    <div className={cn("space-y-5", className)}>
+      <div className="flex justify-center py-4">
+        <AxiomLoader />
+      </div>
+      <div className="space-y-3" aria-hidden>
+        {Array.from({ length: rows }).map((_, i) => (
+          <div
+            key={i}
+            className="skeleton h-11 w-full"
+            style={{ width: i === rows - 1 ? "65%" : "100%" }}
+          />
+        ))}
+      </div>
     </div>
   );
 }
@@ -50,6 +59,7 @@ export function ErrorState({
   message: string;
   onRetry?: () => void;
 }) {
+  const { t } = useI18n();
   return (
     <div className="rounded-xl border border-red-200/80 bg-red-50/80 px-4 py-3.5 dark:border-red-900/80 dark:bg-red-950/40">
       {title ? <h3 className="text-sm font-medium text-red-900 dark:text-red-100">{title}</h3> : null}
@@ -62,7 +72,7 @@ export function ErrorState({
           onClick={onRetry}
           className="mt-2.5 text-sm text-red-800 underline underline-offset-2 dark:text-red-200"
         >
-          重試
+          {t("common.retry")}
         </button>
       ) : null}
     </div>

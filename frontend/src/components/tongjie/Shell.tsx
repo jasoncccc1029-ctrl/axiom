@@ -37,31 +37,33 @@ import {
   type CommunityPost,
   type ExamSnapshot,
 } from "@/lib/community";
+import { useI18n } from "@/lib/i18n";
+import type { MessageKey } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const NAV = [
-  { href: "/tongjie", label: "首頁", icon: Home },
-  { href: "/tongjie/search", label: "探索", icon: Search },
-  { href: "/tongjie/discuss", label: "討論", icon: MessageSquareText },
-  { href: "/tongjie/books", label: "書榜", icon: BookOpen },
-  { href: "/tongjie/resources", label: "資源", icon: FolderOpen },
-  { href: "/tongjie/exams", label: "考場", icon: Swords },
-  { href: "/tongjie/groups", label: "讀書會", icon: Users },
-  { href: "/tongjie/quiz", label: "對戰", icon: Swords },
-  { href: "/tongjie/challenges", label: "挑戰", icon: Target },
-  { href: "/tongjie/trending", label: "熱門", icon: Flame },
-  { href: "/tongjie/more", label: "更多", icon: LayoutGrid },
-  { href: "/tongjie/me", label: "個人", icon: UserRound },
-  { href: "/tongjie/settings", label: "設定", icon: Settings },
+const NAV: { href: string; labelKey: MessageKey; icon: typeof Home }[] = [
+  { href: "/tongjie", labelKey: "common.home", icon: Home },
+  { href: "/tongjie/search", labelKey: "nav.explore", icon: Search },
+  { href: "/tongjie/discuss", labelKey: "nav.discuss", icon: MessageSquareText },
+  { href: "/tongjie/books", labelKey: "nav.books", icon: BookOpen },
+  { href: "/tongjie/resources", labelKey: "nav.resources", icon: FolderOpen },
+  { href: "/tongjie/exams", labelKey: "nav.examHall", icon: Swords },
+  { href: "/tongjie/groups", labelKey: "nav.groups", icon: Users },
+  { href: "/tongjie/quiz", labelKey: "nav.quiz", icon: Swords },
+  { href: "/tongjie/challenges", labelKey: "nav.challenges", icon: Target },
+  { href: "/tongjie/trending", labelKey: "nav.trending", icon: Flame },
+  { href: "/tongjie/more", labelKey: "common.more", icon: LayoutGrid },
+  { href: "/tongjie/me", labelKey: "nav.me", icon: UserRound },
+  { href: "/tongjie/settings", labelKey: "common.settings", icon: Settings },
 ];
 
 const PRIMARY_NAV = new Set(["/tongjie", "/tongjie/search", "/tongjie/discuss", "/tongjie/books", "/tongjie/more", "/tongjie/me"]);
 
-const MOBILE_NAV = [
-  { href: "/tongjie", label: "首頁", icon: Home },
-  { href: "/tongjie/search", label: "探索", icon: Search },
-  { href: "/tongjie/discuss", label: "討論", icon: MessageSquareText },
-  { href: "/tongjie/me", label: "個人", icon: UserRound },
+const MOBILE_NAV: { href: string; labelKey: MessageKey; icon: typeof Home }[] = [
+  { href: "/tongjie", labelKey: "common.home", icon: Home },
+  { href: "/tongjie/search", labelKey: "nav.explore", icon: Search },
+  { href: "/tongjie/discuss", labelKey: "nav.discuss", icon: MessageSquareText },
+  { href: "/tongjie/me", labelKey: "nav.me", icon: UserRound },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -80,6 +82,7 @@ export function TongjieShell({ children }: { children: React.ReactNode }) {
 
 function TongjieShellInner({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { t } = useI18n();
   const { navCollapsed, railCollapsed, toggleNav, toggleRail } = useTongjieChrome();
   const showLabels = !navCollapsed;
   const navItems = showLabels ? NAV : NAV.filter((item) => PRIMARY_NAV.has(item.href));
@@ -113,12 +116,13 @@ function TongjieShellInner({ children }: { children: React.ReactNode }) {
             {navItems.map((item) => {
               const active = isActive(pathname, item.href) || (!showLabels && item.href === "/tongjie/more" && !onPrimary);
               const Icon = item.icon;
+              const label = t(item.labelKey);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  title={item.label}
-                  aria-label={item.label}
+                  title={label}
+                  aria-label={label}
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "flex h-11 items-center rounded-xl text-[15px] transition duration-150 active:scale-[0.98]",
@@ -129,7 +133,7 @@ function TongjieShellInner({ children }: { children: React.ReactNode }) {
                   )}
                 >
                   <Icon className="h-[22px] w-[22px] shrink-0" strokeWidth={active ? 2.2 : 1.75} />
-                  {showLabels ? <span>{item.label}</span> : null}
+                  {showLabels ? <span>{label}</span> : null}
                 </Link>
               );
             })}
@@ -151,27 +155,27 @@ function TongjieShellInner({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={toggleNav}
               aria-expanded={!navCollapsed}
-              aria-label={navCollapsed ? "展開導覽" : "收合導覽"}
-              title={navCollapsed ? "展開" : "收合"}
+              aria-label={navCollapsed ? t("nav.expandNav") : t("nav.collapseNav")}
+              title={navCollapsed ? t("common.expand") : t("common.collapse")}
               className={cn(
                 "flex h-11 items-center rounded-xl text-[13px] text-neutral-500 transition hover:bg-neutral-100/80 hover:text-neutral-900 dark:hover:bg-white/[0.05] dark:hover:text-white",
                 showLabels ? "w-full gap-3 px-3" : "w-11 justify-center"
               )}
             >
               {navCollapsed ? <PanelLeftOpen className="h-5 w-5" strokeWidth={1.75} /> : <PanelLeftClose className="h-5 w-5" strokeWidth={1.75} />}
-              {showLabels ? <span>收合</span> : null}
+              {showLabels ? <span>{t("common.collapse")}</span> : null}
             </button>
             <Link
               href="/tongjie?compose=1"
-              aria-label="發文"
-              title="發文"
+              aria-label={t("common.post")}
+              title={t("common.post")}
               className={cn(
                 "mt-2 flex items-center justify-center rounded-full bg-neutral-950 text-white transition hover:bg-neutral-800 active:scale-95 dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-200",
                 showLabels ? "h-11 w-full gap-2 text-[15px] font-semibold" : "h-12 w-12"
               )}
             >
               {showLabels ? <PenLine className="h-5 w-5" strokeWidth={2} /> : <Plus className="h-6 w-6" strokeWidth={2.2} />}
-              {showLabels ? <span>發文</span> : null}
+              {showLabels ? <span>{t("common.post")}</span> : null}
             </Link>
           </div>
         </aside>
@@ -194,8 +198,8 @@ function TongjieShellInner({ children }: { children: React.ReactNode }) {
           type="button"
           onClick={toggleRail}
           aria-expanded={false}
-          aria-label="展開熱門"
-          title="展開熱門"
+          aria-label={t("nav.expandTrending")}
+          title={t("nav.expandTrending")}
           className="fixed right-4 top-4 z-50 hidden h-10 w-10 items-center justify-center rounded-full text-neutral-500 transition hover:bg-neutral-100/80 hover:text-neutral-900 dark:hover:bg-white/[0.05] dark:hover:text-white lg:flex"
         >
           <PanelRightOpen className="h-5 w-5" strokeWidth={1.75} />
@@ -218,7 +222,7 @@ function TongjieShellInner({ children }: { children: React.ReactNode }) {
           <span className="flex h-8 w-11 items-center justify-center rounded-full bg-neutral-950 text-white dark:bg-white dark:text-neutral-950">
             <Plus className="h-[18px] w-[18px]" strokeWidth={2.2} />
           </span>
-          發文
+          {t("common.post")}
         </Link>
         {MOBILE_NAV.slice(2).map((item) => (
           <MobileItem key={item.href} item={item} pathname={pathname} />
@@ -235,6 +239,7 @@ function MobileItem({
   item: (typeof MOBILE_NAV)[number];
   pathname: string;
 }) {
+  const { t } = useI18n();
   const active = isActive(pathname, item.href);
   const Icon = item.icon;
   return (
@@ -249,12 +254,13 @@ function MobileItem({
       <span className="flex h-8 w-14 items-center justify-center">
         <Icon className="h-[22px] w-[22px]" strokeWidth={active ? 2.3 : 1.75} />
       </span>
-      {item.label}
+      {t(item.labelKey)}
     </Link>
   );
 }
 
 function RightRail() {
+  const { t } = useI18n();
   const { toggleRail } = useTongjieChrome();
   const [exam, setExam] = useState<ExamSnapshot | null>(null);
   const [posts, setPosts] = useState<CommunityPost[] | null>(null);
@@ -288,46 +294,46 @@ function RightRail() {
           type="button"
           onClick={toggleRail}
           aria-expanded={true}
-          aria-label="收合熱門"
-          title="收合"
+          aria-label={t("nav.collapseTrending")}
+          title={t("common.collapse")}
           className="flex h-9 items-center gap-1.5 rounded-xl px-2.5 text-[13px] text-neutral-500 transition hover:bg-neutral-50 hover:text-neutral-900 dark:hover:bg-white/[0.05] dark:hover:text-white"
         >
           <PanelRightClose className="h-4 w-4" strokeWidth={1.75} />
-          收合
+          {t("common.collapse")}
         </button>
       </div>
       {exam ? (
         <section className={cn("rounded-2xl border px-4 py-4", LINE)}>
-          <p className="text-[12px] font-medium text-neutral-500">116 學測倒數</p>
+          <p className="text-[12px] font-medium text-neutral-500">{t("community.countdown")}</p>
           <p className="mt-1 text-[28px] font-semibold tabular-nums tracking-tight">
-            {exam.phase === "before" ? exam.days_left : exam.phase === "during" ? "考試中" : "已結束"}
-            {exam.phase === "before" ? <span className="ml-1 text-[14px] font-normal text-neutral-500">天</span> : null}
+            {exam.phase === "before" ? exam.days_left : exam.phase === "during" ? t("community.during") : t("community.ended")}
+            {exam.phase === "before" ? <span className="ml-1 text-[14px] font-normal text-neutral-500">{t("community.days")}</span> : null}
           </p>
           <p className="mt-2 text-[12.5px] leading-5 text-neutral-500">1/22–1/24</p>
         </section>
       ) : null}
 
-      <RailSection title="熱門討論" href="/tongjie/trending">
-        {posts === null ? <p className="px-1 py-3 text-[13px] text-neutral-500">載入中…</p> : null}
+      <RailSection title={t("community.hotDiscuss")} href="/tongjie/trending">
+        {posts === null ? <p className="px-1 py-3 text-[13px] text-neutral-500">{t("common.loading")}…</p> : null}
         {posts && trending.length === 0 ? (
           <p className="px-1 py-3 text-[13px] leading-6 text-neutral-500">
-            {error ? "目前讀不到討論資料。" : "還沒有出現有互動的討論。"}
+            {error ? t("community.noDiscuss") : t("community.noHot")}
           </p>
         ) : null}
         {trending.map((post) => (
           <Link key={post.id} href={`/tongjie/p/${post.id}`} className="block rounded-xl px-1 py-2.5 transition hover:bg-neutral-50 dark:hover:bg-white/[0.04]">
             <p className="line-clamp-2 text-[14px] font-medium leading-5">{post.title || post.body}</p>
             <p className="mt-1 text-[12px] tabular-nums text-neutral-500">
-              {post.board}，{post.like_count} 有用，{post.comment_count} 則回覆
+              {t("community.engagement", { board: post.board, likes: post.like_count, comments: post.comment_count })}
             </p>
           </Link>
         ))}
       </RailSection>
 
-      <RailSection title="熱門科目" href="/tongjie/search">
-        {posts === null ? <p className="px-1 py-3 text-[13px] text-neutral-500">載入中…</p> : null}
+      <RailSection title={t("community.hotSubjects")} href="/tongjie/search">
+        {posts === null ? <p className="px-1 py-3 text-[13px] text-neutral-500">{t("common.loading")}…</p> : null}
         {posts && subjects.length === 0 ? (
-          <p className="px-1 py-3 text-[13px] leading-6 text-neutral-500">還沒有科目討論可以統計。</p>
+          <p className="px-1 py-3 text-[13px] leading-6 text-neutral-500">{t("community.noSubjects")}</p>
         ) : null}
         {posts && subjects.length > 0
           ? popularSubjects.slice(0, 6).map((item) => (
@@ -337,60 +343,61 @@ function RightRail() {
                 className="flex items-center justify-between rounded-xl px-1 py-2 text-[14px] transition hover:bg-neutral-50 dark:hover:bg-white/[0.04]"
               >
                 <span>{item.subject}</span>
-                <span className="tabular-nums text-neutral-500">{item.count} 則</span>
+                <span className="tabular-nums text-neutral-500">{t("community.count", { count: item.count })}</span>
               </Link>
             ))
           : null}
       </RailSection>
 
-      <RailSection title="社群動態">
-        {posts === null ? <p className="px-1 py-3 text-[13px] text-neutral-500">載入中…</p> : null}
+      <RailSection title={t("community.activity")}>
+        {posts === null ? <p className="px-1 py-3 text-[13px] text-neutral-500">{t("common.loading")}…</p> : null}
         {stats && stats.posts === 0 ? (
           <p className="px-1 py-3 text-[13px] leading-6 text-neutral-500">
-            {error ? "目前讀不到社群資料。" : "還沒有貼文，所以沒有可顯示的動態。"}
+            {error ? t("community.noStats") : t("community.noPosts")}
           </p>
         ) : null}
         {stats && stats.posts > 0 ? (
           <dl className="grid grid-cols-2 gap-2 px-1 py-2">
-            <Stat label="貼文" value={stats.posts} />
-            <Stat label="作者" value={stats.authors} />
-            <Stat label="有用" value={stats.likes} />
-            <Stat label="回覆" value={stats.comments} />
+            <Stat label={t("community.posts")} value={stats.posts} />
+            <Stat label={t("community.authors")} value={stats.authors} />
+            <Stat label={t("community.likes")} value={stats.likes} />
+            <Stat label={t("community.comments")} value={stats.comments} />
           </dl>
         ) : null}
       </RailSection>
 
-      <RailSection title="推薦討論" href="/tongjie">
-        {posts === null ? <p className="px-1 py-3 text-[13px] text-neutral-500">載入中…</p> : null}
+      <RailSection title={t("community.recommended")} href="/tongjie">
+        {posts === null ? <p className="px-1 py-3 text-[13px] text-neutral-500">{t("common.loading")}…</p> : null}
         {posts && recommended.length === 0 ? (
-          <p className="px-1 py-3 text-[13px] leading-6 text-neutral-500">還沒有可以推薦的討論。</p>
+          <p className="px-1 py-3 text-[13px] leading-6 text-neutral-500">{t("community.noRecommend")}</p>
         ) : null}
         {recommended.map((post) => (
           <Link key={post.id} href={`/tongjie/p/${post.id}`} className="block rounded-xl px-1 py-2.5 transition hover:bg-neutral-50 dark:hover:bg-white/[0.04]">
             <p className="line-clamp-2 text-[14px] font-medium leading-5">{post.title || post.body}</p>
             <p className="mt-1 text-[12px] text-neutral-500">
               {post.author_name}
-              {post.editorial || post.demo ? " · 示意" : ""} · {post.board}
+              {post.editorial || post.demo ? ` · ${t("community.demo")}` : ""} · {post.board}
             </p>
           </Link>
         ))}
       </RailSection>
 
       <p className="mt-5 px-1 text-[12px] leading-5 text-neutral-400">
-        Axiom community 不是大考中心官方。標「示意」的是示範帳號與示範討論，不是真實學生。書榜評分與本週排行只統計真實同學。
+        {t("community.disclaimer")}
       </p>
     </aside>
   );
 }
 
 function RailSection({ title, href, children }: { title: string; href?: string; children: React.ReactNode }) {
+  const { t } = useI18n();
   return (
     <section className={cn("mt-4 rounded-2xl border px-3 py-3", LINE)}>
       <div className="flex items-center justify-between px-1">
         <h2 className="text-[14px] font-semibold">{title}</h2>
         {href ? (
           <Link href={href} className="text-[12.5px] text-neutral-500 transition hover:text-accent-600">
-            查看
+            {t("common.view")}
           </Link>
         ) : null}
       </div>

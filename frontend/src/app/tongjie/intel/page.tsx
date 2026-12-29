@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { EmptyState, PageHeader } from "@/components/tongjie/ui";
+import { useI18n } from "@/lib/i18n";
 import { getIntel, type IntelPayload } from "@/lib/cohort";
 
 function plainSummary(text: string) {
@@ -15,6 +16,7 @@ function plainSummary(text: string) {
 }
 
 export default function IntelPage() {
+  const { t } = useI18n();
   const [data, setData] = useState<IntelPayload | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,7 +28,7 @@ export default function IntelPage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="社群整理" subtitle="只根據目前看得到的貼文。這不是官方升學情報。" />
+      <PageHeader title={t("more.intel")} subtitle={t("page.intelSubtitle")} />
       {error ? <p className="px-4 py-6 text-[14px] text-red-600">{error}</p> : null}
       {!data && !error ? <p className="px-4 py-8 text-[14px] text-neutral-500">整理中…</p> : null}
       {data && data.sources.length === 0 ? <EmptyState icon={Sparkles} title="還沒有可貼文可整理" hint="有真實討論之後，這裡才會出現摘要與來源。" /> : null}

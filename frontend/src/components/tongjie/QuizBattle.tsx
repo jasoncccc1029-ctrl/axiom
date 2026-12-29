@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Swords } from "lucide-react";
 import { PageHeader, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { getQuizLobby, saveQuizMatch, type QuizLobby } from "@/lib/quiz";
 import { QUIZ_STAGES, questionsFor, scoreAnswer, type QuizQuestion, type QuizStage } from "@/lib/quiz-bank";
 import { cn } from "@/lib/utils";
@@ -76,6 +77,7 @@ function buildOpponent(stage: QuizStage, questions: QuizQuestion[]) {
 
 export function QuizBattle() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const [phase, setPhase] = useState<Phase>("lobby");
   const [stage, setStage] = useState<QuizStage>("國文");
   const [lobby, setLobby] = useState<QuizLobby | null>(null);
@@ -247,7 +249,7 @@ export function QuizBattle() {
   if (phase === "lobby") {
     return (
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <PageHeader title="學測對戰" subtitle="四選一、限時搶分。最後一題得分翻倍。" />
+        <PageHeader title={t("quiz.title")} subtitle={t("quiz.subtitle")} />
         <section className="px-4 py-4">
           <div className="quiz-hero rounded-[22px] px-4 py-5 text-white">
             <p className="text-[12px] text-white/70">一分鐘內的學測搶答</p>

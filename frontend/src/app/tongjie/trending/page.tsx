@@ -7,11 +7,13 @@ import { useRouter } from "next/navigation";
 import { PostRow } from "@/components/tongjie/PostRow";
 import { EmptyState, PageHeader, PostSkeleton } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { toggleLike, type CommunityPost } from "@/lib/community";
 import { getTrending } from "@/lib/cohort";
 
 export default function TrendingPage() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const router = useRouter();
   const [posts, setPosts] = useState<CommunityPost[] | null>(null);
   const [tags, setTags] = useState<{ tag: string; count: number }[]>([]);
@@ -36,7 +38,7 @@ export default function TrendingPage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="熱門" subtitle="只依真實同學的按讚與回覆排序。示範討論不列入。" />
+      <PageHeader title={t("nav.trending")} subtitle={t("page.trendingSubtitle")} />
       {tags.length > 0 ? (
         <div className="flex flex-wrap gap-2 px-4 py-3">
           {tags.map((item) => (

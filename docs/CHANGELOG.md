@@ -1,5 +1,133 @@
 # Axiom Changelog
 
+## 本機更新部屬到正式站 — 2026-12-29
+
+### Goal
+把目前本機已完成的首頁開場與介面更新放到網路上，讓正式站看得到。
+
+### Changes
+- 前端部屬到 Vercel 正式站：`https://axiom-seven-zeta.vercel.app`
+- 正式站已看過首頁開場、流動藍色、開始學習、先解一題、學測試題、設定語言切換
+- 這次沒有新的後端程式，Railway 維持原正式站
+- 已寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 首頁開場藍色緩緩流動 — 2026-12-29
+
+### Goal
+開場的藍色底要慢慢流動，看起來像天空在動。
+
+### Changes
+- 首頁開場的藍色光暈改成兩層慢速流動
+- 整頁淺藍底也會慢慢換位置
+- 本機已看過桌機與手機開場，藍色會持續移動
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 已寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 首頁開場改成 Antigravity 風格 — 2026-12-29
+
+### Goal
+首頁開場改成像 Google Antigravity 那樣：淺色天空底、置中大標、膠囊按鈕，以及底部探出的產品畫面。
+
+### Changes
+- 首頁開場改成淺藍色漸層、置中公告膠囊、大字主標「先讀懂你，再教你。」
+- 主按鈕改成黑色膠囊「開始學習」，旁邊是「先解一題」
+- 開場下方探出深色產品畫面，往下捲仍可看教學、解題與 Axiom community
+- 英文介面同步套用同一開場
+- 本機已看過桌機與手機開場、英文開場，以及開始學習、先解一題、社群公告入口
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 已寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 考場改名為學測試題 — 2026-12-29
+
+### Goal
+考場這個入口改叫學測試題，名稱直接對上頁面內容。
+
+### Changes
+- 側欄、頁首、探索頁學習工具與設定入口都改顯示「學測試題」
+- 英文介面同步改為 GSAT papers
+- 本機已看過學測試題頁、展開側欄、探索頁與設定入口
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie/exams`
+- 已寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 設定可切換英文介面 — 2026-12-29
+
+### Goal
+設定頁可以改語言，並提供英文版介面。
+
+### Changes
+- Axiom community 設定與學習端設定都可選繁體中文或 English
+- 語言選擇會記在這台裝置，重新整理與換頁後仍維持
+- 導覽、首頁、登入、總覽、教學、解題與社群頁標題會跟著切換
+- 貼文、範文、考題與書名等學習內容維持原文
+- 本機已看過設定切到英文、換頁與重新整理後仍是英文，再切回繁體中文
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie/settings`
+- 已寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 加載動畫改成金屬 A 標誌 — 2026-12-29
+
+### Goal
+頁面與資料載入時不再只顯示空白或靜止灰條，改成與金屬黑風格一致的加載動畫。
+
+### Changes
+- 新增金屬 A 標誌加載動畫：旋轉高光、掃光與底部進度線
+- 換頁、教學、總覽、解題與 Axiom community 動態載入都會顯示這組動畫
+- 骨架條改成金屬掃光
+- 「載入更多」進行中改用同一標誌
+- 本機已看過社群動態、總覽與教學的載入畫面，載入完成後內容會正常出現
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 已寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 首頁套用金屬黑新版 — 2026-12-29
+
+### Goal
+把先前看過的深色首頁設計套進 Axiom，並做成金屬黑質感。
+
+### Changes
+- 首頁改成深色金屬版面：細格線、拉絲卡片、銀色主按鈕
+- 主標改為「先讀懂你，再教你。」，並加上產品示意、三個工具、三步說明與底部行動區
+- 導覽與頁尾同步成金屬黑；社群入口維持 Axiom community
+- 本機已用桌面與手機寬度看過首頁，並確認「先解一題」「開始學習」「逛逛 Axiom community」可進入對應頁
+- 這版金屬黑首頁後來改成 Antigravity 風格開場，正式站目前是後者
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 已寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 側欄 Axiom community 改用 A 標誌 — 2026-12-29
+
+### Goal
+側欄的 Axiom community 入口改用 Axiom 的 A 標誌，不再用畢業帽圖示。
+
+### Changes
+- 手機選單、桌面側欄與收合側欄的 Axiom community 改顯示 Axiom 標誌
+- 指令列裡的 Axiom community 也改用同一標誌
+- 深色底加上細邊，標誌比較清楚
+- 點擊仍進入 `/tongjie`
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie`
+- 已寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
 ## 首頁底部行動區對比加強 — 2026-12-29
 
 ### Goal

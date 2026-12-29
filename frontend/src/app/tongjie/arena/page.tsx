@@ -5,11 +5,13 @@ import Link from "next/link";
 import { Swords } from "lucide-react";
 import { EmptyState, FIELD_BOX, PageHeader, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { CHALLENGE_SUBJECTS } from "@/lib/community";
 import { createArena, listArena, type ArenaProblem } from "@/lib/cohort";
 
 export default function ArenaPage() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const [rows, setRows] = useState<ArenaProblem[]>([]);
   const [subject, setSubject] = useState("數學A");
   const [title, setTitle] = useState("");
@@ -36,7 +38,7 @@ export default function ArenaPage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="解題擂台" subtitle="公開頁只顯示已確認的解法。" />
+      <PageHeader title={t("more.arena")} subtitle={t("page.arenaSubtitle")} />
       {user ? (
         <form onSubmit={(e) => void submit(e)} className="space-y-2 border-b border-black/[0.08] px-4 py-4 dark:border-white/[0.1]">
           <select value={subject} onChange={(e) => setSubject(e.target.value)} className={FIELD_BOX}>

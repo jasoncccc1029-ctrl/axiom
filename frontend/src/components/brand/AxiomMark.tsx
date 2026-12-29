@@ -1,3 +1,6 @@
+"use client";
+
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function AxiomMark({
@@ -27,6 +30,7 @@ export function BrandLockup({
   compact?: boolean;
   inverted?: boolean;
 }) {
+  const { t } = useI18n();
   return (
     <span className="flex min-w-0 items-center gap-2.5">
       <AxiomMark size={compact ? 28 : 32} />
@@ -46,7 +50,7 @@ export function BrandLockup({
               inverted ? "text-white/55" : "text-ink-400 dark:text-ink-500"
             )}
           >
-            懂你，再教你。
+            {t("brand.tagline")}
           </span>
         </span>
       ) : null}

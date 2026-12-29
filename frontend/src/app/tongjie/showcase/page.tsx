@@ -1,12 +1,14 @@
 "use client";
 
 import { TopicFeed } from "@/components/tongjie/TopicFeed";
+import { useI18n } from "@/lib/i18n";
 
 export default function ShowcasePage() {
+  const { t } = useI18n();
   return (
     <TopicFeed
-      title="學習展示"
-      subtitle="只放你真的做過的筆記、錯題整理或讀書紀錄。"
+      title={t("more.showcase")}
+      subtitle={t("page.showcaseDetail")}
       topic="展示"
       composeHref="/tongjie/showcase"
       emptyTitle="還沒有人展示學習成果"

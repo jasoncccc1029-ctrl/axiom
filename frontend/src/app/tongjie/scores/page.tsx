@@ -1,12 +1,14 @@
 "use client";
 
 import { TopicFeed } from "@/components/tongjie/TopicFeed";
+import { useI18n } from "@/lib/i18n";
 
 export default function ScoresPage() {
+  const { t } = useI18n();
   return (
     <TopicFeed
-      title="成績分享"
-      subtitle="預設匿名。只留下你願意公開的級分，不會拿來排行。"
+      title={t("more.scores")}
+      subtitle={t("page.scoresDetail")}
       topic="成績"
       anonymous
       composeHref="/tongjie/scores"

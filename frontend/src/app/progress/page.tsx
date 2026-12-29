@@ -11,6 +11,7 @@ import {
   type RecommendationsResponse,
   type StudentModel,
 } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
 import { formatMinutes, formatPercent, learnerNote } from "@/lib/utils";
 import { LearningProgress } from "@/components/learning/LearningProgress";
 import { WeakTopicCard } from "@/components/learning/WeakTopicCard";
@@ -20,6 +21,7 @@ import { KnowledgeMap } from "@/components/learning/KnowledgeMap";
 import { TrendChart } from "@/components/learning/TrendChart";
 
 export default function ProgressPage() {
+  const { t } = useI18n();
   const [data, setData] = useState<ProgressData | null>(null);
   const [student, setStudent] = useState<StudentModel | null>(null);
   const [errorDna, setErrorDna] = useState<ErrorDNAProfile | null>(null);
@@ -80,11 +82,11 @@ export default function ProgressPage() {
   return (
     <div>
       <PageHeader
-        title="學習分析"
-        subtitle="圖表、知識結構、錯因與建議下一步。"
+        title={t("command.analysis")}
+        subtitle={t("page.progressSubtitle")}
         action={
           <Link href="/tutor" className="btn-primary">
-            去教學
+            {t("home.goTutor")}
           </Link>
         }
       />

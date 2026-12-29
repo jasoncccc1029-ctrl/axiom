@@ -9,6 +9,7 @@ import { TrendChart } from "@/components/learning/TrendChart";
 import { WeakTopicCard } from "@/components/learning/WeakTopicCard";
 import { EmptyState, LoadingBlock } from "@/components/ui/States";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import {
   apiGet,
   listConversations,
@@ -45,6 +46,7 @@ function minutesSince(history: ProgressData["learning_history"], days: number) {
 
 export default function DashboardPage() {
   const { user, loading: authLoading } = useAuth();
+  const { t } = useI18n();
   const [progress, setProgress] = useState<ProgressData | null>(null);
   const [recs, setRecs] = useState<RecommendationsResponse | null>(null);
   const [recent, setRecent] = useState<ConversationSummary | null>(null);
@@ -91,51 +93,47 @@ export default function DashboardPage() {
     value: point.accuracy,
   }));
   const subtitle = user?.name
-    ? `${user.name}，從真實學習紀錄看目前狀態。`
-    : "從真實學習紀錄看目前狀態。";
+    ? t("home.namedSubtitle", { name: user.name })
+    : t("home.subtitle");
 
   return (
     <div className="pb-8">
       <PageHeader
-        title="總覽"
-        subtitle={authLoading ? "從真實學習紀錄看目前狀態。" : subtitle}
+        title={t("home.title")}
+        subtitle={authLoading ? t("home.subtitle") : subtitle}
         action={
           <div className="flex flex-wrap gap-2">
             {recent ? (
               <Link href={`/tutor?conversation=${recent.id}`} className="btn-ghost h-10">
-                繼續上次
+                {t("home.continue")}
               </Link>
             ) : null}
             <Link href={nextHref} className="btn-primary h-10">
-              {next ? "開始建議題" : "進入教學"}
+              {next ? t("home.startSuggested") : t("home.enterTutor")}
             </Link>
           </div>
         }
       />
 
       {!ready ? (
-        <div className="grid gap-3 sm:grid-cols-3">
-          <LoadingBlock rows={2} />
-          <LoadingBlock rows={2} className="hidden sm:block" />
-          <LoadingBlock rows={2} className="hidden sm:block" />
-        </div>
+        <LoadingBlock rows={4} />
       ) : !progress ? (
         <EmptyState
-          title="目前讀不到學習紀錄"
-          description="總覽只顯示真實資料。稍後重試，或先進入教學開始累積紀錄。"
+          title={t("home.emptyTitle")}
+          description={t("home.emptyBody")}
           action={
             <Link href="/tutor" className="btn-primary">
-              去教學
+              {t("home.goTutor")}
             </Link>
           }
         />
       ) : !hasActivity ? (
         <EmptyState
-          title="還沒有學習紀錄"
-          description="完成幾次教學或練習後，這裡會出現時數、趨勢、知識掌握與弱點。"
+          title={t("home.noRecords")}
+          description={t("home.noRecordsBody")}
           action={
             <Link href="/tutor" className="btn-primary">
-              開始第一次練習
+              {t("home.firstPractice")}
             </Link>
           }
         />
@@ -143,15 +141,15 @@ export default function DashboardPage() {
         <>
           <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { label: "今天", value: formatMinutes(progress.today_study_minutes) },
+              { label: t("home.today"), value: formatMinutes(progress.today_study_minutes) },
               {
-                label: progress.learning_history.length ? "近 7 日" : "累計",
+                label: progress.learning_history.length ? t("home.week") : t("home.total"),
                 value: progress.learning_history.length
                   ? formatMinutes(weekMinutes)
                   : formatMinutes(progress.total_study_minutes),
               },
-              { label: "本週完成", value: `${progress.week_questions_completed}` },
-              { label: "正確率", value: formatPercent(progress.accuracy_rate) },
+              { label: t("home.weekDone"), value: `${progress.week_questions_completed}` },
+              { label: t("home.accuracy"), value: formatPercent(progress.accuracy_rate) },
             ].map((item) => (
               <div key={item.label} className="surface-solid px-4 py-4">
                 <p className="text-[12px] text-ink-400">{item.label}</p>
@@ -166,18 +164,18 @@ export default function DashboardPage() {
             <section className="surface-solid p-5">
               <div className="mb-4 flex items-baseline justify-between">
                 <h2 className="text-[15px] font-semibold tracking-tight text-ink-950 dark:text-ink-50">
-                  學習趨勢
+                  {t("home.trend")}
                 </h2>
                 <Link href="/progress" className="text-[13px] text-ink-400 hover:text-ink-700 dark:hover:text-ink-200">
-                  完整分析
+                  {t("home.fullAnalysis")}
                 </Link>
               </div>
               {trendPoints.length ? (
                 <TrendChart points={trendPoints} />
               ) : (
                 <EmptyState
-                  title="還沒有趨勢資料"
-                  description="正確率會在累積作答後出現。"
+                  title={t("home.noTrend")}
+                  description={t("home.noTrendBody")}
                 />
               )}
             </section>
@@ -191,11 +189,11 @@ export default function DashboardPage() {
                   <RecommendationCard {...next} />
                 ) : (
                   <EmptyState
-                    title="還沒有足夠資料做推薦"
-                    description="先練習幾題，這裡會出現有原因的下一步。"
+                    title={t("home.noRec")}
+                    description={t("home.noRecBody")}
                     action={
                       <Link href="/tutor" className="btn-primary">
-                        去教學
+                        {t("home.goTutor")}
                       </Link>
                     }
                   />
@@ -213,8 +211,8 @@ export default function DashboardPage() {
                 <KnowledgeMap items={progress.topic_mastery} />
               ) : (
                 <EmptyState
-                  title="還沒有知識掌握資料"
-                  description="練習後，各科目知識點會依掌握程度著色。"
+                  title={t("home.noMap")}
+                  description={t("home.noMapBody")}
                 />
               )}
             </div>
@@ -238,8 +236,8 @@ export default function DashboardPage() {
               </div>
             ) : (
               <EmptyState
-                title="目前沒有低於 60% 的知識點"
-                description="弱點會依真實掌握度自動出現。"
+                title={t("home.noWeak")}
+                description={t("home.noWeakBody")}
               />
             )}
           </section>

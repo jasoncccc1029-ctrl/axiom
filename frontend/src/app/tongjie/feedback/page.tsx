@@ -3,12 +3,14 @@
 import { FormEvent, useEffect, useState } from "react";
 import { MessageSquareText } from "lucide-react";
 import { EmptyState, FIELD, FIELD_BOX, PageHeader, btn } from "@/components/tongjie/ui";
+import { useI18n } from "@/lib/i18n";
 import { listMyFeedback, submitFeedback, type FeedbackRow } from "@/lib/quiz";
 import { cn } from "@/lib/utils";
 
 const KINDS = ["意見", "問題", "建議", "其他"] as const;
 
 export default function FeedbackPage() {
+  const { t } = useI18n();
   const [kind, setKind] = useState<(typeof KINDS)[number]>("意見");
   const [body, setBody] = useState("");
   const [page, setPage] = useState("");
@@ -48,7 +50,7 @@ export default function FeedbackPage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="意見回饋" subtitle="哪裡不好用、想加什麼，都可以寫。" />
+      <PageHeader title={t("settings.feedback")} subtitle={t("page.feedbackSubtitle")} />
       <form onSubmit={(event) => void onSubmit(event)} className="space-y-3 px-4 py-4">
         <div className="flex flex-wrap gap-2">
           {KINDS.map((item) => (

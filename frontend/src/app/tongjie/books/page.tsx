@@ -8,6 +8,7 @@ import { BookCover } from "@/components/tongjie/BookCover";
 import { useTongjieChrome } from "@/components/tongjie/chrome";
 import { Chip, ChipRow, EmptyState, GLASS, HeaderCollapseButton, LINE, StickyHeader, Tabs } from "@/components/tongjie/ui";
 import { byExpertRank, bySoldRank, listBooks, shopeeBuyUrl, SUBJECTS, type Book } from "@/lib/community";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { ExternalLink, LibraryBig } from "lucide-react";
 
@@ -153,6 +154,7 @@ function Row({ book, rank, hot }: { book: Book; rank: number | null; hot: boolea
 }
 
 function BookRankInner() {
+  const { t } = useI18n();
   const params = useSearchParams();
   const router = useRouter();
   const [all, setAll] = useState<Book[] | null>(null);
@@ -207,12 +209,12 @@ function BookRankInner() {
       <StickyHeader className={cn(LINE, GLASS)}>
         <div className={cn("px-4", headerCollapsed ? "pb-1 pt-2.5" : "pb-1 pt-3.5")}>
           <div className="flex items-center justify-between gap-3">
-            <h1 className="text-[19px] font-semibold leading-6 tracking-tight">書榜</h1>
+            <h1 className="text-[19px] font-semibold leading-6 tracking-tight">{t("nav.books")}</h1>
             <div className="flex shrink-0 items-center gap-2">
             <Link
               href="/"
-              aria-label="Axiom 首頁"
-              title="Axiom 首頁"
+              aria-label={t("nav.axiomHome")}
+              title={t("nav.axiomHome")}
               className="flex h-9 w-9 items-center justify-center rounded-full transition duration-150 hover:bg-neutral-100 active:scale-90 dark:hover:bg-white/[0.07] md:hidden"
             >
               <AxiomMark size={22} />

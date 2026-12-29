@@ -5,19 +5,20 @@ import { usePathname } from "next/navigation";
 import { BrandLockup } from "@/components/brand/AxiomMark";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-
-const links = [
-  { href: "/#product", label: "產品" },
-  { href: "/tutor", label: "教學" },
-  { href: "/solver", label: "解題" },
-  { href: "/tongjie", label: "Axiom community" },
-];
 
 export function SiteNav({ compact }: { compact?: boolean }) {
   const pathname = usePathname();
   const { user, loading } = useAuth();
+  const { t } = useI18n();
   const onLogin = pathname === "/login";
+  const links = [
+    { href: "/#product", label: t("nav.product") },
+    { href: "/tutor", label: t("nav.tutor") },
+    { href: "/solver", label: t("nav.solver") },
+    { href: "/tongjie", label: t("nav.community") },
+  ];
 
   return (
     <header className="glass-nav sticky top-0 z-40">
@@ -60,11 +61,11 @@ export function SiteNav({ compact }: { compact?: boolean }) {
               <span className="skeleton hidden h-9 w-16 md:inline-flex" />
             ) : user ? (
               <Link href="/home" className="btn-ghost hidden h-9 px-3 md:inline-flex">
-                總覽
+                {t("nav.overview")}
               </Link>
             ) : (
               <Link href="/login" className="btn-ghost hidden h-9 px-3 md:inline-flex">
-                登入
+                {t("common.login")}
               </Link>
             )
           ) : null}
@@ -72,7 +73,7 @@ export function SiteNav({ compact }: { compact?: boolean }) {
             href={user ? "/tutor" : "/login?next=/tutor"}
             className="btn-primary h-9 px-3.5"
           >
-            開始學習
+            {t("nav.startLearning")}
           </Link>
         </div>
       </div>
@@ -81,22 +82,23 @@ export function SiteNav({ compact }: { compact?: boolean }) {
 }
 
 export function SiteFooter() {
+  const { t } = useI18n();
   return (
     <footer className="border-t border-white/40 bg-white/20 dark:border-white/10 dark:bg-white/[0.03]">
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-[13px] text-ink-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <p>AXIOM</p>
+        <p>AXIOM · Understand. Adapt. Evolve.</p>
         <div className="flex flex-wrap gap-4">
           <Link href="/tutor" className="hover:text-ink-700 dark:hover:text-ink-200">
-            教學
+            {t("nav.tutor")}
           </Link>
           <Link href="/solver" className="hover:text-ink-700 dark:hover:text-ink-200">
-            解題
+            {t("nav.solver")}
           </Link>
           <Link href="/tongjie" className="hover:text-ink-700 dark:hover:text-ink-200">
-            Axiom community
+            {t("nav.community")}
           </Link>
           <Link href="/login" className="hover:text-ink-700 dark:hover:text-ink-200">
-            登入
+            {t("common.login")}
           </Link>
         </div>
       </div>

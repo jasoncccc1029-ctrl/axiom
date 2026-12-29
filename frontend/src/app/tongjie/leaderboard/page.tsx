@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Trophy } from "lucide-react";
 import { EmptyState, PageHeader } from "@/components/tongjie/ui";
+import { useI18n } from "@/lib/i18n";
 import { getLeaderboard, type Leaderboard } from "@/lib/cohort";
 
 export default function LeaderboardPage() {
+  const { t } = useI18n();
   const [data, setData] = useState<Leaderboard | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -18,7 +20,7 @@ export default function LeaderboardPage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="本週排行" subtitle={data ? `從 ${data.week_start} 起算，只統計真實同學` : "只統計真實同學的本週紀錄"} />
+      <PageHeader title={t("more.leaderboard")} subtitle={data ? t("page.leaderboardWeek", { week: data.week_start }) : t("page.leaderboardSubtitle")} />
       {data ? <p className="px-4 py-3 text-[13px] leading-6 text-neutral-500">{data.note}</p> : null}
       {error ? <p className="px-4 py-3 text-[14px] text-red-600">{error}</p> : null}
       {data && data.rows.length === 0 ? <EmptyState icon={Trophy} title="這週還沒有可排行的紀錄" hint="答對挑戰、發文、回覆或完成計畫後，才會出現在這裡。" /> : null}

@@ -5,11 +5,13 @@ import Link from "next/link";
 import { Users } from "lucide-react";
 import { EmptyState, FIELD_BOX, PageHeader, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { BOARDS } from "@/lib/community";
 import { createGroup, joinGroup, leaveGroup, listGroups, type StudyGroup } from "@/lib/cohort";
 
 export default function GroupsPage() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const [rows, setRows] = useState<StudyGroup[]>([]);
   const [name, setName] = useState("");
   const [subject, setSubject] = useState("數學A");
@@ -39,7 +41,7 @@ export default function GroupsPage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="讀書會" subtitle="自己揪人，進度只留在小組裡。" />
+      <PageHeader title={t("nav.groups")} subtitle={t("page.groupsSubtitle")} />
       {user ? (
         <form onSubmit={(e) => void submit(e)} className="space-y-2 border-b border-black/[0.08] px-4 py-4 dark:border-white/[0.1]">
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="讀書會名稱" className={FIELD_BOX} />

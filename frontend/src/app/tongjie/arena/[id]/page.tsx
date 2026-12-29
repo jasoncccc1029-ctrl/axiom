@@ -4,11 +4,13 @@ import { FormEvent, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { PageHeader, FIELD, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { getArena, solveArena, verifyArenaSolution, type ArenaProblem } from "@/lib/cohort";
 
 export default function ArenaDetailPage() {
   const params = useParams<{ id: string }>();
   const { user } = useAuth();
+  const { t } = useI18n();
   const [problem, setProblem] = useState<ArenaProblem | null>(null);
   const [body, setBody] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -33,7 +35,7 @@ export default function ArenaDetailPage() {
   if (!problem) {
     return (
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <PageHeader title="解題" back="/tongjie/arena" />
+        <PageHeader title={t("nav.solver")} back="/tongjie/arena" />
         <p className="px-4 py-8 text-[14px] text-neutral-500">{error || "載入中…"}</p>
       </div>
     );

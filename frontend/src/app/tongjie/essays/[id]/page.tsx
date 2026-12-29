@@ -5,9 +5,11 @@ import { useParams } from "next/navigation";
 import { ArrowRight, FileQuestion, Lightbulb } from "lucide-react";
 import { btn, CARD, EmptyState, LINE, PageHeader, Tag } from "@/components/tongjie/ui";
 import { ESSAYS } from "@/lib/essays";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export default function EssayPage() {
+  const { t } = useI18n();
   const params = useParams<{ id: string }>();
   const index = ESSAYS.findIndex((item) => item.id === params.id);
   const essay = ESSAYS[index];
@@ -15,7 +17,7 @@ export default function EssayPage() {
   if (!essay) {
     return (
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <PageHeader title="範文" back="/tongjie/essays" />
+        <PageHeader title={t("settings.essays")} back="/tongjie/essays" />
         <EmptyState
           icon={FileQuestion}
           title="找不到這篇"
@@ -35,7 +37,7 @@ export default function EssayPage() {
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
       <PageHeader
-        title="範文"
+        title={t("settings.essays")}
         back="/tongjie/essays"
         right={
           <span className="flex items-center gap-2">

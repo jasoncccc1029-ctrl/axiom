@@ -5,6 +5,7 @@ import Link from "next/link";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ErrorState } from "@/components/ui/States";
 import { apiGet, apiPostJson } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
 import type {
   EvaluationMetrics,
   EvaluationSession,
@@ -32,6 +33,7 @@ function MetricRow({ label, value }: { label: string; value: string }) {
 }
 
 export default function EvaluationPage() {
+  const { t } = useI18n();
   const [phase, setPhase] = useState<Phase>("setup");
   const [subject, setSubject] = useState("高二數學");
   const [topic, setTopic] = useState("");
@@ -173,7 +175,7 @@ export default function EvaluationPage() {
 
   return (
     <div>
-      <PageHeader title="試驗" subtitle="前後測與學習臂，用來驗證教學是否有效。" />
+      <PageHeader title={t("page.evaluationTitle")} subtitle={t("page.evaluationSubtitle")} />
 
       {error ? <ErrorState message={error} onRetry={() => setError(null)} /> : null}
 

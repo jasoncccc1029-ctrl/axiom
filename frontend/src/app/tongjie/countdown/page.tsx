@@ -3,10 +3,12 @@
 import { useEffect, useState } from "react";
 import { TopicFeed } from "@/components/tongjie/TopicFeed";
 import { LINE } from "@/components/tongjie/ui";
+import { useI18n } from "@/lib/i18n";
 import { getCountdown, type CountdownStage } from "@/lib/cohort";
 import { cn } from "@/lib/utils";
 
 export default function CountdownPage() {
+  const { t } = useI18n();
   const [stage, setStage] = useState<CountdownStage | null>(null);
 
   useEffect(() => {
@@ -15,8 +17,8 @@ export default function CountdownPage() {
 
   return (
     <TopicFeed
-      title="倒數社群"
-      subtitle={stage ? `${stage.label} · 距離考試 ${stage.days_left} 天` : "依目前日期切換準備階段"}
+      title={t("more.countdown")}
+      subtitle={stage ? t("page.countdownDays", { label: stage.label, days: stage.days_left }) : t("page.countdownFallback")}
       topic="倒數"
       composeHref="/tongjie/countdown"
       emptyTitle="這個階段還沒有人留言"

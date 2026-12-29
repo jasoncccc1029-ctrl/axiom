@@ -7,12 +7,14 @@ import { Composer } from "@/components/tongjie/Composer";
 import { PostRow } from "@/components/tongjie/PostRow";
 import { Chip, ChipRow, EmptyState, PageHeader, PostSkeleton, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { listThreadPosts, POST_TOPICS, toggleLike, type CommunityPost } from "@/lib/community";
 
 function DiscussFeed() {
   const params = useSearchParams();
   const router = useRouter();
   const { user } = useAuth();
+  const { t } = useI18n();
   const hashtag = params.get("hashtag") || "";
   const [topic, setTopic] = useState("");
   const [sort, setSort] = useState("new");
@@ -48,7 +50,7 @@ function DiscussFeed() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="討論" subtitle={hashtag ? `#${hashtag}` : undefined} right={<button type="button" onClick={() => setCompose(true)} className={btn("accent", "sm")}>發文</button>}>
+      <PageHeader title={t("nav.discuss")} subtitle={hashtag ? `#${hashtag}` : t("page.discussSubtitle")} right={<button type="button" onClick={() => setCompose(true)} className={btn("accent", "sm")}>{t("common.post")}</button>}>
         <ChipRow>
           <Chip active={!topic} onClick={() => setTopic("")}>全部</Chip>
           {POST_TOPICS.filter((item) => item !== "匿名" && item !== "成績").map((item) => (

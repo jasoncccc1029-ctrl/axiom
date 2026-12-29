@@ -7,10 +7,12 @@ import { Composer } from "@/components/tongjie/Composer";
 import { PostRow } from "@/components/tongjie/PostRow";
 import { Chip, ChipRow, EmptyState, FIELD_BOX, PageHeader, PostSkeleton, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { listThreadPosts, SUBJECTS, toggleLike, type CommunityPost } from "@/lib/community";
 
 export default function ExamTalkPage() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const router = useRouter();
   const [year, setYear] = useState("");
   const [board, setBoard] = useState("");
@@ -52,7 +54,7 @@ export default function ExamTalkPage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="考題討論" subtitle="依年度、科目、題號討論。請自己對照大考中心試題，這裡不重貼整份考卷。" right={<button type="button" onClick={() => setCompose(true)} className={btn("accent", "sm")}>發文</button>}>
+      <PageHeader title={t("more.examTalk")} subtitle={t("page.examTalkSubtitle")} right={<button type="button" onClick={() => setCompose(true)} className={btn("accent", "sm")}>{t("common.post")}</button>}>
         <ChipRow>
           <Chip active={!board} onClick={() => setBoard("")}>全部科目</Chip>
           {SUBJECTS.map((item) => (

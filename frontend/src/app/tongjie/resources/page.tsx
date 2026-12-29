@@ -5,11 +5,13 @@ import Link from "next/link";
 import { FolderOpen } from "lucide-react";
 import { EmptyState, FIELD_BOX, PageHeader, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
+import { useI18n } from "@/lib/i18n";
 import { BOARDS } from "@/lib/community";
 import { createResource, listResources, type ResourceItem } from "@/lib/cohort";
 
 export default function ResourcesPage() {
   const { user } = useAuth();
+  const { t } = useI18n();
   const [rows, setRows] = useState<ResourceItem[]>([]);
   const [title, setTitle] = useState("");
   const [kind, setKind] = useState("筆記");
@@ -39,7 +41,7 @@ export default function ResourcesPage() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <PageHeader title="資源交換" subtitle="只能分享你有權提供的筆記或連結，不要上傳整份考卷或盜版講義。" />
+      <PageHeader title={t("more.resources")} subtitle={t("page.resourcesSubtitle")} />
       {user ? (
         <form onSubmit={(e) => void submit(e)} className="space-y-2 border-b border-black/[0.08] px-4 py-4 dark:border-white/[0.1]">
           <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="標題" className={FIELD_BOX} />

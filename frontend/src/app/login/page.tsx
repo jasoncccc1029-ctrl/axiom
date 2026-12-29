@@ -8,6 +8,7 @@ import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
 import { SiteFooter, SiteNav } from "@/components/layout/SiteNav";
 import { useAuth } from "@/lib/auth";
 import { ApiError } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
 
 function resolveNext(raw: string | null): string {
   const next = raw || "";
@@ -28,6 +29,7 @@ function LoginForm() {
   const params = useSearchParams();
   const dest = resolveNext(params.get("next"));
   const { user, loading, login, register } = useAuth();
+  const { t } = useI18n();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -58,7 +60,7 @@ function LoginForm() {
           ? err.message
           : err instanceof Error
             ? err.message
-            : "登入失敗";
+            : t("login.failed");
       setError(msg);
     } finally {
       setSubmitting(false);
@@ -75,11 +77,11 @@ function LoginForm() {
           <p className="mt-3 text-[13px] text-ink-500">
             {fromTongjie
               ? mode === "login"
-                ? "登入後回到 Axiom community"
-                : "註冊後回到 Axiom community"
+                ? t("login.toCommunity")
+                : t("login.registerCommunity")
               : mode === "login"
-                ? "登入以同步學習進度"
-                : "建立帳號，保存學習狀態"}
+                ? t("login.sync")
+                : t("login.createHint")}
           </p>
         </div>
 
@@ -96,7 +98,7 @@ function LoginForm() {
               setError(null);
             }}
           >
-            登入
+            {t("common.login")}
           </button>
           <button
             type="button"
@@ -110,7 +112,7 @@ function LoginForm() {
               setError(null);
             }}
           >
-            註冊
+            {t("common.register")}
           </button>
         </div>
 
@@ -123,14 +125,14 @@ function LoginForm() {
         />
         <div className="my-5 flex items-center gap-3 text-xs text-ink-400">
           <div className="h-px flex-1 bg-ink-200 dark:bg-white/10" />
-          或使用電子郵件
+          {t("login.orEmail")}
           <div className="h-px flex-1 bg-ink-200 dark:bg-white/10" />
         </div>
 
         <form className="space-y-3" onSubmit={onSubmit}>
           {mode === "register" ? (
             <label className="block text-sm">
-              <span className="label-quiet">名稱</span>
+              <span className="label-quiet">{t("login.name")}</span>
               <input
                 className="field"
                 value={name}
@@ -144,7 +146,7 @@ function LoginForm() {
           ) : null}
 
           <label className="block text-sm">
-            <span className="label-quiet">電子郵件</span>
+            <span className="label-quiet">{t("login.email")}</span>
             <input
               type="email"
               className="field"
@@ -156,7 +158,7 @@ function LoginForm() {
           </label>
 
           <label className="block text-sm">
-            <span className="label-quiet">密碼</span>
+            <span className="label-quiet">{t("login.password")}</span>
             <input
               type="password"
               className="field"
@@ -175,13 +177,13 @@ function LoginForm() {
           ) : null}
 
           <button type="submit" disabled={submitting} className="btn-primary mt-1 h-11 w-full">
-            {submitting ? "處理中…" : mode === "login" ? "登入" : "建立帳號"}
+            {submitting ? t("login.working") : mode === "login" ? t("common.login") : t("login.create")}
           </button>
         </form>
 
         <div className="mt-8 flex flex-col items-center gap-2 text-center text-[13px] text-ink-500">
           <Link href={fromTongjie ? dest : "/home"} className="hover:text-ink-800 dark:hover:text-ink-200">
-            {fromTongjie ? "先不登入，回 Axiom community" : "以訪客繼續"}
+            {fromTongjie ? t("login.skipCommunity") : t("login.guest")}
           </Link>
         </div>
         </div>

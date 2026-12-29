@@ -9,6 +9,7 @@ import { FileUploader } from "@/components/learning/FileUploader";
 import { VisionResultCard } from "@/components/learning/VisionResultCard";
 import { ErrorState, LoadingBlock, UploadProgress } from "@/components/ui/States";
 import { useToast } from "@/components/ui/Toast";
+import { useI18n } from "@/lib/i18n";
 import { VerificationBadge } from "@/components/learning/VerificationBadge";
 import { RichMessage } from "@/components/learning/RichMessage";
 import {
@@ -38,6 +39,7 @@ function mapVisionSubject(raw: string | null | undefined): string | null {
 
 export default function SolverPage() {
   const { push } = useToast();
+  const { t } = useI18n();
   const [problem, setProblem] = useState("");
   const [subject, setSubject] = useState("高二數學");
   const [topic, setTopic] = useState<string | null>(null);
@@ -167,15 +169,15 @@ export default function SolverPage() {
   return (
     <div>
       <PageHeader
-        title="解題"
-        subtitle="輸入或上傳題目，過程、答案與驗證會分開呈現。"
+        title={t("solver.title")}
+        subtitle={t("solver.subtitle")}
       />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <form onSubmit={handleSolve} className="panel space-y-4 p-5">
           <div>
-            <span className="mb-2 block text-xs text-ink-400">科目</span>
-            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="科目">
+            <span className="mb-2 block text-xs text-ink-400">{t("solver.subject")}</span>
+            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={t("solver.subject")}>
               {SUBJECT_OPTIONS.map((item) => {
                 const active = subject === item;
                 return (
@@ -200,21 +202,21 @@ export default function SolverPage() {
           </div>
 
           <label className="block text-sm">
-            <span className="mb-1 block text-xs text-ink-400">主題（選填）</span>
+            <span className="mb-1 block text-xs text-ink-400">{t("solver.topic")}</span>
             <input
               value={topic ?? ""}
               onChange={(e) => setTopic(e.target.value.trim() ? e.target.value : null)}
-              placeholder="例如：二次函數"
+              placeholder={t("solver.topicPlaceholder")}
               className="field"
             />
           </label>
 
           <div className="block text-sm">
             <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="text-xs text-ink-400">題目</span>
+              <span className="text-xs text-ink-400">{t("solver.problem")}</span>
               <FileUploader
                 accept="image/jpeg,image/jpg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
-                label="上傳圖片"
+                label={t("solver.upload")}
                 disabled={busy}
                 onSelect={(file) => void handleImageSelect(file)}
               />
@@ -223,7 +225,7 @@ export default function SolverPage() {
               value={problem}
               onChange={(e) => setProblem(e.target.value)}
               rows={8}
-              placeholder="題目"
+              placeholder={t("solver.problem")}
               disabled={analyzing}
               className="field disabled:opacity-60"
             />
@@ -234,7 +236,7 @@ export default function SolverPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={previewUrl}
-                alt="題目圖片預覽"
+                alt={t("solver.preview")}
                 className="max-h-56 w-full object-contain bg-white"
               />
               <button
@@ -242,7 +244,7 @@ export default function SolverPage() {
                 onClick={clearImage}
                 disabled={busy}
                 className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-ink-600 shadow-sm hover:text-ink-950 disabled:opacity-50"
-                aria-label="移除圖片"
+                aria-label={t("solver.removeImage")}
               >
                 <X className="h-4 w-4" />
               </button>
@@ -250,7 +252,7 @@ export default function SolverPage() {
           ) : null}
 
           {analyzing || uploadPct !== null ? (
-            <UploadProgress percent={uploadPct ?? 15} label="辨識題目中…" />
+            <UploadProgress percent={uploadPct ?? 15} label={t("solver.recognizingProblem")} />
           ) : null}
 
           {imageError ? <ErrorState message={imageError} onRetry={() => setImageError(null)} /> : null}
@@ -262,7 +264,7 @@ export default function SolverPage() {
             disabled={busy || !problem.trim()}
             className="btn-primary disabled:opacity-60"
           >
-            {analyzing ? "辨識中…" : loading ? "解題中…" : "解題"}
+            {analyzing ? t("solver.recognizing") : loading ? t("solver.solving") : t("solver.solve")}
           </button>
         </form>
 
@@ -271,7 +273,7 @@ export default function SolverPage() {
           {error ? <ErrorState message={error} onRetry={() => setError(null)} /> : null}
           {!loading && !result && !error ? (
             <div className="rounded-card border border-dashed border-ink-200 px-5 py-16 text-sm leading-6 text-ink-400 dark:border-white/[0.08]">
-              解題結果會出現在這裡。步驟、答案與驗證分開，方便逐段核對。
+              {t("solver.empty")}
             </div>
           ) : null}
           {!loading && result ? (
@@ -279,7 +281,7 @@ export default function SolverPage() {
               <section className="panel p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-[12px] text-ink-400">
-                    題目
+                    {t("solver.problem")}
                   </p>
                   <div className="flex items-center gap-2">
                     <button
@@ -290,12 +292,12 @@ export default function SolverPage() {
                           .filter(Boolean)
                           .join("\n\n");
                         void navigator.clipboard.writeText(text).then(
-                          () => push("已複製", "success"),
-                          () => push("複製失敗", "error")
+                          () => push(t("solver.copied"), "success"),
+                          () => push(t("solver.copyFailed"), "error")
                         );
                       }}
                     >
-                      複製
+                      {t("solver.copy")}
                     </button>
                     <VerificationBadge status={result.verification_status} />
                   </div>
@@ -305,7 +307,7 @@ export default function SolverPage() {
                 </div>
                 <div className="mt-6 border-t border-ink-100 pt-5 dark:border-white/[0.06]">
                   <p className="text-[12px] text-ink-400">
-                    答案
+                    {t("solver.answer")}
                   </p>
                   <div className="mt-2 text-[15px] leading-7 text-ink-900 dark:text-ink-50">
                     <RichMessage content={result.final_answer} />
@@ -315,7 +317,7 @@ export default function SolverPage() {
               {result.proposed_solution ? (
                 <section className="panel p-5 sm:p-6">
                   <p className="text-[12px] text-ink-400">
-                    過程
+                    {t("solver.process")}
                   </p>
                   <div className="mt-3 text-[15px] leading-7 text-ink-700 dark:text-ink-200">
                     <RichMessage content={result.proposed_solution} />
@@ -326,7 +328,7 @@ export default function SolverPage() {
                 href={tutorHref}
                 className="inline-flex text-sm font-medium text-accent-600 hover:text-ink-950 dark:text-accent-300 dark:hover:text-white"
               >
-                在教學中繼續
+                {t("solver.continueTutor")}
               </Link>
             </div>
           ) : null}
