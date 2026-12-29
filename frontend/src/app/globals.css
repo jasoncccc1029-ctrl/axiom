@@ -885,14 +885,25 @@ html:has(.landing-lift) .glass-atmosphere {
 }
 
 .landing-lift {
+  --lift-px: 0.72;
+  --lift-py: 0.18;
+  position: relative;
+  overflow-x: clip;
   color: #121317;
   background:
-    radial-gradient(58% 42% at 78% 8%, rgba(126, 182, 255, 0.42), transparent 62%),
-    radial-gradient(46% 36% at 12% 18%, rgba(255, 255, 255, 0.92), transparent 70%),
+    radial-gradient(62% 48% at 78% 8%, rgba(96, 168, 255, 0.55), transparent 64%),
+    radial-gradient(50% 40% at 12% 18%, rgba(255, 255, 255, 0.92), transparent 70%),
     linear-gradient(180deg, #f7fbff 0%, #e7f3ff 38%, #f4f8fc 100%);
-  background-size: 140% 140%, 150% 150%, 100% 100%;
+  background-size: 160% 160%, 150% 150%, 100% 100%;
   background-position: 80% 0%, 10% 20%, 0 0;
-  animation: lift-wash 32s ease-in-out infinite alternate;
+  animation: lift-wash 12s ease-in-out infinite alternate;
+}
+.landing-lift > .glass-nav,
+.landing-lift > main,
+.landing-lift > footer,
+.landing-lift > .lift-wordmark {
+  position: relative;
+  z-index: 1;
 }
 .landing-lift .glass-nav {
   background: rgba(255, 255, 255, 0.78);
@@ -985,24 +996,37 @@ html:has(.landing-lift) .glass-atmosphere {
   overflow: hidden;
   padding: 56px 20px 168px;
 }
+.lift-ambient-shift {
+  position: fixed;
+  inset: -34%;
+  z-index: 0;
+  pointer-events: none;
+  transform: translate3d(
+    calc((var(--lift-px) - 0.5) * 18%),
+    calc((var(--lift-py) - 0.5) * 14%),
+    0
+  );
+  transition: transform 90ms linear;
+}
 .lift-ambient {
   position: absolute;
-  inset: -22%;
+  inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(46% 42% at 72% 22%, rgba(96, 168, 255, 0.5), transparent 68%),
-    radial-gradient(38% 34% at 24% 70%, rgba(176, 214, 255, 0.34), transparent 70%);
-  animation: lift-flow-a 24s ease-in-out infinite;
+    radial-gradient(42% 38% at 74% 18%, rgba(72, 150, 255, 0.72), transparent 66%),
+    radial-gradient(36% 32% at 22% 68%, rgba(126, 196, 255, 0.5), transparent 70%);
+  animation: lift-flow-a 10s ease-in-out infinite;
 }
 .lift-ambient-b {
   background:
-    radial-gradient(40% 36% at 58% 48%, rgba(126, 196, 255, 0.28), transparent 70%),
-    radial-gradient(32% 30% at 18% 16%, rgba(210, 232, 255, 0.4), transparent 72%);
-  animation: lift-flow-b 34s ease-in-out infinite;
+    radial-gradient(38% 34% at 56% 46%, rgba(90, 176, 255, 0.42), transparent 68%),
+    radial-gradient(30% 28% at 16% 14%, rgba(186, 220, 255, 0.55), transparent 72%);
+  animation: lift-flow-b 13s ease-in-out infinite;
 }
 .lift-field {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
@@ -1037,6 +1061,21 @@ html:has(.landing-lift) .glass-atmosphere {
   border-radius: 999px;
   background: #7eb6ff;
   box-shadow: 0 0 0 4px rgba(126, 182, 255, 0.18);
+  transition: transform 160ms ease;
+}
+.lift-pill:hover .lift-pill-mark,
+.lift-pill-mark:hover {
+  transform: scale(1.28);
+}
+.landing-lift .glass-nav img,
+.landing-lift .glass-nav svg {
+  transition: transform 180ms ease;
+}
+.landing-lift .glass-nav a:hover img,
+.landing-lift .glass-nav button:hover svg,
+.landing-lift .glass-nav img:hover,
+.landing-lift .glass-nav svg:hover {
+  transform: scale(1.16);
 }
 .lift-pill-arrow {
   color: rgba(18, 19, 23, 0.45);
@@ -1071,6 +1110,7 @@ html:has(.landing-lift) .glass-atmosphere {
   position: relative;
   z-index: 1;
   margin-top: -148px;
+  overflow: visible;
   padding: 0 20px 28px;
 }
 .lift-stage {
@@ -1080,22 +1120,43 @@ html:has(.landing-lift) .glass-atmosphere {
   border-radius: 22px;
   background: #0d1016;
   color: rgba(244, 245, 247, 0.78);
+  transform-origin: center top;
+  transition: transform 280ms ease, box-shadow 280ms ease;
   box-shadow:
     0 30px 80px rgba(28, 52, 86, 0.22),
     0 2px 0 rgba(255, 255, 255, 0.08) inset;
 }
+.lift-stage:hover,
+.lift-stage:focus-within {
+  transform: scale(1.035);
+  box-shadow:
+    0 40px 96px rgba(28, 52, 86, 0.28),
+    0 2px 0 rgba(255, 255, 255, 0.1) inset;
+}
 .lift-stage-bar {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   padding: 12px 16px;
 }
-.lift-stage-bar span {
-  width: 8px;
-  height: 8px;
+.lift-traffic {
+  width: 12px;
+  height: 12px;
+  flex: none;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.18);
+  transition: transform 160ms ease, filter 160ms ease;
+}
+.lift-traffic-close { background: #ff5f57; }
+.lift-traffic-min { background: #febc2e; }
+.lift-traffic-max { background: #28c840; }
+.lift-stage:hover .lift-traffic,
+.lift-window:hover .lift-traffic,
+.lift-stage-bar:hover .lift-traffic,
+.lift-traffic:hover {
+  transform: scale(1.22);
+  filter: brightness(1.06);
 }
 .lift-stage-bar em {
   margin-left: 8px;
@@ -1236,33 +1297,55 @@ html:has(.landing-lift) .glass-atmosphere {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+.lift-window {
+  overflow: hidden;
+  border-radius: 22px;
+  background: #0d1016;
+  color: rgba(244, 245, 247, 0.78);
+  transform-origin: center top;
+  transition: transform 280ms ease, box-shadow 280ms ease;
+  box-shadow:
+    0 24px 64px rgba(28, 52, 86, 0.18),
+    0 2px 0 rgba(255, 255, 255, 0.08) inset;
+}
+.lift-window:hover,
+.lift-window:focus-within {
+  transform: scale(1.03);
+  box-shadow:
+    0 34px 80px rgba(28, 52, 86, 0.26),
+    0 2px 0 rgba(255, 255, 255, 0.1) inset;
+}
+.lift-window-body {
+  padding: 22px 22px 24px;
+}
 .lift-card {
   display: block;
-  border-radius: 20px;
-  border: 1px solid rgba(18, 19, 23, 0.08);
-  background: rgba(255, 255, 255, 0.72);
-  padding: 24px;
-  box-shadow: 0 16px 40px rgba(70, 110, 160, 0.06);
+  min-height: 100%;
 }
 .lift-card h3 {
-  margin-top: 12px;
+  margin-top: 0;
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.03em;
-  color: #121317;
+  color: #fff;
 }
-.lift-card span {
+.lift-card p,
+.lift-window .lift-card p {
+  color: rgba(255, 255, 255, 0.62);
+}
+.lift-card-action {
   display: inline-flex;
   margin-top: 22px;
-  color: #121317;
+  color: #fff;
   font-size: 14px;
   font-weight: 500;
 }
 .lift-cta {
-  border-radius: 28px;
-  background: #121317;
-  padding: 48px 28px;
+  padding: 0;
   color: #fff;
+}
+.lift-cta-body {
+  padding: 36px 28px 40px;
 }
 .lift-cta h2,
 .lift-cta p {
@@ -1270,6 +1353,9 @@ html:has(.landing-lift) .glass-atmosphere {
 }
 .lift-cta p {
   color: rgba(255, 255, 255, 0.68);
+}
+.lift-window .lift-kicker {
+  color: rgba(255, 255, 255, 0.36);
 }
 .lift-cta .lift-btn-primary {
   background: #fff;
@@ -1286,19 +1372,54 @@ html:has(.landing-lift) .glass-atmosphere {
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
 }
+.lift-wordmark {
+  display: flex;
+  justify-content: center;
+  gap: 0.02em;
+  overflow: visible;
+  padding: 18px 8px 0;
+  color: #121317;
+  font-size: clamp(5.4rem, 22vw, 15.5rem);
+  font-weight: 650;
+  letter-spacing: -0.08em;
+  line-height: 0.78;
+  user-select: none;
+}
+.lift-letter {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  transition: transform 180ms ease;
+  will-change: transform;
+}
+.lift-wordmark.is-inview .lift-letter-2 {
+  animation: lift-letter-float 2.8s ease-in-out infinite;
+}
+.lift-wordmark.is-inview .lift-letter-3 {
+  animation: lift-letter-float 3.2s ease-in-out 0.18s infinite;
+}
+.lift-wordmark.is-inview .lift-letter-4 {
+  animation: lift-letter-float 2.6s ease-in-out 0.32s infinite;
+}
+.lift-letter:hover {
+  transform: translate3d(0, -18px, 0) scale(1.06);
+}
 @keyframes lift-wash {
-  from { background-position: 80% 0%, 10% 20%, 0 0; }
-  to { background-position: 20% 18%, 70% 8%, 0 0; }
+  from { background-position: 88% -6%, 4% 24%, 0 0; }
+  to { background-position: 8% 28%, 92% -4%, 0 0; }
 }
 @keyframes lift-flow-a {
-  0% { transform: translate3d(6%, -3%, 0) scale(1); }
-  50% { transform: translate3d(-12%, 7%, 0) scale(1.1); }
-  100% { transform: translate3d(6%, -3%, 0) scale(1); }
+  0% { transform: translate3d(20%, -12%, 0) scale(1); }
+  50% { transform: translate3d(-24%, 18%, 0) scale(1.24); }
+  100% { transform: translate3d(20%, -12%, 0) scale(1); }
 }
 @keyframes lift-flow-b {
-  0% { transform: translate3d(-8%, 4%, 0) scale(1.04); }
-  50% { transform: translate3d(10%, -6%, 0) scale(1); }
-  100% { transform: translate3d(-8%, 4%, 0) scale(1.04); }
+  0% { transform: translate3d(-18%, 12%, 0) scale(1.08); }
+  50% { transform: translate3d(22%, -16%, 0) scale(1); }
+  100% { transform: translate3d(-18%, 12%, 0) scale(1.08); }
+}
+@keyframes lift-letter-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -14px; }
 }
 @media (max-width: 640px) {
   .lift-hero {
@@ -1511,7 +1632,22 @@ html:has(.landing-lift) .glass-atmosphere {
   .metal-card:hover { transform: none; }
   .landing-lift,
   .lift-ambient,
-  .lift-ambient-b { animation: none; }
+  .lift-ambient-b,
+  .lift-wordmark.is-inview .lift-letter-2,
+  .lift-wordmark.is-inview .lift-letter-3,
+  .lift-wordmark.is-inview .lift-letter-4 { animation: none; }
+  .lift-ambient-shift,
+  .lift-stage,
+  .lift-window,
+  .lift-traffic,
+  .lift-letter,
+  .landing-lift .glass-nav img,
+  .landing-lift .glass-nav svg { transition: none; }
+  .lift-stage:hover,
+  .lift-stage:focus-within,
+  .lift-window:hover,
+  .lift-window:focus-within,
+  .lift-letter:hover { transform: none; }
   .tj-load-more .animate-spin { animation: none; }
   .axiom-loader-ring,
   .axiom-loader-sheen,

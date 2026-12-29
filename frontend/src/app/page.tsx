@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { LandingWordmark } from "@/components/landing/LandingWordmark";
 import { SiteFooter, SiteNav } from "@/components/layout/SiteNav";
 import { useI18n } from "@/lib/i18n";
 
@@ -30,9 +31,8 @@ function AmbientField() {
     }));
 
     const resize = () => {
-      const parent = canvas.parentElement;
-      width = parent?.clientWidth || window.innerWidth;
-      height = parent?.clientHeight || window.innerHeight;
+      width = window.innerWidth;
+      height = window.innerHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -74,8 +74,33 @@ function AmbientField() {
   return <canvas ref={ref} className="lift-field" aria-hidden />;
 }
 
+function LiftWindowBar({ title }: { title: string }) {
+  return (
+    <div className="lift-stage-bar">
+      <span className="lift-traffic lift-traffic-close" />
+      <span className="lift-traffic lift-traffic-min" />
+      <span className="lift-traffic lift-traffic-max" />
+      <em>{title}</em>
+    </div>
+  );
+}
+
 export default function LandingPage() {
   const { t } = useI18n();
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const onMove = (event: PointerEvent) => {
+      const x = event.clientX / Math.max(window.innerWidth, 1);
+      const y = event.clientY / Math.max(window.innerHeight, 1);
+      root.style.setProperty("--lift-px", x.toFixed(4));
+      root.style.setProperty("--lift-py", y.toFixed(4));
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
   const tools = [
     {
       kicker: "AI TUTOR",
@@ -106,14 +131,16 @@ export default function LandingPage() {
   ];
 
   return (
-    <div className="landing-lift min-h-dvh">
+    <div ref={rootRef} className="landing-lift min-h-dvh">
+      <div className="lift-ambient-shift" aria-hidden>
+        <div className="lift-ambient" />
+        <div className="lift-ambient lift-ambient-b" />
+      </div>
+      <AmbientField />
       <SiteNav />
 
       <main>
         <section className="lift-hero">
-          <div className="lift-ambient" aria-hidden />
-          <div className="lift-ambient lift-ambient-b" aria-hidden />
-          <AmbientField />
           <div className="lift-hero-inner">
             <Link href="/tongjie" className="lift-pill">
               <span className="lift-pill-mark" aria-hidden />
@@ -141,12 +168,7 @@ export default function LandingPage() {
 
         <section className="lift-stage-wrap">
           <div className="lift-stage">
-            <div className="lift-stage-bar">
-              <span />
-              <span />
-              <span />
-              <em>AXIOM</em>
-            </div>
+            <LiftWindowBar title="AXIOM" />
             <div className="lift-stage-grid">
               <aside className="lift-stage-side">
                 <p>{t("landing.learn")}</p>
@@ -194,11 +216,13 @@ export default function LandingPage() {
             <p className="lift-lead">{t("landing.toolsLead")}</p>
             <div className="lift-cards">
               {tools.map((item) => (
-                <Link key={item.title} href={item.href} className="lift-card">
-                  <p className="lift-kicker">{item.kicker}</p>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                  <span>{item.action}</span>
+                <Link key={item.title} href={item.href} className="lift-card lift-window">
+                  <LiftWindowBar title={item.kicker} />
+                  <div className="lift-window-body">
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                    <span className="lift-card-action">{item.action}</span>
+                  </div>
                 </Link>
               ))}
             </div>
@@ -211,10 +235,12 @@ export default function LandingPage() {
             <h2>{t("landing.stepsTitle")}</h2>
             <ol className="lift-cards lift-steps">
               {steps.map((step, index) => (
-                <li key={step.title} className="lift-card">
-                  <p className="lift-kicker">0{index + 1}</p>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
+                <li key={step.title} className="lift-card lift-window">
+                  <LiftWindowBar title={`0${index + 1}`} />
+                  <div className="lift-window-body">
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -223,16 +249,19 @@ export default function LandingPage() {
 
         <section className="lift-section">
           <div className="lift-section-inner">
-            <div className="lift-cta">
-              <h2>{t("landing.ctaTitle")}</h2>
-              <p>{t("landing.ctaBody")}</p>
-              <div className="lift-actions">
-                <Link href="/login?next=/tutor" className="lift-btn-primary">
-                  {t("landing.ctaStart")}
-                </Link>
-                <Link href="/tongjie" className="lift-btn-quiet">
-                  {t("landing.ctaCommunity")}
-                </Link>
+            <div className="lift-cta lift-window">
+              <LiftWindowBar title="AXIOM" />
+              <div className="lift-window-body lift-cta-body">
+                <h2>{t("landing.ctaTitle")}</h2>
+                <p>{t("landing.ctaBody")}</p>
+                <div className="lift-actions">
+                  <Link href="/login?next=/tutor" className="lift-btn-primary">
+                    {t("landing.ctaStart")}
+                  </Link>
+                  <Link href="/tongjie" className="lift-btn-quiet">
+                    {t("landing.ctaCommunity")}
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
@@ -240,6 +269,7 @@ export default function LandingPage() {
       </main>
 
       <SiteFooter />
+      <LandingWordmark />
     </div>
   );
 }

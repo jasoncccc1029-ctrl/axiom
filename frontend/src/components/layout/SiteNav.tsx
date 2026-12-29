@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export function SiteNav({ compact }: { compact?: boolean }) {
   const pathname = usePathname();
-  const { user, loading } = useAuth();
+  const { user } = useAuth();
   const { t } = useI18n();
   const onLogin = pathname === "/login";
   const links = [
@@ -57,9 +57,7 @@ export function SiteNav({ compact }: { compact?: boolean }) {
           ) : null}
           <ThemeToggle inline />
           {!onLogin ? (
-            loading ? (
-              <span className="skeleton hidden h-9 w-16 md:inline-flex" />
-            ) : user ? (
+            user ? (
               <Link href="/home" className="btn-ghost hidden h-9 px-3 md:inline-flex">
                 {t("nav.overview")}
               </Link>

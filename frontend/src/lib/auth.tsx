@@ -43,7 +43,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
     try {
-      const me = await authMe();
+      const me = await Promise.race([
+        authMe(),
+        new Promise<never>((_, reject) => {
+          window.setTimeout(() => reject(new Error("auth timeout")), 4000);
+        }),
+      ]);
       setUser(me);
     } catch {
       setAuthToken(null);
