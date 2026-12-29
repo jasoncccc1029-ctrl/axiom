@@ -1,5 +1,19 @@
 # Axiom Changelog
 
+## 本機首頁提交推上 GitHub — 2026-12-29
+
+### Goal
+把已部屬到正式站的首頁更新寫上 GitHub，讓遠端倉庫與正式站進度一致。
+
+### Changes
+- 已推上 GitHub：`https://github.com/jasoncccc1029-ctrl/axiom`
+- 包含首頁藍色流動、視窗三色鍵、深色方框、頁尾互動字母與登入鈕修正
+- 正式站先前已部屬到 Vercel；這次是把同一批程式寫上 GitHub
+- 已寫入本機 git
+- 已推上 GitHub
+
+---
+
 ## 本機首頁更新部屬到正式站 — 2026-12-29
 
 ### Goal
@@ -10,7 +24,7 @@
 - 正式站已看過首頁藍色流動、蘋果三色鍵、深色視窗方框、頁尾 AXIOM 字母、登入鈕、教學頁與 Axiom community
 - 這次沒有新的後端程式，Railway 維持原正式站
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -24,7 +38,7 @@
 - 加大流動幅度與藍色濃度，背景位置也會跟著漂移
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -39,7 +53,7 @@
 - 登入狀態查詢超過 4 秒會結束等待，避免骨架一直停住
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -54,7 +68,7 @@
 - 滑鼠放到這些方框會放大，三色鍵也會跟著放大
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -70,7 +84,7 @@
 - 頁尾加上巨大 AXIOM 字母，滑過或靠近時會浮起、傾斜
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
