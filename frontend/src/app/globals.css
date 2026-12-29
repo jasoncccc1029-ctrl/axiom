@@ -400,6 +400,24 @@ html.axiom-flow.dark body {
     color: var(--ink-on-deep);
   }
 
+  html:not(.dark) .glass-deep {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 34%),
+      linear-gradient(165deg, rgba(28, 33, 48, 0.94), rgba(12, 15, 22, 0.97));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 1px 0 0 rgba(255, 255, 255, 0.08),
+      0 20px 52px rgba(9, 11, 16, 0.18);
+  }
+
+  html:not(.dark) .glass-deep::before {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 8%, transparent 24%),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, transparent 12%, transparent 88%, rgba(255, 255, 255, 0.04) 100%),
+      linear-gradient(180deg, transparent 86%, rgba(139, 158, 255, 0.12) 100%);
+  }
+
   .glass-inset {
     background:
       linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 70%),
@@ -426,9 +444,13 @@ html.axiom-flow.dark body {
     .glass-ai,
     .glass-card,
     .surface-solid,
-    .panel,
-    .glass-deep {
+    .panel {
       background: var(--surface);
+    }
+
+    .glass-deep {
+      background: #12151d;
+      color: var(--ink-on-deep);
     }
   }
 
@@ -577,13 +599,22 @@ html:not(.axiom-flow) .glass-ai,
 html:not(.axiom-flow) .glass-card,
 html:not(.axiom-flow) .surface-solid,
 html:not(.axiom-flow) .panel,
-html:not(.axiom-flow) .glass-deep,
 html:not(.axiom-flow) .panel-quiet {
   isolation: auto;
   transform: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   background: var(--surface);
+  box-shadow: none;
+}
+
+html:not(.axiom-flow) .glass-deep {
+  isolation: auto;
+  transform: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: #12151d;
+  color: var(--ink-on-deep);
   box-shadow: none;
 }
 
@@ -616,11 +647,17 @@ html:not(.axiom-flow) .glass-float::after {
   .glass-ai,
   .glass-card,
   .surface-solid,
-  .panel,
-  .glass-deep {
+  .panel {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     background: var(--surface);
+  }
+
+  .glass-deep {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #12151d;
+    color: var(--ink-on-deep);
   }
 
   .glass-atmosphere {

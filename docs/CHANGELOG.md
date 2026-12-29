@@ -1,5 +1,21 @@
 # Axiom Changelog
 
+## 首頁底部行動區對比加強 — 2026-12-29
+
+### Goal
+首頁「從你卡住的那一步開始。」區塊在淺色模式下白字太淡，影響閱讀。
+
+### Changes
+- 淺色模式的深色玻璃面板改成較實的深色底，並降低白色反光
+- 說明文字與「先解一題」按鈕改成較亮的白字
+- 同一套深色面板也用在解題卡片，一併提高文字對比
+- 關閉透明或缺少模糊效果時，面板仍維持深色底
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 已寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
 ## 首頁載入更多重新設計 — 2026-12-29
 
 ### Goal
@@ -10,7 +26,7 @@
 - 顯示還剩幾則，按下後短暫顯示載入中
 - 滑過會微微上浮，箭頭往下；按下有回饋
 - 載入完剩餘貼文後，按鈕會收起來
-- 尚未部屬到正式站
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie`
 - 已寫入本機 git
 - 尚未寫上 GitHub
 
@@ -25,7 +41,7 @@
 - 不再顯示「討論 / 打卡 / 提問 / 學長姐」，首頁分頁已經能篩這些類型
 - 貼文已附書卡時，不再另外標科目，書卡上已有科目
 - 沒有書卡的貼文仍保留科目；考題年份、題號、主題與 hashtag 仍會顯示
-- 尚未部屬到正式站
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie`
 - 已寫入本機 git
 - 尚未寫上 GitHub
 
@@ -40,7 +56,7 @@
 - 首頁、討論、個人頁等貼文列改顯示 `an.reads`，不再寫 `@an.reads`
 - 個人公開頁標題與帳號列同樣拿掉 `@`
 - 「個人」頁的公開頁連結改成 `公開頁` 加上帳號，不加 `@`
-- 尚未部屬到正式站
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie`
 - 已寫入本機 git
 - 尚未寫上 GitHub
 
@@ -58,7 +74,8 @@
 - 可用點選或 1–4 / A–D 作答；戰績寫入社群後端
 - 新增 `/tongjie/feedback`：可選意見、問題、建議、其他，送出後留下自己的紀錄
 - 入口放在側欄「對戰」、更多、設定、探索頁學習工具
-- 尚未部屬到正式站
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie/quiz`
+- 後端已部屬到 Railway：`https://axiom-api-production-f4e2.up.railway.app`
 - 已寫入本機 git
 - 尚未寫上 GitHub
 
@@ -73,7 +90,7 @@
 - `/tongjie/search` 書封列：滑鼠停留滿 1 秒後放大預覽
 - 預覽約 196px 寬，離開或按下後收回
 - 點擊仍進入原本書籍頁
-- 尚未部屬到正式站
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie/search`
 - 已寫入本機 git
 - 尚未寫上 GitHub
 
@@ -89,7 +106,7 @@
 - 掃光會輪流自動閃過；滑過、鍵盤焦點或按下時會再閃一次
 - 淺色與深色都有對應亮度；減少動態效果時關閉掃光
 - 卡片仍可點進原本頁面
-- 尚未部屬到正式站
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie/search`
 - 已寫入本機 git
 - 尚未寫上 GitHub
 
@@ -105,7 +122,7 @@
 - 點擊後展開選單：回到頂端、探索、書榜、回 Axiom
 - 懸停、按下、鍵盤焦點有回饋；圖示有掃光；Esc 或點外面會關閉
 - 桌面版仍用左側欄品牌，不顯示這個手機選單
-- 尚未部屬到正式站
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie`
 - 已寫入本機 git
 - 尚未寫上 GitHub
 

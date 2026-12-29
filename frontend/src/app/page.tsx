@@ -104,8 +104,8 @@ export default function LandingPage() {
 
               <Link href="/solver" className="group overflow-hidden rounded-card glass-deep p-6 sm:p-8">
                 <h3 className="text-xl font-semibold tracking-tight">解題</h3>
-                <p className="mt-2 text-[15px] font-medium tracking-tight text-white/80">把過程拆開來看</p>
-                <p className="mt-2 max-w-md text-sm leading-6 text-white/60">
+                <p className="mt-2 text-[15px] font-medium tracking-tight text-white/90">把過程拆開來看</p>
+                <p className="mt-2 max-w-md text-sm leading-6 text-white/75">
                   打字或上傳題目。步驟、答案與驗證分開呈現，方便回頭核對。
                 </p>
                 <div className="mt-8 space-y-2.5 text-[13px] leading-6">
@@ -154,7 +154,7 @@ export default function LandingPage() {
               <h2 className="max-w-lg min-w-0 text-3xl font-semibold tracking-tight [overflow-wrap:break-word] sm:text-4xl">
                 從你卡住的那一步開始。
               </h2>
-              <p className="mt-4 max-w-lg text-[15px] leading-7 text-white/55">
+              <p className="mt-4 max-w-lg text-[15px] leading-7 text-white/80">
                 建立帳號以同步進度，或以訪客先試教學與解題。學習紀錄會跟著你的裝置與帳號走。
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -166,7 +166,7 @@ export default function LandingPage() {
                 </Link>
                 <Link
                   href="/solver"
-                  className="inline-flex h-11 items-center rounded-btn border border-white/15 px-5 text-[13.5px] text-white/80 hover:border-white/30 hover:bg-white/[0.04] hover:text-white active:translate-y-px"
+                  className="inline-flex h-11 items-center rounded-btn border border-white/30 px-5 text-[13.5px] text-white hover:border-white/50 hover:bg-white/[0.08] active:translate-y-px"
                 >
                   先解一題
                 </Link>
