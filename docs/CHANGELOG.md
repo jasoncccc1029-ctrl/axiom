@@ -1,5 +1,18 @@
 # Axiom Changelog
 
+## 本機 Workflow 與前端更新推上 GitHub — 2026-12-29
+
+### Goal
+把已部屬的 Workflow、驗證與前端更新寫進本機 git，並推上 GitHub，讓倉庫與正式站對得上。
+
+### Changes
+- 已寫入本機 git：`8e07f71` `feat: ship recoverable lesson workflow and landing polish`
+- 已推上 GitHub：`https://github.com/jasoncccc1029-ctrl/axiom`
+- 正式站維持既有 Vercel 與 Railway 部屬
+- 本機除錯筆記與暫存抓取檔沒有納入這次提交
+
+---
+
 ## Agent Workflow 部屬到正式站 — 2026-12-29
 
 ### Goal
@@ -11,8 +24,8 @@
 - 正式站已確認 health、`p0_probe`、30 步 `lesson_pack` 模板、Tutor 與 Solver
 - 前端部屬維持既有 Vercel 正式站：`https://axiom-seven-zeta.vercel.app`；教學對話沒有技術詳情，更多頁仍是分組卡片
 - 已部屬到正式站
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -30,8 +43,8 @@
 - 交付條件：結構通過、數學無 FAILED、Critic 為 pass 或 pass_with_warnings；NOT_VERIFIABLE 可交付但必須標示
 - 已用 P1 真實 Ollama 教材證明錯誤公式會被攔截
 - 沒有做 P3 SVG，沒有前端，沒有部署
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -49,8 +62,8 @@
 - 修正 `test_agent_run_and_trace_api_are_service_driven` 的 mock，使其對準實際 Tutor 呼叫路徑
 - 本機已用 Ollama 產出一份三角函數教材範例
 - 沒有做 P2 Verifier，沒有前端，沒有部署
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -67,8 +80,8 @@
 - 新增 `/api/workflows`，不改 `/api/agent/run` 與 `/api/problems/solve`
 - 測試含強制終止 FastAPI 後重啟恢復
 - 沒有部署
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -80,8 +93,8 @@
 ### Changes
 - 新增 `docs/AXIOM_AGENT_WORKFLOW_V2.md`：SQLite 任務佇列、Lease 恢復、Role 介面、三層驗證、DAG 資料模型、Context Budget、狀態機與 P0–P5 路線
 - 這次沒有改前後端程式，沒有新增資料表，沒有部署
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -94,8 +107,8 @@
 - 前端部屬到 Vercel 正式站：`https://axiom-seven-zeta.vercel.app`
 - 正式站已看過教學對話不再出現技術詳情、更多頁分組卡片與精簡側欄、學測試題、首頁、登入註冊切換
 - 這次沒有新的後端程式，Railway 維持原正式站
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -109,8 +122,8 @@
 - 回覆內容、模型名稱，以及需要時的對錯標記仍保留
 - 本機已看過既有斜率對話、新對話送出「你好」後的回覆，以及解題頁
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -126,8 +139,8 @@
 - 進入次要頁時，側欄的更多會保持選取
 - 本機已看過更多頁分組卡片、精簡側欄、學測試題、書榜、討論、學測對戰，以及手機個人頁的更多入口
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -142,8 +155,8 @@
 - 停留後再 zoom in 進入現有首頁；點一下或按 Escape 可略過
 - 本機已看過過場品牌畫面、手機寬度、zoom in 後首頁、開始學習、登入註冊切換與 Axiom community
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -157,8 +170,8 @@
 - 品牌仍可點回首頁，其他導覽連結維持原本滑過樣式
 - 本機已看過首頁品牌滑過、登入頁品牌、登入註冊切換與 Axiom community
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -174,8 +187,8 @@
 - 寫完後拿掉裁切與筆尖，完整顯示 AXIOM COMMUNITY
 - 本機已看過開場書寫、完整草寫、手機寬度、zoom in 後首頁、開始學習與登入註冊切換
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -191,8 +204,8 @@
 - 載入更多仍用精簡版標誌動畫
 - 本機已看過淺色與深色載入、首頁開場、解題、動態、登入註冊切換與 Axiom community
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -208,8 +221,8 @@
 - 淺色、深色與首頁都會跟著目前畫面調整顏色
 - 本機已看過淺色與深色載入、教學頁載入、動態、載入更多、解題、首頁、登入註冊切換與 Axiom community
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -223,8 +236,8 @@
 - 頁面仍可用滾輪、觸控與鍵盤捲動
 - 本機已看過開場、首頁捲動、開始學習、登入註冊切換與 Axiom community
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -240,8 +253,8 @@
 - 系統若開啟減少動態效果，會直接進入首頁
 - 本機已看過開場書寫、zoom in、開始學習、登入註冊切換與 Axiom community
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -254,8 +267,8 @@
 - 前端部屬到 Vercel 正式站：`https://axiom-seven-zeta.vercel.app`
 - 正式站已看過產品示意窗三色鍵、工具卡、步驟卡、底部行動區、教學頁、登入頁與 Axiom community
 - 這次沒有新的後端程式，Railway 維持原正式站
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 
@@ -268,8 +281,8 @@
 - 產品示意窗左上角仍保留蘋果三色鍵
 - 工具卡、步驟卡與底部行動區拿掉三色鍵，只留標題列
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
-- 尚未寫入本機 git
-- 尚未寫上 GitHub
+- 已寫入本機 git
+- 已寫上 GitHub
 
 ---
 

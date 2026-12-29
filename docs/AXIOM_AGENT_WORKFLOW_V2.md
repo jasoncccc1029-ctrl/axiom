@@ -1,7 +1,7 @@
 # AXIOM Agent Workflow — Architecture Proposal V2
 
 **日期：** 2026-12-29  
-**狀態：** V2 已批准。P0、P1、P2 已在本機實作，並已部屬到 Railway 正式站。尚未寫入 git / GitHub。  
+**狀態：** V2 已批准。P0、P1、P2 已在本機實作，並已部屬到 Railway 正式站。已寫入 git / GitHub。  
 **範圍：** P2 已完成三層驗證與有限重試。P3 SVG 尚未開始。
 
 本文件取代 V1 提案中過於簡略的 Worker、驗證與上下文設計。V1 的產品方向維持不變：先做可恢復的 Workflow Engine，再用 `lesson_pack` 跑通「高中數學三角函數完整教材」。現有 Tutor / Solver API 維持原樣。
