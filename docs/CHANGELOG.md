@@ -1,5 +1,19 @@
 # Axiom Changelog
 
+## 本機提交推上 GitHub — 2026-12-29
+
+### Goal
+把已寫入本機 git 的更新推上 GitHub，讓遠端倉庫與正式站進度一致。
+
+### Changes
+- 已推上 GitHub：`https://github.com/jasoncccc1029-ctrl/axiom`
+- 包含學測對戰、意見回饋、首頁開場、英文介面、加載動畫與學測試題改名等本機提交
+- 正式站先前已部屬到 Vercel；這次是把同一批程式寫上 GitHub
+- 已寫入本機 git
+- 已推上 GitHub
+
+---
+
 ## 本機更新部屬到正式站 — 2026-12-29
 
 ### Goal
@@ -10,7 +24,7 @@
 - 正式站已看過首頁開場、流動藍色、開始學習、先解一題、學測試題、設定語言切換
 - 這次沒有新的後端程式，Railway 維持原正式站
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -25,7 +39,7 @@
 - 本機已看過桌機與手機開場，藍色會持續移動
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -42,7 +56,7 @@
 - 本機已看過桌機與手機開場、英文開場，以及開始學習、先解一題、社群公告入口
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -57,7 +71,7 @@
 - 本機已看過學測試題頁、展開側欄、探索頁與設定入口
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie/exams`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -74,7 +88,7 @@
 - 本機已看過設定切到英文、換頁與重新整理後仍是英文，再切回繁體中文
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie/settings`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -91,7 +105,7 @@
 - 本機已看過社群動態、總覽與教學的載入畫面，載入完成後內容會正常出現
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -108,7 +122,7 @@
 - 這版金屬黑首頁後來改成 Antigravity 風格開場，正式站目前是後者
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -124,7 +138,7 @@
 - 點擊仍進入 `/tongjie`
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -140,7 +154,7 @@
 - 關閉透明或缺少模糊效果時，面板仍維持深色底
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -156,7 +170,7 @@
 - 載入完剩餘貼文後，按鈕會收起來
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -171,7 +185,7 @@
 - 沒有書卡的貼文仍保留科目；考題年份、題號、主題與 hashtag 仍會顯示
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -186,7 +200,7 @@
 - 「個人」頁的公開頁連結改成 `公開頁` 加上帳號，不加 `@`
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -205,7 +219,7 @@
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie/quiz`
 - 後端已部屬到 Railway：`https://axiom-api-production-f4e2.up.railway.app`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -220,7 +234,7 @@
 - 點擊仍進入原本書籍頁
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie/search`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -236,7 +250,7 @@
 - 卡片仍可點進原本頁面
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie/search`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
@@ -252,7 +266,7 @@
 - 桌面版仍用左側欄品牌，不顯示這個手機選單
 - 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie`
 - 已寫入本機 git
-- 尚未寫上 GitHub
+- 已推上 GitHub
 
 ---
 
