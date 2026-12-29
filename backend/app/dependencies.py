@@ -65,10 +65,12 @@ def provide_vision_service(request: Request) -> VisionService:
     return get_container(request).vision_service
 
 
-def provide_agent_service(
+def build_agent_service(
     request: Request,
-    db: Session = Depends(get_db),
-    user_id: int = Depends(provide_user_id),
+    db: Session,
+    user_id: int,
+    *,
+    model_provider: ModelProvider | None = None,
 ) -> AgentService:
     container = get_container(request)
     store = SQLiteVectorStore(db)
@@ -78,7 +80,7 @@ def provide_agent_service(
     )
     return AgentService(
         db,
-        container.model_provider,
+        model_provider or container.model_provider,
         tools,
         user_id=user_id,
         adaptive_tutor=AdaptiveTutor(db, user_id),
@@ -86,6 +88,14 @@ def provide_agent_service(
         learning_loop=LearningLoopService(db, user_id),
         learning_state=StudentLearningStateService(db, user_id),
     )
+
+
+def provide_agent_service(
+    request: Request,
+    db: Session = Depends(get_db),
+    user_id: int = Depends(provide_user_id),
+) -> AgentService:
+    return build_agent_service(request, db, user_id)
 
 
 def provide_problem_solver(

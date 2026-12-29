@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>自然模擬考第8回試題</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.calc-space { display: block; width: 100%; }
+body.exam.math .q { margin: 0.45em 0 0.15em; }
+body.exam.math .calc-space.single { height: 22mm; }
+body.exam.math .calc-space.multi { height: 30mm; }
+body.exam.math .calc-space.fill { height: 18mm; }
+body.exam.math .calc-space.mixed { height: 10mm; }
+body.exam.math .formula-line { margin: 0.55em 0; line-height: 1.75; }
+body.exam.math .q.qn-5,
+body.exam.math .q.qn-9,
+body.exam.math .q.qn-11,
+body.exam.math .q.qn-17,
+body.exam.math h2.fillsec,
+body.exam.math h3.fillsec { page-break-before: always; }
+body.exam.natural .q { margin: 0.45em 0 0.15em; }
+body.exam.natural .calc-space { height: 18mm; }
+h1.formula, h2.formula, h3.formula { page-break-before: always; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body class="exam natural">
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考試題（自編練習）</h2>
+  <h3>自然考科</h3>
+  <p class="paper-no">第 8 回　試題</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：110 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    
+<p>選擇題計分方式：</p>
+<ul>
+<li>單選題：每題有 n 個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。</li>
+<li>多選題：每題有 n 個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯 k 個選項者，得該題 (n−2k)/n 的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。</li>
+</ul>
+
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">第壹部分、選擇題（占 72 分）</h1>
+<div class="hint">說明：第 1 至 36 題，含單選題與多選題，每題 2 分。</div>
+<h2 class="sec">地球科學（第 1–9 題）</h2>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> （單選題）</p>
+<p class="stem">酸雨的形成，與下列哪一組氣體關係最密切？</p>
+<div class="opts-row"><span class="opt">(A) 氮氣與氧氣</span><span class="opt">(B) 二氧化硫與氮氧化物</span><span class="opt">(C) 氦氣與氖氣</span><span class="opt">(D) 氫氣與臭氧（僅平流層臭氧，與降水酸鹼無關）</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> （單選題）</p>
+<p class="stem">未受污染的雨水通常略呈酸性，主要原因為何？</p>
+<div class="opts-row"><span class="opt">(A) 雨水溶有二氧化碳，形成碳酸</span><span class="opt">(B) 雨水含大量氫氧化鈉</span><span class="opt">(C) 雨水完全不含任何溶解物質，所以 pH 必為 1</span><span class="opt">(D) 雨水中的氮氣會解離出大量氫氧根</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> （單選題）</p>
+<p class="stem">石灰岩地形（喀斯特）的溶蝕，與下列何種作用最相關？</p>
+<div class="opts-row"><span class="opt">(A) 含碳酸的水溶解碳酸鈣</span><span class="opt">(B) 石灰岩與氧氣劇烈燃燒</span><span class="opt">(C) 石灰岩不受任何水溶液影響</span><span class="opt">(D) 只有強鹼才能溶解石灰岩，雨水完全不能</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-4">
+<p class="stem"><span class="qn">4.</span> （多選題）</p>
+<p class="stem">下列哪些現象與化學風化或水溶液作用較密切？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 石灰岩洞穴形成</span><span class="opt">(B) 鐵礦物氧化生鏽形成紅褐色土壤</span><span class="opt">(C) 隕石坑由撞擊直接形成</span><span class="opt">(D) 長石水解形成黏土礦物</span><span class="opt">(E) 地球自轉造成晝夜交替</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-5">
+<p class="stem"><span class="qn">5.</span> （單選題）</p>
+<p class="stem">火山噴發常釋出二氧化硫等氣體。這些氣體進入大氣後，較可能造成？</p>
+<div class="opts-row"><span class="opt">(A) 形成硫酸鹽氣膠或酸性降水，並可能短暫影響氣候</span><span class="opt">(B) 立刻使全球氧氣消失</span><span class="opt">(C) 使所有海水變成純水</span><span class="opt">(D) 停止板塊運動</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-6">
+<p class="stem"><span class="qn">6.</span> （單選題）</p>
+<p class="stem">海水呈弱鹼性，表面海水 pH 約為？</p>
+<div class="opts-row"><span class="opt">(A) 2</span><span class="opt">(B) 4</span><span class="opt">(C) 7.0 且永遠不變</span><span class="opt">(D) 8.1 左右</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-7">
+<p class="stem"><span class="qn">7.</span> （多選題）</p>
+<p class="stem">下列有關大氣組成與性質的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 現今大氣以氮氣與氧氣為主</span><span class="opt">(B) 二氧化碳在大氣中含量遠低於氮氣，但仍是重要溫室氣體</span><span class="opt">(C) 臭氧主要分布在平流層，可吸收部分紫外線</span><span class="opt">(D) 大氣壓力隨高度增加而增加</span><span class="opt">(E) 對流層是天氣現象主要發生的層次</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-8">
+<p class="stem"><span class="qn">8.</span> （單選題）</p>
+<p class="stem">工業革命以來，大氣二氧化碳濃度上升，海洋吸收部分二氧化碳後，長期較可能出現？</p>
+<div class="opts-row"><span class="opt">(A) 海水 pH 下降</span><span class="opt">(B) 海水 pH 上升到 14</span><span class="opt">(C) 海水完全不含碳酸氫根</span><span class="opt">(D) 海洋不再與大氣交換氣體</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-9">
+<p class="stem"><span class="qn">9.</span> （單選題）</p>
+<p class="stem">臺灣北部與東北部冬季常有較多降水，與下列何者最相關？</p>
+<div class="opts-row"><span class="opt">(A) 東北季風帶來水氣，受地形抬升易成雲致雨</span><span class="opt">(B) 冬季太陽直射臺灣，對流最旺盛</span><span class="opt">(C) 冬季臺灣完全不受季風影響</span><span class="opt">(D) 降水只發生在沒有山脈的地區</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">物理（第 10–18 題）</h2>
+<div class="q qn-10">
+<p class="stem"><span class="qn">10.</span> （單選題）</p>
+<p class="stem">化學反應常伴隨能量變化。若某反應使周圍環境溫度上升，此反應較可能是？</p>
+<div class="opts-row"><span class="opt">(A) 吸熱反應，系統吸收熱量</span><span class="opt">(B) 放熱反應，系統放出熱量</span><span class="opt">(C) 與能量守恆矛盾，因此不可能發生</span><span class="opt">(D) 只改變體積，不涉及能量</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-11">
+<p class="stem"><span class="qn">11.</span> （單選題）</p>
+<p class="stem">質量 $0.20\,\mathrm{kg}$ 的水溶液，因放熱反應溫度上升 $5.0^\circ\mathrm{C}$。若溶液比熱近似 $4.0\times 10^3\,\mathrm{J/(kg\cdot^\circ C)}$，且熱量未散失，溶液吸收（獲得）的熱量為何？</p>
+<div class="opts-row"><span class="opt">(A) $4.0\times 10^2\,\mathrm{J}$</span><span class="opt">(B) $4.0\times 10^3\,\mathrm{J}$</span><span class="opt">(C) $8.0\times 10^3\,\mathrm{J}$</span><span class="opt">(D) $2.0\times 10^4\,\mathrm{J}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-12">
+<p class="stem"><span class="qn">12.</span> （多選題）</p>
+<p class="stem">下列有關能量的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 能量可轉換形式，但總量在封閉系統中守恆</span><span class="opt">(B) 動能與物體質量、速率有關</span><span class="opt">(C) 重力位能只與顏色有關，與高度無關</span><span class="opt">(D) 電池可將化學能轉換為電能</span><span class="opt">(E) 熱量與溫度是同一個物理量，單位完全相同</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-13">
+<p class="stem"><span class="qn">13.</span> （單選題）</p>
+<p class="stem">一物體質量 $2.0\,\mathrm{kg}$，速度由 $3.0\,\mathrm{m/s}$ 增為 $5.0\,\mathrm{m/s}$。動能增加多少？</p>
+<div class="opts-row"><span class="opt">(A) $4.0\,\mathrm{J}$</span><span class="opt">(B) $8.0\,\mathrm{J}$</span><span class="opt">(C) $16\,\mathrm{J}$</span><span class="opt">(D) $25\,\mathrm{J}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-14">
+<p class="stem"><span class="qn">14.</span> （單選題）</p>
+<p class="stem">將物體舉高，重力位能增加。若質量 $1.0\,\mathrm{kg}$ 的物體升高 $2.0\,\mathrm{m}$，取 $g=10\,\mathrm{m/s^2}$，重力位能增加？</p>
+<div class="opts-row"><span class="opt">(A) $2.0\,\mathrm{J}$</span><span class="opt">(B) $5.0\,\mathrm{J}$</span><span class="opt">(C) $10\,\mathrm{J}$</span><span class="opt">(D) $20\,\mathrm{J}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-15">
+<p class="stem"><span class="qn">15.</span> （多選題）</p>
+<p class="stem">下列有關溫度與熱的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-col"><p>(A) 熱量會自發由高溫物體流向低溫物體</p><p>(B) 溫度是描述冷熱程度的物理量</p><p>(C) 熱平衡時，兩物體溫度相同</p><p>(D) 比熱愈大的物質，吸收相同熱量時溫度一定上升愈多（質量相同）</p><p>(E) 熱量的單位可以是焦耳</p></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-16">
+<p class="stem"><span class="qn">16.</span> （單選題）</p>
+<p class="stem">實驗室以電熱器加熱溶液。若電熱器功率 $100\,\mathrm{W}$，加熱 $50\,\mathrm{s}$，消耗電能多少？</p>
+<div class="opts-row"><span class="opt">(A) $2.0\,\mathrm{J}$</span><span class="opt">(B) $50\,\mathrm{J}$</span><span class="opt">(C) $150\,\mathrm{J}$</span><span class="opt">(D) $500\,\mathrm{J}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-17">
+<p class="stem"><span class="qn">17.</span> （單選題）</p>
+<p class="stem">下列何者屬於再生能源？</p>
+<div class="opts-row"><span class="opt">(A) 煤</span><span class="opt">(B) 石油</span><span class="opt">(C) 天然氣</span><span class="opt">(D) 太陽能</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-18">
+<p class="stem"><span class="qn">18.</span> （多選題）</p>
+<p class="stem">下列有關功與功率的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 功率是單位時間所作的功或轉換的能量</span><span class="opt">(B) 功率的 SI 單位是瓦特（W）</span><span class="opt">(C) 作功一定使物體溫度降到絕對零度</span><span class="opt">(D) 若力與位移同方向，該力對物體作正功</span><span class="opt">(E) 功率愈大，代表作相同功所需時間一定愈長</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">化學（第 19–27 題）</h2>
+<div class="q qn-19">
+<p class="stem"><span class="qn">19.</span> （單選題）</p>
+<p class="stem">下列何者為阿瑞尼斯定義下的酸？</p>
+<div class="opts-row"><span class="opt">(A) 在水中可產生 $\mathrm{H^+}$（或 $\mathrm{H_3O^+}$）的物質</span><span class="opt">(B) 在水中只產生 $\mathrm{OH^-}$ 的物質</span><span class="opt">(C) 既不產生 $\mathrm{H^+}$ 也不產生 $\mathrm{OH^-}$ 的鹽類，且一定呈中性</span><span class="opt">(D) 任何含氫原子的化合物</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-20">
+<p class="stem"><span class="qn">20.</span> （單選題）</p>
+<p class="stem">$25^\circ\mathrm{C}$ 時，某溶液 $\mathrm{pH}=3$，其 $[\mathrm{H^+}]$ 為何？</p>
+<div class="opts-row"><span class="opt">(A) $1.0\times 10^{-3}\,\mathrm{M}$</span><span class="opt">(B) $1.0\times 10^{-7}\,\mathrm{M}$</span><span class="opt">(C) $1.0\times 10^{-11}\,\mathrm{M}$</span><span class="opt">(D) $3.0\,\mathrm{M}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-21">
+<p class="stem"><span class="qn">21.</span> （多選題）</p>
+<p class="stem">下列有關酸鹼的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 酸性溶液 $\mathrm{pH}&lt;7$（$25^\circ\mathrm{C}$）</span><span class="opt">(B) 鹼性溶液 $[\mathrm{OH^-}]&gt;[\mathrm{H^+}]$</span><span class="opt">(C) 中和反應可生成鹽與水</span><span class="opt">(D) pH 愈小，酸性愈弱</span><span class="opt">(E) 所有鹽類水溶液都一定是中性</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-22">
+<p class="stem"><span class="qn">22.</span> （單選題）</p>
+<p class="stem">$0.10\,\mathrm{M}$ 鹽酸 $20.0\,\mathrm{mL}$ 與 $0.10\,\mathrm{M}$ 氫氧化鈉溶液完全中和，需要氫氧化鈉溶液體積為何？</p>
+<div class="opts-row"><span class="opt">(A) $10.0\,\mathrm{mL}$</span><span class="opt">(B) $20.0\,\mathrm{mL}$</span><span class="opt">(C) $30.0\,\mathrm{mL}$</span><span class="opt">(D) $40.0\,\mathrm{mL}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-23">
+<p class="stem"><span class="qn">23.</span> （單選題）</p>
+<p class="stem">下列指示劑在酸性溶液中的顏色判斷，何者最合理？（以常見教學用指示劑為準）</p>
+<div class="opts-row"><span class="opt">(A) 石蕊在酸性中呈藍色</span><span class="opt">(B) 石蕊在酸性中呈紅色</span><span class="opt">(C) 酚酞在強酸中呈深紅色</span><span class="opt">(D) 所有指示劑在任何 pH 都是同一顏色</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-24">
+<p class="stem"><span class="qn">24.</span> （多選題）</p>
+<p class="stem">下列反應哪些屬於氧化還原？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) $2\mathrm{H_2}+\mathrm{O_2}\rightarrow 2\mathrm{H_2O}$</span><span class="opt">(B) $\mathrm{Zn}+\mathrm{Cu^{2+}}\rightarrow\mathrm{Zn^{2+}}+\mathrm{Cu}$</span><span class="opt">(C) $\mathrm{HCl}+\mathrm{NaOH}\rightarrow\mathrm{NaCl}+\mathrm{H_2O}$</span><span class="opt">(D) $2\mathrm{Na}+\mathrm{Cl_2}\rightarrow 2\mathrm{NaCl}$</span><span class="opt">(E) $\mathrm{NaCl}(aq)+\mathrm{AgNO_3}(aq)\rightarrow\mathrm{AgCl}(s)+\mathrm{NaNO_3}(aq)$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-25">
+<p class="stem"><span class="qn">25.</span> （單選題）</p>
+<p class="stem">在 $\mathrm{MnO_2}$ 催化下，過氧化氫分解：$2\mathrm{H_2O_2}\rightarrow 2\mathrm{H_2O}+\mathrm{O_2}$。此反應中，過氧化氫的角色最合理的描述是？</p>
+<div class="opts-row"><span class="opt">(A) 只被氧化，不被還原</span><span class="opt">(B) 同時發生氧化與還原（自身氧化還原）</span><span class="opt">(C) 不是氧化還原，因為有催化劑</span><span class="opt">(D) 氧的氧化數完全不變</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-26">
+<p class="stem"><span class="qn">26.</span> （單選題）</p>
+<p class="stem">稀釋濃硫酸時，正確操作為何？</p>
+<div class="opts-row"><span class="opt">(A) 把水倒入濃硫酸中，並迅速攪拌</span><span class="opt">(B) 把濃硫酸沿器壁慢慢注入水中，並攪拌散熱</span><span class="opt">(C) 把濃硫酸與水在密閉瓶中劇烈搖晃，不必散熱</span><span class="opt">(D) 直接用手混合，因為稀釋會吸熱</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-27">
+<p class="stem"><span class="qn">27.</span> （多選題）</p>
+<p class="stem">下列有關氧化數的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 單質的氧化數為 0</span><span class="opt">(B) 化合物中，氧的氧化數通常為 $-2$（過氧化物等例外）</span><span class="opt">(C) 氧化數升高代表被還原</span><span class="opt">(D) 氧化數降低代表被還原</span><span class="opt">(E) 離子化合物中，鹼金屬離子氧化數常為 $+1$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">生物（第 28–36 題）</h2>
+<div class="q qn-28">
+<p class="stem"><span class="qn">28.</span> （單選題）</p>
+<p class="stem">人體胃液呈強酸性，主要因為胃腺分泌？</p>
+<div class="opts-row"><span class="opt">(A) 鹽酸</span><span class="opt">(B) 氫氧化鈉</span><span class="opt">(C) 碳酸氫鈉且濃度極高使 pH 大於 10</span><span class="opt">(D) 澱粉</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-29">
+<p class="stem"><span class="qn">29.</span> （單選題）</p>
+<p class="stem">小腸內消化需要較接近中性或弱鹼的環境。胰液與膽汁進入小腸，有助於？</p>
+<div class="opts-row"><span class="opt">(A) 中和來自胃的酸性食糜</span><span class="opt">(B) 使小腸 pH 降到 1</span><span class="opt">(C) 停止所有酵素作用</span><span class="opt">(D) 把蛋白質全部變成核酸</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-30">
+<p class="stem"><span class="qn">30.</span> （多選題）</p>
+<p class="stem">下列有關酵素與 pH 的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 胃蛋白酶在酸性環境作用較佳</span><span class="opt">(B) 多數酵素有最適 pH</span><span class="opt">(C) 過酸或過鹼可能使酵素活性下降</span><span class="opt">(D) 所有酵素最適 pH 都是 7</span><span class="opt">(E) pH 不影響蛋白質構造，因此不影響酵素</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-31">
+<p class="stem"><span class="qn">31.</span> （單選題）</p>
+<p class="stem">血液 pH 必須維持相對穩定。人體主要緩衝與調節機制涉及？</p>
+<div class="opts-row"><span class="opt">(A) 呼吸系統排出二氧化碳，以及腎臟調節氫離子與碳酸氫根等</span><span class="opt">(B) 只靠皮膚排出鹽酸</span><span class="opt">(C) 血液 pH 可以任意變動到 2 或 12 而無生理影響</span><span class="opt">(D) 紅血球進行光合作用調節 pH</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-32">
+<p class="stem"><span class="qn">32.</span> （單選題）</p>
+<p class="stem">有氧呼吸中，葡萄糖氧化分解，最終電子傳遞給氧。氧在此過程的角色較接近？</p>
+<div class="opts-row"><span class="opt">(A) 最終電子接受者，被還原生成水</span><span class="opt">(B) 被氧化生成二氧化碳的唯一原料</span><span class="opt">(C) 與呼吸作用無關</span><span class="opt">(D) 只在光合作用中出現</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-33">
+<p class="stem"><span class="qn">33.</span> （多選題）</p>
+<p class="stem">下列有關光合作用與呼吸作用的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 光合作用把光能轉換為化學能</span><span class="opt">(B) 呼吸作用可分解有機物並釋放能量</span><span class="opt">(C) 兩者都涉及氧化還原與能量轉換</span><span class="opt">(D) 光合作用只在動物粒線體進行</span><span class="opt">(E) 呼吸作用不需要酵素</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-34">
+<p class="stem"><span class="qn">34.</span> （單選題）</p>
+<p class="stem">植物氣孔開閉可調節？</p>
+<div class="opts-row"><span class="opt">(A) 氣體交換與蒸散</span><span class="opt">(B) 根毛吸收礦物質的唯一途徑，且與氣體無關</span><span class="opt">(C) 細胞分裂的染色體數目</span><span class="opt">(D) 種子的基因序列</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-35">
+<p class="stem"><span class="qn">35.</span> （單選題）</p>
+<p class="stem">人體運動時肌肉若供氧不足，可能進行乳酸發酵。此過程的意義之一是？</p>
+<div class="opts-row"><span class="opt">(A) 在缺氧時仍能產生少量 ATP</span><span class="opt">(B) 產生大量氧氣供全身使用</span><span class="opt">(C) 完全取代有氧呼吸且效率更高</span><span class="opt">(D) 使血糖立刻變成肝糖並停止代謝</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-36">
+<p class="stem"><span class="qn">36.</span> （多選題）</p>
+<p class="stem">下列哪些屬於人體維持恆定的例子？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 體溫調節</span><span class="opt">(B) 血糖濃度調節</span><span class="opt">(C) 血液 pH 調節</span><span class="opt">(D) 體溫可任意升至 $50^\circ\mathrm{C}$ 而不需調節</span><span class="opt">(E) 細胞外液滲透壓調節</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h1 class="sec">第貳部分、混合題（占 56 分）</h1>
+<div class="hint">說明：本部分共 6 題組，請依各題配分作答。</div>
+<h2 class="sec">第 37–39 題　探究與實作：以滴定測定食醋濃度</h2>
+<p>學生以 $0.10\,\mathrm{M}$ $\mathrm{NaOH}$ 滴定 $10.0\,\mathrm{mL}$ 食醋稀釋液（已由原食醋稀釋 10 倍），以酚酞為指示劑，達滴定終點時用去 $\mathrm{NaOH}$ $12.0\,\mathrm{mL}$。假設食醋中的酸全部以醋酸（一元酸）計算。</p>
+<div class="q qn-37">
+<p class="stem"><span class="qn">37.</span> （2 分）</p>
+<p class="stem">滴定終點時，稀釋食醋中醋酸的物質的量為何？</p>
+<div class="opts-row"><span class="opt">(A) $1.2\times 10^{-3}\,\mathrm{mol}$</span><span class="opt">(B) $1.2\times 10^{-2}\,\mathrm{mol}$</span><span class="opt">(C) $0.10\,\mathrm{mol}$</span><span class="opt">(D) $12\,\mathrm{mol}$</span><span class="opt">(E) $1.0\times 10^{-4}\,\mathrm{mol}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-38">
+<p class="stem"><span class="qn">38.</span> （3 分）</p>
+<p class="stem">原食醋中醋酸的體積莫耳濃度為何？</p>
+<div class="opts-row"><span class="opt">(A) $0.012\,\mathrm{M}$</span><span class="opt">(B) $0.12\,\mathrm{M}$</span><span class="opt">(C) $1.2\,\mathrm{M}$</span><span class="opt">(D) $12\,\mathrm{M}$</span><span class="opt">(E) $0.10\,\mathrm{M}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-39">
+<p class="stem"><span class="qn">39.</span> （3 分，非選擇題）</p>
+<p class="stem">寫出醋酸與氫氧化鈉反應的平衡化學方程式（醋酸以 $\mathrm{CH_3COOH}$ 表示）。</p>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 40–42 題　酸雨與石材</h2>
+<p>某校門口大理石臺階（主要成分碳酸鈣）多年後表面變粗糙。附近空氣品質監測曾測得二氧化硫濃度偏高。雨水樣本 pH 為 4.2。</p>
+<div class="q qn-40">
+<p class="stem"><span class="qn">40.</span> （2 分）</p>
+<p class="stem">此雨水樣本較合理的歸類是？</p>
+<div class="opts-row"><span class="opt">(A) 強鹼性</span><span class="opt">(B) 中性</span><span class="opt">(C) 酸性，且酸度高於未受污染、僅含碳酸的雨水</span><span class="opt">(D) pH 大於 7，屬於鹼雨</span><span class="opt">(E) 無法判斷，因為 pH 與酸鹼無關</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-41">
+<p class="stem"><span class="qn">41.</span> （4 分）</p>
+<p class="stem">大理石受酸雨侵蝕的主要化學原因為何？</p>
+<div class="opts-row"><span class="opt">(A) 酸與碳酸鈣反應，使石材溶解或崩解</span><span class="opt">(B) 酸雨使碳酸鈣變成純金</span><span class="opt">(C) 大理石不與任何酸反應</span><span class="opt">(D) 侵蝕只因風力，與化學無關</span><span class="opt">(E) 酸雨使石材進行光合作用而剝落</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-42">
+<p class="stem"><span class="qn">42.</span> （2 分，非選擇題）</p>
+<p class="stem">寫出二氧化硫形成酸雨過程中，一種可能生成的酸的名稱或化學式。</p>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 43–46 題　放熱中和與溫度</h2>
+<p>學生將 $50\,\mathrm{mL}$ 稀鹽酸與 $50\,\mathrm{mL}$ 氫氧化鈉溶液混合，溶液溫度由 $25.0^\circ\mathrm{C}$ 升至 $28.4^\circ\mathrm{C}$。假設混合液總質量 $100\,\mathrm{g}$（即 $0.100\,\mathrm{kg}$），比熱近似 $4.2\times 10^3\,\mathrm{J/(kg\cdot^\circ C)}$，熱量散失可忽略。</p>
+<div class="q qn-43">
+<p class="stem"><span class="qn">43.</span> （2 分）</p>
+<p class="stem">混合後溫度上升，表示中和反應主要為？</p>
+<div class="opts-row"><span class="opt">(A) 放熱反應</span><span class="opt">(B) 吸熱反應</span><span class="opt">(C) 沒有能量變化</span><span class="opt">(D) 核融合</span><span class="opt">(E) 只改變顏色，不涉及熱</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-44">
+<p class="stem"><span class="qn">44.</span> （3 分）</p>
+<p class="stem">混合液獲得的熱量約為？</p>
+<div class="opts-row"><span class="opt">(A) $1.4\times 10^2\,\mathrm{J}$</span><span class="opt">(B) $1.4\times 10^3\,\mathrm{J}$</span><span class="opt">(C) $3.4\times 10^3\,\mathrm{J}$</span><span class="opt">(D) $1.4\times 10^4\,\mathrm{J}$</span><span class="opt">(E) $4.2\times 10^4\,\mathrm{J}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-45">
+<p class="stem"><span class="qn">45.</span> （3 分）</p>
+<p class="stem">若改用相同體積但濃度更高的酸鹼，且仍完全中和、體積與比熱相近，溫度上升通常會？</p>
+<div class="opts-row"><span class="opt">(A) 較大，因為反應的酸與鹼較多，放出熱量較多</span><span class="opt">(B) 一定變小</span><span class="opt">(C) 完全不變</span><span class="opt">(D) 溫度會下降到 $0^\circ\mathrm{C}$</span><span class="opt">(E) 與濃度無關</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-46">
+<p class="stem"><span class="qn">46.</span> （3 分，非選擇題）</p>
+<p class="stem">寫出強酸與強鹼中和的淨離子方程式。</p>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 47–49 題　酵素活性與 pH</h2>
+<p>學生測定某蛋白酶在不同 pH 的相對活性：</p>
+<table class="content"><tbody>
+<tr><th>pH</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th></tr>
+<tr><td>相對活性</td><td>15</td><td>40</td><td>95</td><td>70</td><td>20</td></tr>
+</tbody></table>
+<div class="q qn-47">
+<p class="stem"><span class="qn">47.</span> （2 分）</p>
+<p class="stem">依表中數據，此酵素最適 pH 最接近？</p>
+<div class="opts-row"><span class="opt">(A) 2</span><span class="opt">(B) 4</span><span class="opt">(C) 6</span><span class="opt">(D) 8</span><span class="opt">(E) 10</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-48">
+<p class="stem"><span class="qn">48.</span> （4 分）</p>
+<p class="stem">下列推論何者最合理？</p>
+<div class="opts-row"><span class="opt">(A) 此酵素在過酸或過鹼環境活性下降</span><span class="opt">(B) 此酵素在任何 pH 活性都相同</span><span class="opt">(C) pH=2 時活性最高</span><span class="opt">(D) 酵素活性與 pH 無關</span><span class="opt">(E) pH=10 時活性高於 pH=6</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-49">
+<p class="stem"><span class="qn">49.</span> （2 分，非選擇題）</p>
+<p class="stem">若要更精確找出最適 pH，實驗設計可如何改進？寫出一項即可。</p>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 50–52 題　呼吸作用與氧化還原</h2>
+<p>有氧呼吸可簡寫為：</p>
+<p>$$\mathrm{C_6H_{12}O_6}+6\mathrm{O_2}\rightarrow 6\mathrm{CO_2}+6\mathrm{H_2O}$$</p>
+<div class="q qn-50">
+<p class="stem"><span class="qn">50.</span> （2 分）</p>
+<p class="stem">此反應中，葡萄糖的碳最終主要變成？</p>
+<div class="opts-row"><span class="opt">(A) 二氧化碳</span><span class="opt">(B) 氧氣</span><span class="opt">(C) 氮氣</span><span class="opt">(D) 臭氧</span><span class="opt">(E) 氨</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-51">
+<p class="stem"><span class="qn">51.</span> （3 分）</p>
+<p class="stem">就氧化還原觀點，葡萄糖在有氧呼吸中主要被？</p>
+<div class="opts-row"><span class="opt">(A) 氧化</span><span class="opt">(B) 還原成更多葡萄糖</span><span class="opt">(C) 中和成鹽</span><span class="opt">(D) 昇華</span><span class="opt">(E) 水解成氯化鈉</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-52">
+<p class="stem"><span class="qn">52.</span> （4 分）</p>
+<p class="stem">下列何者正確？</p>
+<div class="opts-row"><span class="opt">(A) 氧被還原，葡萄糖被氧化</span><span class="opt">(B) 氧被氧化，葡萄糖被還原</span><span class="opt">(C) 兩者氧化數都不變</span><span class="opt">(D) 此反應不是氧化還原</span><span class="opt">(E) 產物中沒有水</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 53–56 題　胃藥與中和</h2>
+<p>某制酸劑含氫氧化鎂 $\mathrm{Mg(OH)_2}$。胃酸主要成分為鹽酸。</p>
+<div class="q qn-53">
+<p class="stem"><span class="qn">53.</span> （2 分）</p>
+<p class="stem">氫氧化鎂緩解胃酸過多，主要利用？</p>
+<div class="opts-row"><span class="opt">(A) 酸鹼中和</span><span class="opt">(B) 光合作用</span><span class="opt">(C) 核分裂</span><span class="opt">(D) 昇華</span><span class="opt">(E) 電解還原成金屬鎂並在胃中燃燒</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-54">
+<p class="stem"><span class="qn">54.</span> （3 分）</p>
+<p class="stem">$1\,\mathrm{mol}$ $\mathrm{Mg(OH)_2}$ 完全中和鹽酸，最多可消耗多少莫耳 $\mathrm{HCl}$？</p>
+<div class="opts-row"><span class="opt">(A) $0.5\,\mathrm{mol}$</span><span class="opt">(B) $1\,\mathrm{mol}$</span><span class="opt">(C) $2\,\mathrm{mol}$</span><span class="opt">(D) $3\,\mathrm{mol}$</span><span class="opt">(E) $4\,\mathrm{mol}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-55">
+<p class="stem"><span class="qn">55.</span> （3 分）</p>
+<p class="stem">下列敘述何者正確？</p>
+<div class="opts-row"><span class="opt">(A) 過量服用制酸劑可能使胃中 pH 過度上升，影響消化</span><span class="opt">(B) 制酸劑可以無限量服用，因為胃永遠需要強鹼</span><span class="opt">(C) 氫氧化鎂與鹽酸反應不會生成水</span><span class="opt">(D) 胃酸過多時應再喝濃鹽酸以中和</span><span class="opt">(E) 中和反應與離子無關</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-56">
+<p class="stem"><span class="qn">56.</span> （4 分，非選擇題）</p>
+<p class="stem">寫出氫氧化鎂與鹽酸反應的平衡化學方程式。</p>
+<div class="calc-space natural"></div>
+</div>
+<p><strong>試題結束</strong></p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

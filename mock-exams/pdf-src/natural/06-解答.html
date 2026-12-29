@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>自然模擬考第6回答案</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考參考答案（自編練習）</h2>
+  <h3>自然考科</h3>
+  <p class="paper-no">第 6 回　參考答案</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：110 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    <p>本冊提供選擇題答案、非選擇題參考答案與評分說明，供練習後核對。考試時請勿翻閱。</p>
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">學測自然考科模擬考 第6回　解答</h1>
+<p>本卷為自編練習用模擬考，非大考中心官方試題。範圍：必修物理、化學、生物、地球科學（含探究與實作）。</p>
+<hr>
+<h2 class="sec">答案總表</h2>
+<h3 class="sec">第壹部分（每題 2 分）</h3>
+<table class="content"><tbody>
+<tr><th>題號</th><th>答案</th><th>題號</th><th>答案</th><th>題號</th><th>答案</th><th>題號</th><th>答案</th></tr>
+<tr><td>1</td><td>B</td><td>10</td><td>B</td><td>19</td><td>B</td><td>28</td><td>B</td></tr>
+<tr><td>2</td><td>B</td><td>11</td><td>D</td><td>20</td><td>C</td><td>29</td><td>A</td></tr>
+<tr><td>3</td><td>B</td><td>12</td><td>ACD</td><td>21</td><td>ACE</td><td>30</td><td>ABD</td></tr>
+<tr><td>4</td><td>C</td><td>13</td><td>C</td><td>22</td><td>C</td><td>31</td><td>B</td></tr>
+<tr><td>5</td><td>ACE</td><td>14</td><td>C</td><td>23</td><td>B</td><td>32</td><td>C</td></tr>
+<tr><td>6</td><td>B</td><td>15</td><td>ABC</td><td>24</td><td>ABC</td><td>33</td><td>ABC</td></tr>
+<tr><td>7</td><td>A</td><td>16</td><td>B</td><td>25</td><td>C</td><td>34</td><td>B</td></tr>
+<tr><td>8</td><td>ABD</td><td>17</td><td>B</td><td>26</td><td>A</td><td>35</td><td>B</td></tr>
+<tr><td>9</td><td>B</td><td>18</td><td>ABD</td><td>27</td><td>ABCE</td><td>36</td><td>ABD</td></tr>
+</tbody></table>
+<p>多選題計分：答錯 $k$ 個選項得 $\dfrac{5-2k}{5}\times 2$ 分；低於零分以零分計。</p>
+<h3 class="sec">第貳部分</h3>
+<table class="content"><tbody>
+<tr><th>題號</th><th>配分</th><th>答案</th></tr>
+<tr><td>37</td><td>2</td><td>A</td></tr>
+<tr><td>38</td><td>3</td><td>A</td></tr>
+<tr><td>39</td><td>3</td><td>見詳解</td></tr>
+<tr><td>40</td><td>2</td><td>B</td></tr>
+<tr><td>41</td><td>4</td><td>A</td></tr>
+<tr><td>42</td><td>2</td><td>見詳解</td></tr>
+<tr><td>43</td><td>2</td><td>A</td></tr>
+<tr><td>44</td><td>3</td><td>C</td></tr>
+<tr><td>45</td><td>3</td><td>A</td></tr>
+<tr><td>46</td><td>3</td><td>$10\,\mathrm{m/s}$</td></tr>
+<tr><td>47</td><td>2</td><td>B</td></tr>
+<tr><td>48</td><td>4</td><td>D</td></tr>
+<tr><td>49</td><td>2</td><td>見詳解</td></tr>
+<tr><td>50</td><td>2</td><td>B</td></tr>
+<tr><td>51</td><td>3</td><td>C</td></tr>
+<tr><td>52</td><td>4</td><td>A</td></tr>
+<tr><td>53</td><td>2</td><td>A</td></tr>
+<tr><td>54</td><td>3</td><td>B</td></tr>
+<tr><td>55</td><td>3</td><td>A</td></tr>
+<tr><td>56</td><td>4</td><td>$\mathrm{CaCO_3}+2\mathrm{HCl}\rightarrow\mathrm{CaCl_2}+\mathrm{H_2O}+\mathrm{CO_2}$</td></tr>
+</tbody></table>
+<p>第貳部分非選擇題合計 14 分（第 39、42、46、49、56 題）。</p>
+<hr>
+<h2 class="sec">第壹部分詳解</h2>
+<h3 class="sec">地球科學</h3>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> B**</p>
+<p class="stem">聖嬰年信風減弱，西太平洋暖水向東擴張，東太平洋海溫異常升高，秘魯外海湧升流減弱。（A）較接近反聖嬰；（C）（D）（E）與聖嬰機制不符。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> B**</p>
+<p class="stem">黑潮是北太平洋西方邊界流，高溫、流速快，沿臺灣東岸北上。水色深藍，並非因泥沙得名；夏季仍存在。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">3.</span> B**</p>
+<p class="stem">離岸風把表層海水帶離海岸，深層冷水上湧，常帶來營養鹽，有利漁場形成。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">4.</span> C**</p>
+<p class="stem">副熱帶蒸發大於降水，表層鹽度通常較高。赤道多雨、河口、融冰與大量淡水注入都會使鹽度偏低。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">5.</span> ACE**</p>
+<p class="stem">$\mathrm{CO_2}$、$\mathrm{CH_4}$、水氣可吸收紅外線，屬溫室氣體。$\mathrm{N_2}$、$\mathrm{O_2}$ 為同核雙原子分子，幾乎不吸收紅外線，不是主要溫室氣體。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">6.</span> B**</p>
+<p class="stem">颱風需暖海面提供能量、緯度夠高使科氏力不為零、垂直風切較弱以免對流被撕裂，並需初始擾動。赤道正上方科氏力接近零，不利形成。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">7.</span> A**</p>
+<p class="stem">潮汐主要由月球與太陽引潮力造成；多數海岸為半日潮。滿月與朔月時日、月引潮力方向接近，潮差較大（大潮）。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">8.</span> ABD**</p>
+<p class="stem">暖化可使海水熱膨脹與陸冰融化、海平面上升；海洋吸收 $\mathrm{CO_2}$ 使 pH 下降；高溫增加珊瑚白化風險。溫度升高通常使氣體溶解度下降，溶氧不會普遍上升。海洋仍持續吸收大量熱量。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">9.</span> B**</p>
+<p class="stem">溫鹽環流與海水溫度、鹽度造成的密度差異有關，並受風力等作用影響。</p>
+</div>
+<h3 class="sec">物理</h3>
+<div class="q">
+<p class="stem"><span class="qn">10.</span> B**</p>
+<p class="stem">$v=f\lambda=0.10\times 80=8.0\,\mathrm{m/s}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">11.</span> D**</p>
+<p class="stem">$Q=mc\Delta T=2.0\times(4.0\times 10^3)\times(23-18)=4.0\times 10^4\,\mathrm{J}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">12.</span> ACD**</p>
+<p class="stem">傳導需介質；輻射可在真空中進行；金屬湯匙變燙主要是傳導。對流發生在流體；暖氣使空氣循環變暖與對流有關。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">13.</span> C**</p>
+<p class="stem">$v=gt=10\times 2.0=20\,\mathrm{m/s}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">14.</span> C**</p>
+<p class="stem">$K=\dfrac{1}{2}mv^2=\dfrac{1}{2}\times 0.50\times(4.0)^2=4.0\,\mathrm{J}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">15.</span> ABC**</p>
+<p class="stem">波可傳遞能量而介質粒子不必遠距離遷移；$v=f\lambda$；頻率由波源決定。光可在真空中傳播。同一波速下，波長愈長則頻率愈低。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">16.</span> B**</p>
+<p class="stem">聲波往返路程 $s=vt=1500\times 0.40=600\,\mathrm{m}$，深度為一半，即 $300\,\mathrm{m}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">17.</span> B**</p>
+<p class="stem">光由空氣進入水中，速率變小，折射角小於入射角，光線偏向法線。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">18.</span> ABD**</p>
+<p class="stem">能量守恆；風能可轉換為電能；風速增大通常使可利用風能增加。發電機不能使輸出能量大於輸入能量。</p>
+</div>
+<h3 class="sec">化學</h3>
+<div class="q">
+<p class="stem"><span class="qn">19.</span> B**</p>
+<p class="stem">$\mathrm{CO_2}$ 溶於水可形成碳酸並解離出 $\mathrm{H^+}$，使 pH 下降。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">20.</span> C**</p>
+<p class="stem">$\mathrm{pH}=-\log(1.0\times 10^{-5})=5$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">21.</span> ACE**</p>
+<p class="stem">海洋酸化可能降低碳酸根濃度，衝擊鈣化生物與生態系。並非所有生物立刻死亡，也不限於淡水魚。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">22.</span> C**</p>
+<p class="stem">$n=\dfrac{5.85}{58.5}=0.100\,\mathrm{mol}$，$V=0.500\,\mathrm{L}$，$C=\dfrac{0.100}{0.500}=0.20\,\mathrm{M}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">23.</span> B**</p>
+<p class="stem">$\mathrm{CaCO_3}$ 與酸反應產生 $\mathrm{CO_2}$ 氣泡。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">24.</span> ABC**</p>
+<p class="stem">體積莫耳濃度單位為 $\mathrm{mol/L}$；稀釋時溶質莫耳數不變、濃度下降；質量百分濃度為溶質質量／溶液質量。稀釋不會使溶質莫耳數加倍；體積相同不代表莫耳數相同。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">25.</span> C**</p>
+<p class="stem">鎂與氧反應生成氧化鎂，元素氧化數改變，屬氧化還原。酸鹼中和、沉澱、溶解與熔化沒有氧化數改變。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">26.</span> A**</p>
+<p class="stem">多數氣體在水中的溶解度隨溫度升高而下降，故暖水溶氧常較低。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">27.</span> ABCE**</p>
+<p class="stem">光合作用固定碳；呼吸與燃燒釋放 $\mathrm{CO_2}$；海洋是重要碳匯；化石燃料燃燒把儲存碳釋回大氣。碳原子不會在循環中被消滅。</p>
+</div>
+<h3 class="sec">生物</h3>
+<div class="q">
+<p class="stem"><span class="qn">28.</span> B**</p>
+<p class="stem">浮游植物是海洋主要生產者，可行光合作用。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">29.</span> A**</p>
+<p class="stem">造礁珊瑚與蟲黃藻互利共生：藻提供部分光合產物，珊瑚提供棲所與部分養分。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">30.</span> ABD**</p>
+<p class="stem">能量沿食物鏈逐級遞減；生產者固定能量；分解者促進物質循環。能量不能百分之百傳遞，最高階消費者能量通常少於生產者。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">31.</span> B**</p>
+<p class="stem">海洋硬骨魚喝入海水，並以鰓等構造排出多餘鹽分。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">32.</span> C**</p>
+<p class="stem">光反應在葉綠體類囊體膜進行；碳反應在葉綠體基質。粒線體是呼吸作用主要場所。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">33.</span> ABC**</p>
+<p class="stem">生態系包含生物與環境；物質可循環；能量單向流動並以熱散失。生物有交互作用；分解者對物質循環很重要。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">34.</span> B**</p>
+<p class="stem">資源有限時，族群較可能呈邏輯斯成長，接近環境負荷量後趨緩。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">35.</span> B**</p>
+<p class="stem">多數水生動物依賴溶氧進行有氧呼吸。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">36.</span> ABD**</p>
+<p class="stem">天擇作用於可遺傳變異；適應有利生存與繁殖；演化發生在族群層次。現代演化理論不以拉馬克用進廢退為主流；突變有利、有害或中性都可能。</p>
+</div>
+<hr>
+<h2 class="sec">第貳部分詳解</h2>
+<h3 class="sec">第 37–39 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">37.</span> A**</p>
+<p class="stem">表中濃度由 0% 增至 3.5%，相對導電度由 2 升至 112，呈上升趨勢。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">38.</span> A**</p>
+<p class="stem">欲探討濃度影響，應只操縱濃度，控制溫度、電極距離與體積等變因。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">39.</span> （3 分）</p>
+<p class="stem">參考答案：</p>
+</div>
+<ul>
+<li>操縱變因：食鹽（溶液）濃度。（1 分）</li>
+<li>應變變因：相對導電度。（1 分）</li>
+<li>溫度一致的理由：導電度會受溫度影響；控制溫度才能把導電度差異主要歸因於濃度。（1 分）</li>
+</ul>
+<p>若寫「自變因／依變因」且對應正確，同樣給分。</p>
+<h3 class="sec">第 40–42 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">40.</span> B**</p>
+<p class="stem">信風減弱、暖水東移、東太平洋升溫、漁獲下降，符合聖嬰現象。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">41.</span> A**</p>
+<p class="stem">湧升流減弱使營養鹽補充不足，浮游植物減少，食物鏈上層漁獲下降。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">42.</span> （2 分）</p>
+<p class="stem">參考答案：營養鹽增加有利浮游植物生長，可支撐後續消費者與魚群。（寫出「營養鹽→生產者→漁獲／食物鏈」即可，2 分；只寫「魚比較多」而未連結營養鹽與生產者，至多 1 分。）</p>
+</div>
+<h3 class="sec">第 43–46 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">43.</span> A**</p>
+<p class="stem">週期 $T=5.0\,\mathrm{s}$，頻率 $f=\dfrac{1}{T}=0.20\,\mathrm{Hz}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">44.</span> C**</p>
+<p class="stem">波長 $\lambda=40\,\mathrm{m}$，$v=f\lambda=0.20\times 40=8.0\,\mathrm{m/s}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">45.</span> A**</p>
+<p class="stem">浮標上下振動但不隨波形遠距離平移，說明波傳遞能量，介質粒子在平衡位置附近振動。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">46.</span> （3 分）</p>
+<p class="stem">$v=f\lambda=0.25\times 40=10\,\mathrm{m/s}$。</p>
+<p class="stem">給分：公式或等價關係 1 分；代入正確 1 分；得數與單位 1 分。</p>
+</div>
+<h3 class="sec">第 47–49 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">47.</span> B**</p>
+<p class="stem">平均密度 $=\dfrac{8+6+10}{3}=8$ 隻$/\mathrm{m^2}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">48.</span> D**</p>
+<p class="stem">估計總數 $=8\times 50=400$ 隻。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">49.</span> （2 分）</p>
+<p class="stem">參考答案（寫出下列任一合理目的即可）：降低偶然誤差／使結果較能代表該區／檢查數據是否穩定／估計變異程度。</p>
+</div>
+<h3 class="sec">第 50–52 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">50.</span> B**</p>
+<p class="stem">$Q=mc\Delta T$，質量與吸熱相同時，比熱較小者 $\Delta T$ 較大，故乾沙升溫較多。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">51.</span> C**</p>
+<p class="stem">$\Delta T=\dfrac{Q}{mc}=\dfrac{2.1\times 10^4}{1.0\times 4.2\times 10^3}=5.0^\circ\mathrm{C}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">52.</span> A**</p>
+<p class="stem">海水比熱大、升降溫較慢，沿海氣溫日較差常小於內陸。</p>
+</div>
+<h3 class="sec">第 53–56 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">53.</span> A**</p>
+<p class="stem">更多 $\mathrm{CO_2}$ 溶入，平衡向生成 $\mathrm{H^+}$ 的方向移動，$[\mathrm{H^+}]$ 上升。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">54.</span> B**</p>
+<p class="stem">$\mathrm{pH}=-\log[\mathrm{H^+}]$，$[\mathrm{H^+}]$ 上升則 pH 下降。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">55.</span> A**</p>
+<p class="stem">酸化使碳酸根減少或氫離子增加，碳酸鈣殼較難形成或較易溶解。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">56.</span> （4 分）</p>
+<p class="stem">$\mathrm{CaCO_3}+2\mathrm{HCl}\rightarrow\mathrm{CaCl_2}+\mathrm{H_2O}+\mathrm{CO_2}$</p>
+<p class="stem">給分：反應物正確 1 分；產物正確 2 分；係數平衡 1 分。寫出狀態符號不扣分。若寫成離子方程式且平衡正確，同樣給分。</p>
+</div>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

@@ -8,6 +8,16 @@ const apiProxyTarget = (
 ).replace(/\/$/, "");
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: "/community", destination: "/tongjie", permanent: false },
+      { source: "/community/books", destination: "/tongjie/books", permanent: false },
+      { source: "/community/plan", destination: "/tongjie/plan", permanent: false },
+      { source: "/community/advice", destination: "/tongjie", permanent: false },
+      { source: "/community/board", destination: "/tongjie", permanent: false },
+      { source: "/community/board/:id", destination: "/tongjie/p/:id", permanent: false },
+    ];
+  },
   async rewrites() {
     return [
       {

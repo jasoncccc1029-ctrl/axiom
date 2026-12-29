@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>英文模擬考第3回試題</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.calc-space { display: block; width: 100%; }
+body.exam.math .q { margin: 0.45em 0 0.15em; }
+body.exam.math .calc-space.single { height: 22mm; }
+body.exam.math .calc-space.multi { height: 22mm; }
+body.exam.math .calc-space.fill { height: 18mm; }
+body.exam.math .calc-space.mixed { height: 10mm; }
+body.exam.math .formula-line { margin: 0.55em 0; line-height: 1.75; }
+body.exam.math .q.qn-5,
+body.exam.math .q.qn-9,
+body.exam.math .q.qn-11,
+body.exam.math .q.qn-17,
+body.exam.math h2.fillsec,
+body.exam.math h3.fillsec { page-break-before: always; }
+body.exam.natural .q { margin: 0.45em 0 0.15em; }
+body.exam.natural .calc-space { height: 18mm; }
+h1.formula, h2.formula, h3.formula { page-break-before: always; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body class="exam english">
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考試題（自編練習）</h2>
+  <h3>英文考科</h3>
+  <p class="paper-no">第 3 回　試題</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：100 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    
+<p>選擇題計分方式：</p>
+<ul>
+<li>單選題：每題有 n 個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。</li>
+<li>多選題：每題有 n 個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯 k 個選項者，得該題 (n−2k)/n 的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。</li>
+</ul>
+
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h2 class="sec">第壹部分：選擇題（占 62 分）</h2>
+<h3 class="sec">一、詞彙題（占 10 分）</h3>
+<div class="hint">說明：第1題至第10題，每題有4個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得1分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> The train was ______ because of the heavy fog, so passengers waited on the platform.</p>
+<div class="opts-col"><p>(A) early　(B) delayed　(C) empty　(D) cheap</p></div>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> The little girl was ______ of the dark and asked her father to leave the light on.</p>
+<div class="opts-col"><p>(A) proud　(B) fond　(C) afraid　(D) tired</p></div>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> Please ______ the form carefully before you hand it in.</p>
+<div class="opts-col"><p>(A) fill out　(B) throw away　(C) look after　(D) run into</p></div>
+</div>
+<div class="q qn-4">
+<p class="stem"><span class="qn">4.</span> The two brothers have a lot in ______. They both enjoy basketball and science.</p>
+<div class="opts-col"><p>(A) common　(B) trouble　(C) danger　(D) silence</p></div>
+</div>
+<div class="q qn-5">
+<p class="stem"><span class="qn">5.</span> The firefighters worked through the night to ______ the people trapped in the building.</p>
+<div class="opts-col"><p>(A) rescue　(B) ignore　(C) punish　(D) follow</p></div>
+</div>
+<div class="q qn-6">
+<p class="stem"><span class="qn">6.</span> The cake smells ______. I think it is ready to come out of the oven.</p>
+<div class="opts-col"><p>(A) terrible　(B) wonderful　(C) silent　(D) empty</p></div>
+</div>
+<div class="q qn-7">
+<p class="stem"><span class="qn">7.</span> It is rude to ______ other people while they are speaking.</p>
+<div class="opts-col"><p>(A) listen to　(B) interrupt　(C) agree with　(D) wait for</p></div>
+</div>
+<div class="q qn-8">
+<p class="stem"><span class="qn">8.</span> The hotel room was ______ enough for a family of four.</p>
+<div class="opts-col"><p>(A) narrow　(B) tiny　(C) spacious　(D) noisy</p></div>
+</div>
+<div class="q qn-9">
+<p class="stem"><span class="qn">9.</span> After several failed attempts, the team did not ______ and finally solved the problem.</p>
+<div class="opts-col"><p>(A) succeed　(B) give up　(C) celebrate　(D) arrive</p></div>
+</div>
+<div class="q qn-10">
+<p class="stem"><span class="qn">10.</span> The class meeting will take ______ next Monday, so students should read the agenda this week.</p>
+<div class="opts-row"><span class="opt">(A) place　(B) care　(C) part　(D) turns</span></div>
+</div>
+<h3 class="sec">二、綜合測驗（占 10 分）</h3>
+<div class="hint">說明：第11題至第20題，每題一個空格，請依文意選出最適當的一個選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得1分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 11 至 15 題為題組</h3>
+<p>Reading for pleasure has become less common among some teenagers, who spend much of their free time on short videos. Teachers worry that students who rarely read long texts may find it harder to concentrate. A novel or a long article asks the reader to follow ideas for many pages. This kind of attention is a skill, and skills grow weaker when they are not __11__.</p>
+<p>Schools can help by making reading feel less like a test. If every book must be followed by a long report, students may begin to see reading as a burden. A better approach is to give students some choice. When teenagers can select a story that matches their interests, they are more likely to finish it and to talk about it with friends.</p>
+<p>Time also matters. A quiet fifteen minutes of reading each day can be more useful than a long session once a month. Some teachers begin class with silent reading so that students have a regular chance to open a book. Over a semester, those short periods __12__ to many hours of practice.</p>
+<p>Parents can support the habit at home. A family does not need a large library. What helps is a calm corner, a few interesting books, and adults who also read. When teenagers see reading as a normal part of life, they are less likely to treat it as a school-only task.</p>
+<p>Of course, videos and messages will not disappear, and they are not all harmful. The goal is balance. Students still need the ability to stay with a complex idea. Reading longer texts trains that ability. A student who can follow a difficult chapter today may find it easier to follow a difficult lecture tomorrow. In this sense, pleasure reading is not a luxury. It is a quiet form of __13__ that supports learning across subjects. The first step is simple: choose a book, put the phone aside, and __14__ the story enough time to begin. Many readers discover that once they enter a good book, they do not want to __15__.</p>
+<div class="q qn-11">
+<p class="stem"><span class="qn">11.</span> (A) practiced　(B) forgotten　(C) sold　(D) hidden</p>
+</div>
+<div class="q qn-12">
+<p class="stem"><span class="qn">12.</span> (A) add up　(B) break down　(C) give in　(D) run away</p>
+</div>
+<div class="q qn-13">
+<p class="stem"><span class="qn">13.</span> (A) punishment　(B) training　(C) entertainment　(D) competition</p>
+</div>
+<div class="q qn-14">
+<p class="stem"><span class="qn">14.</span> (A) refuse　(B) give　(C) steal　(D) waste</p>
+</div>
+<div class="q qn-15">
+<p class="stem"><span class="qn">15.</span> (A) continue　(B) stop　(C) start　(D) share</p>
+</div>
+<h3 class="sec">第 16 至 20 題為題組</h3>
+<p>In some neighborhoods, older people live alone and do not always cook a full meal. Shopping can be difficult, and cooking for one person may feel like too much work. A community kitchen can __16__ this problem. Volunteers prepare simple, healthy meals and deliver them to residents who need support.</p>
+<p>A good community kitchen does more than fill empty stomachs. The volunteers often stop for a short conversation when they deliver food. For an older person who has not spoken to anyone all day, that conversation can be as important as the meal. In this way, the kitchen becomes a form of social care, not only a food service.</p>
+<p>Running such a kitchen requires planning. Volunteers must know who needs meals, what foods should be avoided, and how to keep food safe. A person with diabetes, for example, may need a meal with less sugar. Clear records help the kitchen avoid mistakes. Clean tools and careful timing are also __17__, because food that is kept too long can become unsafe.</p>
+<p>Money is a constant challenge. Some kitchens receive donations from local shops, while others depend on small public funds. When donations fall, the kitchen may have to reduce the number of meals. For this reason, managers often look for stable partners, such as schools or community centers, that can provide space or volunteers.</p>
+<p>Students can take part as well. A high school club might help pack meals on weekends or design posters that invite more volunteers. These tasks teach responsibility and give students a chance to meet people outside their usual circle. Many students say the work changes the way they see their neighborhood. They begin to notice who might need help and who is already quietly __18__ others.</p>
+<p>A community kitchen cannot solve every problem of aging or poverty. It can, however, make daily life safer and less lonely for some residents. When a town supports such a kitchen, it sends a clear message: older neighbors should not be forgotten. Food, in this case, is a practical gift, but the deeper gift is attention. A warm meal at the door can remind a person that the community still __19__. That reminder may be the reason someone feels able to face another day with a little more __20__.</p>
+<div class="q qn-16">
+<p class="stem"><span class="qn">16.</span> (A) create　(B) ignore　(C) ease　(D) hide</p>
+</div>
+<div class="q qn-17">
+<p class="stem"><span class="qn">17.</span> (A) unnecessary　(B) essential　(C) optional　(D) decorative</p>
+</div>
+<div class="q qn-18">
+<p class="stem"><span class="qn">18.</span> (A) avoiding　(B) helping　(C) blaming　(D) watching</p>
+</div>
+<div class="q qn-19">
+<p class="stem"><span class="qn">19.</span> (A) cares　(B) sleeps　(C) argues　(D) leaves</p>
+</div>
+<div class="q qn-20">
+<p class="stem"><span class="qn">20.</span> (A) fear　(B) anger　(C) hope　(D) doubt</p>
+</div>
+<h3 class="sec">三、文意選填（占 10 分）</h3>
+<div class="hint">說明：第21題至第30題，每題一個空格，請依文意在文章後所提供的 (A) 到 (J) 選項中分別選出最適當者，並將其英文字母代號畫記在答案卡之「選擇題答案區」。各題答對者，得1分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 21 至 30 題為題組</h3>
+<p>Street trees do more than make a city look pleasant. On hot summer days, they provide shade and can lower the temperature of sidewalks and buildings. A person walking under a row of trees often feels cooler than a person walking on a bare street. This cooling effect is especially valuable as cities face longer periods of extreme __21__.</p>
+<p>Trees also help with air and water. Their leaves can catch some dust, and their roots can slow rainwater so that drains are less likely to overflow. In a heavy storm, a street with healthy trees may flood less quickly than a street covered only with concrete. For these reasons, city planners increasingly treat trees as useful infrastructure, not merely as __22__.</p>
+<p>Planting a tree, however, is only the beginning. Young trees need regular watering, especially in their first years. If roots do not have enough space, the tree may grow weakly or damage the sidewalk. Cities therefore need to choose suitable species and prepare planting areas carefully. A tree that is wrong for the local climate will require more care and may not __23__.</p>
+<p>Maintenance costs money. Dead branches must be cut, and diseased trees must be treated or removed. Some residents worry that falling branches are dangerous during typhoons. These concerns are reasonable, but they can be reduced by regular inspection. A well-cared-for tree is usually safer than a neglected one. The real risk often comes from lack of __24__, not from the presence of trees themselves.</p>
+<p>Trees can also support community life. People are more willing to walk on shaded streets, and children may play outdoors longer when a park is cool. Local groups sometimes adopt a street and help water young trees. This kind of participation gives residents a sense of __25__ and reduces the burden on city workers.</p>
+<p>There are limits to what trees can do. They cannot replace air-conditioning in every building, and they cannot stop a powerful typhoon. Still, they are a practical tool for making cities more livable. A neighborhood with mature trees often feels calmer and more comfortable. Visitors notice the difference even if they cannot explain the science behind it. Shade, birdsong, and cooler air create a different daily __26__.</p>
+<p>Looking ahead, cities will need both new planting and better protection of old trees. Cutting down a large tree removes decades of growth in a single day. Whenever possible, planners should design roads and buildings around existing trees. New trees should be added where shade is most __27__, such as near schools, bus stops, and markets.</p>
+<p>In the long run, street trees are a public investment. They grow slowly, but their benefits increase with time. A city that plants wisely today will give future residents cooler streets and cleaner air. The work is quiet and easy to overlook, yet it shapes daily life. For students, noticing the trees on the way to school can be a first step toward understanding how a city __28__. A healthy urban forest does not appear by accident. It is the result of planning, care, and patience. Communities that protect their trees are protecting a shared __29__ that no single person owns, but everyone can enjoy. If that care continues, the next generation will still be able to walk in the __30__ of trees their elders planted.</p>
+<div class="opts-col"><p>(A) heat　(B) decoration　(C) survive　(D) attention　(E) ownership</p><p>(F) experience　(G) needed　(H) functions　(I) resource　(J) shade</p></div>
+<h3 class="sec">四、篇章結構（占 8 分）</h3>
+<div class="hint">說明：第31題至第34題，每題一個空格。請依文意在文章後所提供的 (A) 到 (E) 選項中分別選出最適當者，填入空格中，使篇章結構清晰有條理，並將其英文字母代號畫記在答案卡之「選擇題答案區」。各題答對者，得2分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 31 至 34 題為題組</h3>
+<p>Group projects often fail not because students lack ability, but because the group does not manage conflict well. Disagreement is normal. What matters is how members respond when opinions differ.</p>
+<p>___31___ Members should first make sure they understand the other person’s point. A short question such as “Do you mean that we should change the topic?” can prevent a misunderstanding from growing.</p>
+<p>___32___ Instead of saying “Your idea is wrong,” a member can say “I see your point, but I am worried about the time we have.” Respectful language keeps the discussion open.</p>
+<p>___33___ If two ideas both have strengths, the group can combine them or test both on a small scale. A decision made after comparison is usually stronger than a decision made in anger.</p>
+<p>___34___ Once a choice is made, members should support it and divide the remaining work. Returning to the same argument again and again wastes time and weakens trust.</p>
+<div class="opts-col"><p>(A) Second, members should express disagreement without attacking anyone.</p><p>(B) First, members should listen before they reply.</p><p>(C) Finally, members should commit to the group’s decision.</p><p>(D) A successful group never disagrees about anything.</p><p>(E) Third, members should look for a fair way to decide.</p></div>
+<h3 class="sec">五、閱讀測驗（占 24 分）</h3>
+<div class="hint">說明：第35題至第46題，每題請分別根據各篇文章之文意選出最適當的一個選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得2分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 35 至 38 題為題組</h3>
+<p>Paper feels ordinary, but its history changed the way knowledge traveled. Before paper became common, people wrote on materials such as bamboo strips, clay tablets, or animal skins. Some of these materials were heavy, expensive, or difficult to carry. As a result, books were rare, and written knowledge moved slowly.</p>
+<p>Early papermaking is often linked to China, where craft workers used plant fibers mixed with water to form thin sheets. The wet sheets were pressed and dried. Compared with earlier writing materials, paper was lighter and easier to store. Over time, the technique spread to other regions through trade and travel. As paper became more available, more people could copy texts, keep records, and send letters.</p>
+<p>The invention of printing increased paper’s importance. When books could be produced in larger numbers, schools and libraries grew. Ideas that once belonged to a small group of readers could reach a wider public. Paper also supported daily government and business. Tax records, maps, and contracts all depended on a material that could be written on, folded, and stored.</p>
+<p>Today, many people read on screens, and some offices try to become “paperless.” Even so, paper has not disappeared. Students still take notes by hand, artists still draw on paper, and many people prefer a printed book for long reading. Paper is also used in packaging, though this use raises environmental questions. Making paper requires trees, water, and energy, so recycling and responsible forestry matter.</p>
+<p>The story of paper is a reminder that a simple material can reshape society. A sheet of paper looks thin and weak, yet it has carried poems, laws, discoveries, and personal letters across centuries. Digital tools have changed how we store information, but the human need to record and share ideas remains. Paper was one powerful answer to that need, and its influence can still be seen in classrooms, libraries, and homes.</p>
+<div class="q qn-35">
+<p class="stem"><span class="qn">35.</span> Why was written knowledge slow to travel before paper became common?</p>
+<div class="opts-col"><p>(A) People were not interested in writing.</p><p>(B) Earlier writing materials were often heavy, expensive, or hard to carry.</p><p>(C) Printing machines were already everywhere.</p><p>(D) Governments banned all forms of writing.</p></div>
+</div>
+<div class="q qn-36">
+<p class="stem"><span class="qn">36.</span> What advantage did paper have over earlier writing materials?</p>
+<div class="opts-col"><p>(A) It was lighter and easier to store.</p><p>(B) It could not be damaged by water or fire.</p><p>(C) It was made only from metal.</p><p>(D) It never needed to be dried.</p></div>
+</div>
+<div class="q qn-37">
+<p class="stem"><span class="qn">37.</span> How did printing increase the importance of paper?</p>
+<div class="opts-col"><p>(A) It made paper impossible to recycle.</p><p>(B) It allowed books to be produced in larger numbers.</p><p>(C) It stopped people from writing letters.</p><p>(D) It made schools unnecessary.</p></div>
+</div>
+<div class="q qn-38">
+<p class="stem"><span class="qn">38.</span> What environmental point does the writer mention?</p>
+<div class="opts-col"><p>(A) Paper production uses trees, water, and energy.</p><p>(B) Digital screens create no environmental cost.</p><p>(C) Recycling paper is impossible.</p><p>(D) Artists should stop drawing on paper.</p></div>
+</div>
+<h3 class="sec">第 39 至 42 題為題組</h3>
+<p>Social media can help teenagers stay in touch with friends, follow news, and share creative work. At the same time, it can shape the way young people see themselves. Many platforms show carefully selected photos and short success stories. A teenager who scrolls through these images may begin to compare an ordinary day with someone else’s best moment.</p>
+<p>This comparison can affect mood. If friends appear happier, more popular, or more successful online, a student may feel left behind. The feeling is not always based on facts. A photo of a party does not show the boring hours before it, and a high test score posted online does not show the stress that followed. Social media often presents highlights, not complete lives.</p>
+<p>Another issue is time. Checking messages can interrupt study and sleep. Some teenagers wake up at night to see whether anyone has replied. Others feel pressure to answer immediately, even during meals or homework. Over time, this habit can make it harder to rest and concentrate.</p>
+<p>Experts do not usually tell teenagers to leave every platform. For many young people, social media is a real part of friendship. Instead, experts suggest setting limits and noticing feelings. If using an app regularly leads to sadness or anxiety, it may help to take a break, unfollow accounts that cause comparison, or turn off notifications during study hours. Talking with a trusted adult or friend can also help.</p>
+<p>Schools can support healthier habits by discussing media literacy. Students can learn to ask who created a post, why it was posted, and what might be missing from it. These questions do not remove all pressure, but they give teenagers more control. A healthy online life is not about never looking at a screen. It is about using screens in ways that support real relationships and real rest.</p>
+<div class="q qn-39">
+<p class="stem"><span class="qn">39.</span> Why might a teenager feel left behind after using social media?</p>
+<div class="opts-col"><p>(A) Platforms usually show complete and ordinary lives.</p><p>(B) Platforms often show selected highlights that invite comparison.</p><p>(C) Teenagers are not allowed to post their own photos.</p><p>(D) Social media always hides successful people.</p></div>
+</div>
+<div class="q qn-40">
+<p class="stem"><span class="qn">40.</span> According to the passage, what can a party photo fail to show?</p>
+<div class="opts-row"><span class="opt">(A) The boring hours before the party</span><span class="opt">(B) The names of all the guests</span><span class="opt">(C) The location of the party</span><span class="opt">(D) The date of the party</span></div>
+</div>
+<div class="q qn-41">
+<p class="stem"><span class="qn">41.</span> How can social media affect sleep?</p>
+<div class="opts-col"><p>(A) It always helps teenagers fall asleep faster.</p><p>(B) Some teenagers wake up at night to check replies.</p><p>(C) Phones automatically turn off at bedtime.</p><p>(D) Messages can be read only in the morning.</p></div>
+</div>
+<div class="q qn-42">
+<p class="stem"><span class="qn">42.</span> What do experts suggest?</p>
+<div class="opts-col"><p>(A) Teenagers should delete every social media account immediately.</p><p>(B) Teenagers should answer every message at once.</p><p>(C) Teenagers should set limits and notice how apps make them feel.</p><p>(D) Teenagers should compare themselves with others more often.</p></div>
+</div>
+<h3 class="sec">第 43 至 46 題為題組</h3>
+<p>Bread is a basic food in many cultures, but making good bread is a quiet science. Flour, water, salt, and yeast are the usual ingredients. Yeast is a tiny living organism. When it feeds on sugars in the dough, it produces gas. The gas forms bubbles, and the dough rises. If the yeast is old or the water is too hot, the dough may not rise well.</p>
+<p>Time is as important as the ingredients. After the dough is mixed, it needs to rest. During this rest, the yeast continues to work, and the dough becomes softer and easier to shape. Bakers often press the dough gently to release large bubbles and then let it rise again. This process helps create a more even texture inside the loaf.</p>
+<p>Temperature also matters. Dough usually rises faster in a warm room and more slowly in a cold one. Some bakers place dough in a refrigerator overnight. The slower rise can develop a deeper flavor. In a busy bakery, however, time is limited, so bakers must choose methods that fit their schedule while still producing bread that customers enjoy.</p>
+<p>Baking changes the dough completely. In a hot oven, the bubbles expand, the outside forms a crust, and the inside becomes firm enough to slice. If the oven is not hot enough, the bread may be pale and heavy. If it stays in the oven too long, the crust may burn. Bakers learn to judge doneness by color, smell, and sometimes by tapping the bottom of the loaf.</p>
+<p>For students, bread-making can be a useful science activity. It shows that living organisms, temperature, and time can change ordinary materials. It also teaches patience. A loaf cannot be rushed without cost. In a world of instant results, waiting for dough to rise is a small lesson in process. The reward is not only the bread itself, but a clearer understanding of how everyday things are made.</p>
+<div class="q qn-43">
+<p class="stem"><span class="qn">43.</span> What does yeast do in bread dough?</p>
+<div class="opts-col"><p>(A) It makes the dough colder.</p><p>(B) It produces gas that helps the dough rise.</p><p>(C) It removes all water from the flour.</p><p>(D) It turns the crust black before baking.</p></div>
+</div>
+<div class="q qn-44">
+<p class="stem"><span class="qn">44.</span> Why do bakers let dough rest?</p>
+<div class="opts-col"><p>(A) To stop the yeast from working</p><p>(B) To give the yeast time to work and make the dough easier to shape</p><p>(C) To dry the dough completely</p><p>(D) To remove the salt</p></div>
+</div>
+<div class="q qn-45">
+<p class="stem"><span class="qn">45.</span> What can happen if the oven is not hot enough?</p>
+<div class="opts-col"><p>(A) The bread may be pale and heavy.</p><p>(B) The crust will always become perfectly brown.</p><p>(C) The dough will rise faster in the oven.</p><p>(D) The yeast will turn into salt.</p></div>
+</div>
+<div class="q qn-46">
+<p class="stem"><span class="qn">46.</span> Why does the writer say bread-making can be a useful science activity?</p>
+<div class="opts-col"><p>(A) It proves that cooking requires no patience.</p><p>(B) It shows how organisms, temperature, and time change materials.</p><p>(C) It is the fastest way to prepare lunch.</p><p>(D) It replaces the need to study biology.</p></div>
+</div>
+<h2 class="sec">第貳部分：混合題（占 10 分）</h2>
+<div class="hint">說明：本部分共有4題，請依各題指示作答。答案必須寫在「答案卷」上，並於題號欄標明題號。</div>
+<h3 class="sec">第 47 至 50 題為題組</h3>
+<p>A weather club recorded the highest temperature in a town for five days.</p>
+<table class="content"><tbody>
+<tr><th>Day</th><th>Highest temperature (°C)</th></tr>
+<tr><td>Monday</td><td>29</td></tr>
+<tr><td>Tuesday</td><td>31</td></tr>
+<tr><td>Wednesday</td><td>33</td></tr>
+<tr><td>Thursday</td><td>32</td></tr>
+<tr><td>Friday</td><td>30</td></tr>
+</tbody></table>
+<p>The club’s note says: “The temperature rose from Monday to Wednesday and then fell. Wednesday was the hottest day of the five. The club advises students to drink more water and avoid outdoor exercise at noon when the highest temperature is above 30°C.”</p>
+<div class="q qn-47">
+<p class="stem"><span class="qn">47.</span> （選擇）On which day was the highest temperature the lowest?（2分）</p>
+<div class="opts-col"><p>(A) Monday　(B) Tuesday　(C) Thursday　(D) Friday</p></div>
+</div>
+<div class="q qn-48">
+<p class="stem"><span class="qn">48.</span> （填空）The highest temperature on Wednesday was ______ degrees Celsius higher than that on Monday.（2分）</p>
+</div>
+<div class="q qn-49">
+<p class="stem"><span class="qn">49.</span> （簡答）According to the club’s note, what advice is given when the highest temperature is above 30°C? Write the advice in <strong>one</strong> English sentence.（3分）</p>
+</div>
+<div class="q qn-50">
+<p class="stem"><span class="qn">50.</span> （簡答）On which days in the table was the highest temperature above 30°C? Write the days in English.（3分）</p>
+</div>
+<h2 class="sec">第參部分：非選擇題（占 28 分）</h2>
+<div class="hint">說明：本部分共有二大題，請依各題指示作答。答案必須寫在「答案卷」上，並於題號欄標明題號。</div>
+<h3 class="sec">一、中譯英（占 8 分）</h3>
+<div class="hint">說明：1.請將以下中文句子譯成正確、通順、達意的英文，並將答案寫在「答案卷」上。</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 請依序作答，並標明子題號。每題4分，共8分。</p>
+</div>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> 這本小說如此引人入勝，我一開始讀就捨不得放下。</p>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 如果明天繼續下雨，戶外音樂會將改在學校禮堂舉行。</p>
+</div>
+<h3 class="sec">二、英文作文（占 20 分）</h3>
+<p>說明︰1.依提示寫一篇英文作文。</p>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 文長至少120個單詞（words）。</p>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> 請將作文寫在「答案卷」上。</p>
+<p class="stem">提示：你的一位好友正在考慮是否要利用暑假參加志工服務。請寫一封至少兩段的英文信給這位好友。</p>
+<p class="stem">第一段：說明你對暑假打工或休息的看法，以及你認為志工服務可能帶來的收穫。</p>
+<p class="stem">第二段：建議一項適合高中生的志工工作，說明可以做哪些事，以及這項服務如何幫助他人或自己。</p>
+<p class="stem">信中可以使用 Friend 作為稱呼，不必寫出真實姓名與地址。</p>
+</div>
+<p><strong>試題結束</strong></p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

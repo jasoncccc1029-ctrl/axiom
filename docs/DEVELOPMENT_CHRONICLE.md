@@ -27,5 +27,9 @@ real development process and project history of Axiom.
 5. **Gemini + speed** — optional cloud Brain; Ollama generation caps  
 6. **Product-intent pass** — Solver context, honest agent consult, `text_brain`  
 7. **This Pages site** — public chronicle of the above  
+8. **同屆 `/tongjie`（2026-11-21）** — 116 學測社群、書榜、範文、考卷  
+9. **同屆介面（2026-12-28）** — Threads 版面、示意標示、書封、捲動時收起頁首、隱藏捲軸；已部屬 Vercel，尚未推上 GitHub  
+10. **書榜蝦皮排序（2026-12-29）** — 書榜預設依蝦皮已售排，每本書可連到蝦皮購買；已部屬 Vercel，尚未推上 GitHub  
+11. **新圖示與 Axiom community（2026-12-29）** — Axiom 改用金屬 A 圖示，同屆改名為 Axiom community；已部屬 Vercel，尚未推上 GitHub  
 
-Note: timeline dates follow CHANGELOG / autonomous reports; remote git was compressed (large init + 2026-10-12 follow-up commits).
+Note: timeline dates follow CHANGELOG / autonomous reports; remote git was compressed (large init + 2026-10-12 follow-up commits). Later 同屆 / Axiom community work was deployed to Vercel before it was pushed to GitHub.

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>英文模擬考第4回答案</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考參考答案（自編練習）</h2>
+  <h3>英文考科</h3>
+  <p class="paper-no">第 4 回　參考答案</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：100 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    <p>本冊提供選擇題答案、非選擇題參考答案與評分說明，供練習後核對。考試時請勿翻閱。</p>
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">GSAT English Mock Exam Paper 4 — 解答</h1>
+<h1 class="sec">學測英文考科模擬考 第4回　解答</h1>
+<p>本卷為自編練習用模擬考，非大考中心官方試題。範圍：高中必修英文。</p>
+<hr>
+<h2 class="sec">答案一覽</h2>
+<h3 class="sec">第壹部分：選擇題（Q1–46）</h3>
+<table class="content"><tbody>
+<tr><th>題號</th><th>答案</th><th>題號</th><th>答案</th><th>題號</th><th>答案</th><th>題號</th><th>答案</th></tr>
+<tr><td>1</td><td>B</td><td>13</td><td>B</td><td>25</td><td>E</td><td>37</td><td>B</td></tr>
+<tr><td>2</td><td>C</td><td>14</td><td>B</td><td>26</td><td>F</td><td>38</td><td>B</td></tr>
+<tr><td>3</td><td>B</td><td>15</td><td>C</td><td>27</td><td>G</td><td>39</td><td>B</td></tr>
+<tr><td>4</td><td>A</td><td>16</td><td>B</td><td>28</td><td>H</td><td>40</td><td>B</td></tr>
+<tr><td>5</td><td>B</td><td>17</td><td>C</td><td>29</td><td>I</td><td>41</td><td>A</td></tr>
+<tr><td>6</td><td>B</td><td>18</td><td>A</td><td>30</td><td>J</td><td>42</td><td>B</td></tr>
+<tr><td>7</td><td>A</td><td>19</td><td>B</td><td>31</td><td>B</td><td>43</td><td>B</td></tr>
+<tr><td>8</td><td>B</td><td>20</td><td>C</td><td>32</td><td>A</td><td>44</td><td>A</td></tr>
+<tr><td>9</td><td>A</td><td>21</td><td>A</td><td>33</td><td>E</td><td>45</td><td>B</td></tr>
+<tr><td>10</td><td>C</td><td>22</td><td>B</td><td>34</td><td>C</td><td>46</td><td>B</td></tr>
+<tr><td>11</td><td>A</td><td>23</td><td>C</td><td>35</td><td>B</td><td></td><td></td></tr>
+<tr><td>12</td><td>B</td><td>24</td><td>D</td><td>36</td><td>B</td><td></td><td></td></tr>
+</tbody></table>
+<p><strong>Q1–46 答案列：</strong></p>
+<p>1B 2C 3B 4A 5B 6B 7A 8B 9A 10C</p>
+<p>11A 12B 13B 14B 15C 16B 17C 18A 19B 20C</p>
+<p>21A 22B 23C 24D 25E 26F 27G 28H 29I 30J</p>
+<p>31B 32A 33E 34C</p>
+<p>35B 36B 37B 38B 39B 40B 41A 42B 43B 44A 45B 46B</p>
+<h3 class="sec">第貳部分：混合題（Q47–50）</h3>
+<div class="q">
+<p class="stem"><span class="qn">47.</span> C（Art）</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">48.</span> 30</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">49.</span> The school can offer only four new club places this year. / Because the school can open only four new clubs this year.</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">50.</span> Art / The Art Club</p>
+</div>
+<h3 class="sec">第參部分：非選擇題</h3>
+<p>見下方參考譯文與範文。</p>
+<hr>
+<h2 class="sec">簡要解析</h2>
+<h3 class="sec">一、詞彙題</h3>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> <strong>B soft</strong>：聲音太「小」，後排聽不清楚。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> <strong>C conserve</strong>：縮短淋浴時間以「節約」用水。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">3.</span> <strong>B moving</strong>：電影「感人」，有人落淚。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">4.</span> <strong>A let</strong>：let me know 讓我知道。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">5.</span> <strong>B cancel</strong>：暴風雨將至，登山客只好「取消」行程。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">6.</span> <strong>B leaned</strong>：lean on a stick 拄著拐杖。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">7.</span> <strong>A repair</strong>：花三個月「修復」受損橋梁。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">8.</span> <strong>B thoughtful</strong>：答案經過思考，是「深思熟慮的」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">9.</span> <strong>A danger</strong>：棲地消失，野生動物處於「危險」中。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">10.</span> <strong>C together</strong>：一起合作完成海報。</p>
+</div>
+<h3 class="sec">二、綜合測驗</h3>
+<div class="q">
+<p class="stem"><span class="qn">11.</span> <strong>A reviewed</strong>：筆記若未再「複習」，晚上可能看不懂。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">12.</span> <strong>B effective</strong>：讓複習更快、更「有效」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">13.</span> <strong>B capture</strong>：抓住重點。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">14.</span> <strong>B understand</strong>：一週後仍能「看懂」的筆記才有用。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">15.</span> <strong>C pays off</strong>：努力會「有回報」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">16.</span> <strong>B season</strong>：in season 當季。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">17.</span> <strong>C fresh</strong>：新鮮時更美味。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">18.</span> <strong>A shop</strong>：不只為了「購物」而來。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">19.</span> <strong>B disappear</strong>：否則這種地方生活方式可能「消失」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">20.</span> <strong>C alive</strong>：幫助地方農業保持「活絡／存續」。</p>
+</div>
+<h3 class="sec">三、文意選填</h3>
+<div class="q">
+<p class="stem"><span class="qn">21.</span> <strong>A purpose</strong>：參訪前要有清楚「目的」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">22.</span> <strong>B observation</strong>：把走馬看花轉成真正的「觀察」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">23.</span> <strong>C miss</strong>：匆忙參觀者會「錯過」的細節。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">24.</span> <strong>D listeners</strong>：成為主動學習者，而非被動「聽眾」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">25.</span> <strong>E heritage</strong>：尊重共享的「文化遺產」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">26.</span> <strong>F distant</strong>：過去不再那麼「遙遠」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">27.</span> <strong>G process</strong>：成為較長學習「過程」的一部分。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">28.</span> <strong>H tool</strong>：科技是有用的「工具」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">29.</span> <strong>I storehouse</strong>：博物館應是活的教室，而非沉默的「倉庫」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">30.</span> <strong>J need</strong>：這種慢看的方式或許正是他們所「需要」的。</p>
+</div>
+<h3 class="sec">四、篇章結構</h3>
+<div class="q">
+<p class="stem"><span class="qn">31.</span> <strong>B</strong> 後文談先決定出遊目的，對應 purpose should be clear。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">32.</span> <strong>A</strong> 後文談日期、交通、餐飲與費用，對應 practical arrangements。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">33.</span> <strong>E</strong> 後文談天氣、藥品與緊急計畫，對應 safety before departure。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">34.</span> <strong>C</strong> 後文談行程後檢討，對應 evaluate the trip。</p>
+<p class="stem">未使用選項：<strong>D</strong>（最貴的旅行最有教育意義，與本文無關）。</p>
+</div>
+<h3 class="sec">五、閱讀測驗</h3>
+<div class="q">
+<p class="stem"><span class="qn">35.</span> <strong>B</strong> 第一段：蜜蜂在花間移動時攜帶花粉。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">36.</span> <strong>B</strong> 第二段：某些農藥若使用不慎可能傷害蜜蜂。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">37.</span> <strong>B</strong> 第三段：不同季節開花，可在較長期間支持蜜蜂。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">38.</span> <strong>B</strong> 末段：保護蜜蜂也是保護食物生產與生態。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">39.</span> <strong>B</strong> 第一段：拖延該做的事。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">40.</span> <strong>B</strong> 第二段：延後開始感覺比面對可能的失望更安全。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">41.</span> <strong>A</strong> 第三段：拖延期間感到內疚，休息並不真正放鬆。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">42.</span> <strong>B</strong> 第四段：把大任務拆成小步驟。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">43.</span> <strong>B</strong> 第一段：茶葉種類、水溫與浸泡時間都會影響風味。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">44.</span> <strong>A</strong> 第二段：綠茶採摘後很快加熱。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">45.</span> <strong>B</strong> 第三段：水太熱，細嫩茶葉可能變苦。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">46.</span> <strong>B</strong> 末段：瓶裝茶方便，但常含糖，體驗也不同。</p>
+</div>
+<h3 class="sec">混合題</h3>
+<div class="q">
+<p class="stem"><span class="qn">47.</span> <strong>C</strong> Art 僅 12 票，最少。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">48.</span> <strong>30</strong> 36/120 = 30%。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">49.</span> 報告寫明：今年只能新增四個社團名額，因此先考慮需求最高者。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">50.</span> 依需求排序為 Music、Sports、Science、Volunteer、Art；只開四個則 Art 不會開成。</p>
+</div>
+<hr>
+<h2 class="sec">中譯英參考譯文</h2>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> We did not realize that we had taken the wrong direction until the bus arrived at the station.</p>
+<p class="stem">（亦可：Not until the bus reached the station did we realize that we were going in the wrong direction.）</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> This invention allows farmers to save time, so they can put more energy into taking care of their crops.</p>
+<p class="stem">（亦可：This invention helps farmers save time; therefore, they can devote more effort to caring for their crops.）</p>
+</div>
+<hr>
+<h2 class="sec">英文作文範文</h2>
+<p>In the school courtyard after lunch, several students are sorting recyclable waste. One student is putting plastic bottles into a blue recycling bin, while another is flattening cardboard boxes so that they take up less space. A sign nearby says, “Sort clearly, and the campus will be cleaner.” Not far away, two younger students stop to watch. One of them is still holding an empty drink cup. The scene is ordinary, but it shows a useful habit in action. The slogan suggests that a clean campus does not happen by accident. It depends on small, careful choices made by many students every day.</p>
+<p>In my own school, recycling works best when the rules are simple and the bins are easy to find. If every classroom has clear labels, students are less likely to throw everything into one bag. Teachers can also remind us to empty drink cups before recycling them, because leftover liquid can dirty paper and boxes. This habit helps the school in several ways. The campus looks cleaner, cleaning workers have an easier job, and students learn to take responsibility for the waste they create. When younger students see older students sorting carefully, they may copy the behavior. Over time, recycling can become a normal part of school life rather than a special event.</p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

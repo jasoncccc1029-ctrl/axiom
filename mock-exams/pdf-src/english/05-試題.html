@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>英文模擬考第5回試題</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.calc-space { display: block; width: 100%; }
+body.exam.math .q { margin: 0.45em 0 0.15em; }
+body.exam.math .calc-space.single { height: 22mm; }
+body.exam.math .calc-space.multi { height: 22mm; }
+body.exam.math .calc-space.fill { height: 18mm; }
+body.exam.math .calc-space.mixed { height: 10mm; }
+body.exam.math .formula-line { margin: 0.55em 0; line-height: 1.75; }
+body.exam.math .q.qn-5,
+body.exam.math .q.qn-9,
+body.exam.math .q.qn-11,
+body.exam.math .q.qn-17,
+body.exam.math h2.fillsec,
+body.exam.math h3.fillsec { page-break-before: always; }
+body.exam.natural .q { margin: 0.45em 0 0.15em; }
+body.exam.natural .calc-space { height: 18mm; }
+h1.formula, h2.formula, h3.formula { page-break-before: always; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body class="exam english">
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考試題（自編練習）</h2>
+  <h3>英文考科</h3>
+  <p class="paper-no">第 5 回　試題</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：100 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    
+<p>選擇題計分方式：</p>
+<ul>
+<li>單選題：每題有 n 個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。</li>
+<li>多選題：每題有 n 個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯 k 個選項者，得該題 (n−2k)/n 的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。</li>
+</ul>
+
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h2 class="sec">第壹部分：選擇題（占 62 分）</h2>
+<h3 class="sec">一、詞彙題（占 10 分）</h3>
+<div class="hint">說明：第1題至第10題，每題有4個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得1分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> The instructions are on the back of the box. Please ______ it over and read them.</p>
+<div class="opts-row"><span class="opt">(A) turn　(B) throw　(C) break　(D) hide</span></div>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> The audience remained ______ while the pianist played the final piece.</p>
+<div class="opts-col"><p>(A) noisy　(B) silent　(C) hungry　(D) angry</p></div>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> It is easy to ______ your way in this old town because many streets look alike.</p>
+<div class="opts-row"><span class="opt">(A) find　(B) lose　(C) enjoy　(D) draw</span></div>
+</div>
+<div class="q qn-4">
+<p class="stem"><span class="qn">4.</span> The company will ______ a new product next month, and many customers are waiting for it.</p>
+<div class="opts-col"><p>(A) launch　(B) bury　(C) forget　(D) hide</p></div>
+</div>
+<div class="q qn-5">
+<p class="stem"><span class="qn">5.</span> After the long meeting, everyone felt ______ and wanted to go home.</p>
+<div class="opts-col"><p>(A) energetic　(B) tired　(C) excited　(D) curious</p></div>
+</div>
+<div class="q qn-6">
+<p class="stem"><span class="qn">6.</span> Please ______ the door. The wind is blowing papers off the desk.</p>
+<div class="opts-col"><p>(A) open　(B) close　(C) paint　(D) measure</p></div>
+</div>
+<div class="q qn-7">
+<p class="stem"><span class="qn">7.</span> The scientist made an important ______ that changed the way doctors treat the disease.</p>
+<div class="opts-col"><p>(A) discovery　(B) mistake　(C) joke　(D) holiday</p></div>
+</div>
+<div class="q qn-8">
+<p class="stem"><span class="qn">8.</span> The two plans are similar, but the second one is more ______ because it costs less.</p>
+<div class="opts-col"><p>(A) practical　(B) dangerous　(C) useless　(D) ancient</p></div>
+</div>
+<div class="q qn-9">
+<p class="stem"><span class="qn">9.</span> Students should ______ their phones during the exam.</p>
+<div class="opts-col"><p>(A) use　(B) check　(C) put away　(D) show off</p></div>
+</div>
+<div class="q qn-10">
+<p class="stem"><span class="qn">10.</span> The little boy was ______ when he received the bicycle he had wanted for months.</p>
+<div class="opts-col"><p>(A) disappointed　(B) thrilled　(C) bored　(D) nervous</p></div>
+</div>
+<h3 class="sec">二、綜合測驗（占 10 分）</h3>
+<div class="hint">說明：第11題至第20題，每題一個空格，請依文意選出最適當的一個選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得1分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 11 至 15 題為題組</h3>
+<p>Asking questions in class is a sign of active learning, yet many students stay silent even when they are confused. Some fear that a question will sound foolish. Others worry that they will slow the lesson down. As a result, misunderstanding can remain hidden until a test, when it is much harder to __11__.</p>
+<p>Teachers can make questions feel safer. A teacher who says “That is a useful question” encourages other students to speak. It also helps to pause after a difficult explanation and ask, “What is still unclear?” This invitation gives students a moment to think. Silence does not always mean understanding. Sometimes it simply means that students need more __12__.</p>
+<p>Students can prepare questions before class by reading the textbook and marking places that seem confusing. A written question is often clearer than a sudden one. During class, students can also listen for the questions that classmates ask. One person’s question may help several others who were afraid to speak.</p>
+<p>Of course, not every question needs to be asked in the middle of a lesson. Some details can be checked after class or during office hours. The important habit is not to ignore confusion. A small question asked early can prevent a large problem later. In this sense, asking is not a weakness. It is a practical way to take responsibility for one’s own learning. Students who practice this habit often become more confident, because they no longer have to pretend that everything is clear. Over time, a classroom where questions are welcome becomes a place where more people can truly __13__. The goal of a lesson is not only to finish the textbook. It is to help students understand. Questions are one of the fastest ways to discover whether that goal is being __14__. A quiet classroom may look orderly, but order without understanding is not real success. Teachers and students share the work of making thinking visible. When a student raises a hand, the whole class may benefit. That is why a good question deserves attention, not impatience. Learning grows when curiosity is allowed to __15__.</p>
+<div class="q qn-11">
+<p class="stem"><span class="qn">11.</span> (A) correct　(B) hide　(C) enjoy　(D) repeat</p>
+</div>
+<div class="q qn-12">
+<p class="stem"><span class="qn">12.</span> (A) noise　(B) time　(C) homework　(D) punishment</p>
+</div>
+<div class="q qn-13">
+<p class="stem"><span class="qn">13.</span> (A) sleep　(B) learn　(C) compete　(D) leave</p>
+</div>
+<div class="q qn-14">
+<p class="stem"><span class="qn">14.</span> (A) ignored　(B) reached　(C) forgotten　(D) delayed</p>
+</div>
+<div class="q qn-15">
+<p class="stem"><span class="qn">15.</span> (A) disappear　(B) grow　(C) hide　(D) fail</p>
+</div>
+<h3 class="sec">第 16 至 20 題為題組</h3>
+<p>Many high school students take part-time jobs to earn pocket money or to help their families. A job can teach responsibility, time management, and communication. At the same time, a job can become a burden if it takes too many hours away from study and rest. The key is balance, not a simple yes or no.</p>
+<p>A suitable student job usually has a clear schedule and does not require late nights on school days. Working a few hours on weekends may be manageable. Working until midnight before a school morning is much harder. Tired students often find it difficult to concentrate, and their grades may __16__. Health can suffer as well if sleep is regularly cut short.</p>
+<p>Money is not the only reason students work. Some want work experience before college. Others enjoy meeting people outside school. These goals are reasonable, but they should not replace the main task of being a student. A job that destroys study time may cost more in the long run than the money it provides.</p>
+<p>Families and employers also have a role. Parents can help students judge whether a job is realistic. Employers who hire teenagers should respect school schedules and labor rules. A workplace that asks students to skip class is not offering a healthy opportunity.</p>
+<p>Schools can support working students by teaching planning skills. A simple weekly timetable that includes class, homework, work, and sleep can show whether a schedule is too full. If there is no time left for rest, something must change. Students do not need to give up every job, but they do need to protect the hours required for learning and recovery.</p>
+<p>Part-time work can be valuable when it is limited and well chosen. It can build confidence and practical skills. The danger begins when work becomes endless and school becomes secondary. A student who learns to set limits is practicing a skill that will matter in adult life as well. Work, study, and rest all need a place in the week. If one of them takes everything, the others will eventually __17__. The wisest choice is the one that a student can maintain without losing health or curiosity. Money earned today should not be paid for with exhaustion tomorrow. A balanced schedule may look less impressive on paper, but it is more likely to last. In the end, a part-time job should support a student’s growth, not quietly __18__ it. Young people who understand this can make clearer decisions when an attractive job offer appears. They can ask not only “How much will I earn?” but also “What will this job cost me in time and energy?” Those questions help students remain in __19__ of their own lives. With honest answers, part-time work can be a useful chapter of high school, not a source of constant __20__.</p>
+<div class="q qn-16">
+<p class="stem"><span class="qn">16.</span> (A) rise　(B) fall　(C) freeze　(D) shine</p>
+</div>
+<div class="q qn-17">
+<p class="stem"><span class="qn">17.</span> (A) improve　(B) suffer　(C) celebrate　(D) expand</p>
+</div>
+<div class="q qn-18">
+<p class="stem"><span class="qn">18.</span> (A) support　(B) damage　(C) explain　(D) measure</p>
+</div>
+<div class="q qn-19">
+<p class="stem"><span class="qn">19.</span> (A) need　(B) search　(C) charge　(D) front</p>
+</div>
+<div class="q qn-20">
+<p class="stem"><span class="qn">20.</span> (A) joy　(B) stress　(C) success　(D) pride</p>
+</div>
+<h3 class="sec">三、文意選填（占 10 分）</h3>
+<div class="hint">說明：第21題至第30題，每題一個空格，請依文意在文章後所提供的 (A) 到 (J) 選項中分別選出最適當者，並將其英文字母代號畫記在答案卡之「選擇題答案區」。各題答對者，得1分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 21 至 30 題為題組</h3>
+<p>School lunches do more than fill students’ stomachs. A balanced meal can support concentration in afternoon classes and help teenagers get the nutrients they need for growth. When lunch is too small, too sweet, or poorly balanced, students may feel tired or hungry before the school day ends. For this reason, many schools now pay closer __21__ to what is served in the cafeteria.</p>
+<p>A healthy lunch usually includes several kinds of food. Rice or another grain provides energy. Vegetables and fruit supply vitamins and fiber. Protein foods, such as eggs, beans, fish, or tofu, help the body repair and grow. If a meal contains only fried snacks and a sugary drink, students may feel full for a short time but still lack important __22__.</p>
+<p>Taste still matters. Students are less likely to eat vegetables if the food is cold, overcooked, or unfamiliar. Cafeteria staff can improve acceptance by seasoning food well and by introducing new dishes gradually. A small taste test can help students try something they might otherwise __23__. When students enjoy the food, less of it is thrown away.</p>
+<p>Waste is another concern. Some students take more food than they can finish because they are afraid of feeling hungry later. Schools can reduce this problem by offering different portion sizes and by teaching students to take a second serving only if they are still hungry. Clear communication between students and cafeteria workers can make the lunch line more __24__.</p>
+<p>Cost is a practical limit. Healthy ingredients may be more expensive, and schools must work within a budget. Local vegetables in season can help control costs. Some schools also grow herbs or vegetables in a campus garden and use them in cooking lessons. These projects do not feed the whole school, but they can teach students where food comes from and why freshness __25__.</p>
+<p>Nutrition education should not be limited to one poster on the wall. Teachers can connect lunch choices to science, health, and even math. Students might calculate the sugar in different drinks or compare the nutrients in two meals. When learning is connected to daily life, advice about food becomes easier to __26__.</p>
+<p>Parents play a role as well. A student who eats a large sweet breakfast may be less hungry for a balanced lunch. Families can support school efforts by packing fewer sugary snacks and by talking about food without shame. The goal is not to label foods as completely good or bad. The goal is to build a pattern of eating that supports energy and health over time. Small daily choices have a lasting __27__.</p>
+<p>Looking ahead, school lunch programs will continue to face challenges, including rising prices and changing tastes. Still, the basic idea remains clear: students learn better when they are properly fed. A cafeteria is not separate from education. It is part of the school’s responsibility to care for young people during the day. A well-planned lunch can be a quiet form of support that students may not notice, yet their bodies and minds __28__ it.</p>
+<p>For this reason, improving school lunch is worth the effort of cooks, teachers, students, and families together. Progress may be gradual, but each better meal is a step toward a healthier campus. Students who learn to choose balanced food in high school may carry that knowledge into adult life. In this way, lunch becomes more than a break between classes. It becomes a daily lesson in care, science, and community. A school that takes lunch seriously is taking student well-being seriously as well. That message is simple, but it is easy to forget in a busy schedule. Good food, served with respect, can help a school day begin its second half with greater __29__. When students leave the cafeteria feeling satisfied rather than heavy or still hungry, they are more ready to learn. That readiness is one of the most practical gifts a school can __30__.</p>
+<div class="opts-col"><p>(A) attention　(B) nutrients　(C) refuse　(D) efficient　(E) matters</p><p>(F) remember　(G) effect　(H) need　(I) energy　(J) offer</p></div>
+<h3 class="sec">四、篇章結構（占 8 分）</h3>
+<div class="hint">說明：第31題至第34題，每題一個空格。請依文意在文章後所提供的 (A) 到 (E) 選項中分別選出最適當者，填入空格中，使篇章結構清晰有條理，並將其英文字母代號畫記在答案卡之「選擇題答案區」。各題答對者，得2分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 31 至 34 題為題組</h3>
+<p>Writing a summary is a useful skill, but many students simply copy sentences from the original text. A good summary is shorter than the original and is written mainly in the student’s own words.</p>
+<p>___31___ Before writing, students should read the text carefully and identify the main idea. Details that do not support the main idea can be left out.</p>
+<p>___32___ Students should then list the key points in the order that makes sense. A short outline prevents the summary from becoming a random collection of facts.</p>
+<p>___33___ When writing, students should use their own sentences. If a special term must be kept, it can be included, but most of the summary should show the student’s understanding.</p>
+<p>___34___ Finally, students should compare the summary with the original text. If an important point is missing, or if the summary is almost as long as the original, revision is needed.</p>
+<div class="opts-col"><p>(A) Second, the key points should be organized.</p><p>(B) First, the main idea should be identified.</p><p>(C) Finally, the summary should be checked against the original.</p><p>(D) A summary should be longer than the original text.</p><p>(E) Third, the summary should be written in the student’s own words.</p></div>
+<h3 class="sec">五、閱讀測驗（占 24 分）</h3>
+<div class="hint">說明：第35題至第46題，每題請分別根據各篇文章之文意選出最適當的一個選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得2分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 35 至 38 題為題組</h3>
+<p>Before accurate clocks were common, people often marked time by the sun, church bells, or the daily rhythm of work. These methods were useful, but they were not precise enough for every purpose. As trade, travel, and science developed, societies needed better ways to measure hours and minutes.</p>
+<p>Mechanical clocks appeared in Europe in the Middle Ages. Early clocks were large and expensive, so they were usually placed in towers where many people could hear the bells. A town clock helped shops open, workers gather, and religious services begin at agreed times. In this way, a clock was not only a machine. It was a public tool that organized community life.</p>
+<p>Later, smaller clocks and watches became available. Sailors needed accurate timekeeping to help determine longitude at sea. Scientists needed precise measurement for experiments. As clocks improved, people began to organize daily life more tightly around schedules. Trains, factories, and schools all depended on shared time. Being “on time” became a social expectation, not only a personal habit.</p>
+<p>The invention of quartz clocks and later digital clocks made accurate timekeeping cheaper and more common. Today, many people check the time on a phone rather than on a wall clock. The technology has changed, but the social role of time remains. Meetings begin at a set minute. Exams end when the clock says so. Even leisure is often scheduled.</p>
+<p>Some writers worry that modern life is too controlled by the clock. They argue that constant scheduling creates stress and leaves little room for unplanned rest. Others point out that shared time makes cooperation possible. A hospital, for example, cannot run safely if every worker follows a private sense of time. The history of clocks therefore raises a larger question: how can people use time carefully without becoming slaves to it? For students, this question is practical. A timetable can support learning, but a life with no free moment can weaken curiosity and health.</p>
+<div class="q qn-35">
+<p class="stem"><span class="qn">35.</span> Why did societies need better ways to measure time?</p>
+<div class="opts-col"><p>(A) People wanted to stop using church bells forever.</p><p>(B) Trade, travel, and science required more precise measurement.</p><p>(C) The sun disappeared from daily life.</p><p>(D) Schools refused to follow any schedule.</p></div>
+</div>
+<div class="q qn-36">
+<p class="stem"><span class="qn">36.</span> Why were early mechanical clocks often placed in towers?</p>
+<div class="opts-col"><p>(A) Towers kept the clocks cool.</p><p>(B) Many people could hear the bells.</p><p>(C) Clocks could only work at great heights.</p><p>(D) Sailors needed to see the clocks from the sea.</p></div>
+</div>
+<div class="q qn-37">
+<p class="stem"><span class="qn">37.</span> According to the passage, what happened as clocks improved?</p>
+<div class="opts-col"><p>(A) People organized daily life more tightly around schedules.</p><p>(B) Trains stopped using shared time.</p><p>(C) Scientists no longer needed measurement.</p><p>(D) Being late became a sign of success.</p></div>
+</div>
+<div class="q qn-38">
+<p class="stem"><span class="qn">38.</span> What larger question does the history of clocks raise?</p>
+<div class="opts-col"><p>(A) How can clocks be made more expensive?</p><p>(B) How can people use time carefully without becoming slaves to it?</p><p>(C) Why should hospitals ignore shared time?</p><p>(D) How can students avoid all timetables?</p></div>
+</div>
+<h3 class="sec">第 39 至 42 題為題組</h3>
+<p>Many students say they feel bored when they have nothing to do. Boredom is often treated as a problem to be solved immediately with a phone, a video, or a game. Yet some researchers suggest that short periods of boredom can be useful. When the mind is not filled with constant input, it may begin to wander, connect ideas, and imagine new possibilities.</p>
+<p>This does not mean that students should avoid all interesting activities. Sports, reading, music, and conversation are valuable. The concern is about never allowing an empty moment. If every wait in a line or every bus ride is filled with a screen, the brain gets little chance to rest from incoming information. Creativity sometimes needs that quiet space.</p>
+<p>Boredom can also push people to act. A student who feels bored may decide to start a drawing, call a friend, or take a walk. In this way, boredom can become a signal that a change is needed. If the signal is always covered by quick entertainment, the student may never notice what is missing.</p>
+<p>Parents and teachers sometimes worry that boredom leads only to laziness. Laziness and boredom are not the same. A lazy person may avoid effort even when a meaningful task is available. A bored person may actually want something more engaging. The useful response is not always more stimulation. Sometimes it is a better activity, or simply a pause.</p>
+<p>Schools can help by allowing some unstructured time and by teaching students that not every minute must be optimized. A short walk without earphones, a few minutes of looking out a window, or a quiet lunch can be healthy. The goal is not to romanticize boredom. Long, hopeless boredom can be painful. The goal is to recognize that a little mental space can support attention, creativity, and self-knowledge. In a world designed to capture every second, protecting a few empty minutes may be a modern skill.</p>
+<div class="q qn-39">
+<p class="stem"><span class="qn">39.</span> According to some researchers, why can short periods of boredom be useful?</p>
+<div class="opts-col"><p>(A) They force students to sleep in class.</p><p>(B) The mind may wander, connect ideas, and imagine new possibilities.</p><p>(C) Boredom always improves test scores immediately.</p><p>(D) Students learn more when they never rest.</p></div>
+</div>
+<div class="q qn-40">
+<p class="stem"><span class="qn">40.</span> What concern does the writer raise about filling every empty moment with a screen?</p>
+<div class="opts-col"><p>(A) Screens make buses arrive late.</p><p>(B) The brain gets little chance to rest from incoming information.</p><p>(C) Phones cannot be used on buses.</p><p>(D) Videos are always educational.</p></div>
+</div>
+<div class="q qn-41">
+<p class="stem"><span class="qn">41.</span> How can boredom become a useful signal?</p>
+<div class="opts-col"><p>(A) It can show that a change or a more engaging activity is needed.</p><p>(B) It proves that a student is lazy.</p><p>(C) It means a student should never try new activities.</p><p>(D) It tells teachers to give more homework immediately.</p></div>
+</div>
+<div class="q qn-42">
+<p class="stem"><span class="qn">42.</span> What is the writer’s main point?</p>
+<div class="opts-col"><p>(A) All boredom is harmful and should be removed at once.</p><p>(B) Students should stop using phones completely.</p><p>(C) A little mental space can support attention, creativity, and self-knowledge.</p><p>(D) Schools should cancel sports and music to create more boredom.</p></div>
+</div>
+<h3 class="sec">第 43 至 46 題為題組</h3>
+<p>Bird migration is one of the most remarkable journeys in nature. Every year, many birds travel long distances between breeding areas and places where they spend the winter. Some species fly thousands of kilometers, crossing seas, mountains, and deserts. The journey is dangerous, but it allows birds to find food and suitable conditions at different times of the year.</p>
+<p>How do birds find their way? Scientists have learned that birds use several cues. The sun and stars can provide direction. Some birds also sense the Earth’s magnetic field. Landmarks such as coastlines and rivers may help as well. Young birds on their first migration often follow inherited patterns, while older birds can use experience from earlier journeys.</p>
+<p>Migration requires great energy. Before a long flight, many birds eat heavily and store fat. During the journey, they need safe places to rest and feed. These stopover sites are essential. If wetlands or forests along the route disappear, birds may not have enough strength to continue. For this reason, protecting migration is not only about protecting the places where birds nest. It is also about protecting the places where they pause.</p>
+<p>Human activity can make migration harder. Bright city lights may confuse birds that fly at night. Tall glass buildings can cause collisions. Climate change may shift the timing of seasons, so that birds arrive before or after the peak of local food supplies. Conservation groups therefore work to protect habitats, reduce unnecessary lighting during peak migration periods, and study bird routes with tracking tools.</p>
+<p>For students, bird migration is a powerful example of connection across regions. A bird seen in a Taiwan wetland in winter may have nested far to the north. Protecting that wetland supports a journey that began in another country. Nature does not follow human borders. When people care for migratory birds, they are caring for a shared natural heritage that depends on cooperation, patience, and respect for seasonal rhythms.</p>
+<div class="q qn-43">
+<p class="stem"><span class="qn">43.</span> Why do many birds migrate?</p>
+<div class="opts-col"><p>(A) To find food and suitable conditions at different times of the year</p><p>(B) To avoid learning how to fly</p><p>(C) To stay in one place all year</p><p>(D) To escape all contact with other birds</p></div>
+</div>
+<div class="q qn-44">
+<p class="stem"><span class="qn">44.</span> Which of the following is mentioned as a cue birds use to find their way?</p>
+<div class="opts-row"><span class="opt">(A) The smell of city traffic</span><span class="opt">(B) The Earth’s magnetic field</span><span class="opt">(C) Human road signs</span><span class="opt">(D) The sound of school bells</span></div>
+</div>
+<div class="q qn-45">
+<p class="stem"><span class="qn">45.</span> Why are stopover sites essential?</p>
+<div class="opts-col"><p>(A) Birds need places to rest and feed during the journey.</p><p>(B) Birds build permanent nests only at stopover sites.</p><p>(C) Stopover sites prevent birds from storing fat.</p><p>(D) Birds migrate only between two stopover sites and nowhere else.</p></div>
+</div>
+<div class="q qn-46">
+<p class="stem"><span class="qn">46.</span> What can readers infer from the last paragraph?</p>
+<div class="opts-col"><p>(A) Protecting migratory birds may require cooperation across regions.</p><p>(B) Birds never cross national borders.</p><p>(C) Wetlands in Taiwan have no connection to birds from the north.</p><p>(D) Migration is unrelated to seasonal change.</p></div>
+</div>
+<h2 class="sec">第貳部分：混合題（占 10 分）</h2>
+<div class="hint">說明：本部分共有4題，請依各題指示作答。答案必須寫在「答案卷」上，並於題號欄標明題號。</div>
+<h3 class="sec">第 47 至 50 題為題組</h3>
+<p>A community center recorded the number of visitors to three weekend activities.</p>
+<table class="content"><tbody>
+<tr><th>Activity</th><th>Saturday visitors</th><th>Sunday visitors</th></tr>
+<tr><td>Book club</td><td>24</td><td>18</td></tr>
+<tr><td>Cooking class</td><td>30</td><td>36</td></tr>
+<tr><td>Sports game</td><td>40</td><td>28</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>94</strong></td><td><strong>82</strong></td></tr>
+</tbody></table>
+<p>The center’s note says: “The cooking class was the only activity that had more visitors on Sunday than on Saturday. The sports game had the most visitors on Saturday. Next month, the center will add one more cooking class on Sunday because demand on that day was high.”</p>
+<div class="q qn-47">
+<p class="stem"><span class="qn">47.</span> （選擇）Which activity had the most visitors on Saturday?（2分）</p>
+<div class="opts-col"><p>(A) Book club　(B) Cooking class　(C) Sports game　(D) All three were equal</p></div>
+</div>
+<div class="q qn-48">
+<p class="stem"><span class="qn">48.</span> （填空）The cooking class had ______ more visitors on Sunday than on Saturday.（2分）</p>
+</div>
+<div class="q qn-49">
+<p class="stem"><span class="qn">49.</span> （簡答）According to the note, why will the center add one more cooking class on Sunday next month? Write the reason in <strong>one</strong> English sentence.（3分）</p>
+</div>
+<div class="q qn-50">
+<p class="stem"><span class="qn">50.</span> （簡答）Using the table, write <strong>one</strong> English sentence that compares the total number of visitors on Saturday with the total number on Sunday.（3分）</p>
+</div>
+<h2 class="sec">第參部分：非選擇題（占 28 分）</h2>
+<div class="hint">說明：本部分共有二大題，請依各題指示作答。答案必須寫在「答案卷」上，並於題號欄標明題號。</div>
+<h3 class="sec">一、中譯英（占 8 分）</h3>
+<div class="hint">說明：1.請將以下中文句子譯成正確、通順、達意的英文，並將答案寫在「答案卷」上。</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 請依序作答，並標明子題號。每題4分，共8分。</p>
+</div>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> 無論天氣如何，志工們每個週末都會到河邊清理垃圾。</p>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 這場演講不僅讓我們了解海洋污染的嚴重性，也促使我們重新思考日常的消費習慣。</p>
+</div>
+<h3 class="sec">二、英文作文（占 20 分）</h3>
+<p>說明︰1.依提示寫一篇英文作文。</p>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 文長至少120個單詞（words）。</p>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> 請將作文寫在「答案卷」上。</p>
+<p class="stem">提示：有人認為高中生應該把全部時間用於課業；也有人認為適度的課外活動同樣重要。請根據以下兩項寫作任務，寫一篇至少兩段的英文作文。</p>
+<p class="stem">第一段：說明你對「高中生是否應該參加課外活動」的看法，並提出理由。</p>
+<p class="stem">第二段：舉一個你自己或同學的經驗，說明課外活動如何影響學習、健康或人際關係；若你認為應以課業為優先，也可說明如何在課業與活動之間取得平衡。</p>
+</div>
+<p><strong>試題結束</strong></p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

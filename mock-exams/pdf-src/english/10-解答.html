@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>英文模擬考第10回答案</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考參考答案（自編練習）</h2>
+  <h3>英文考科</h3>
+  <p class="paper-no">第 10 回　參考答案</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：100 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    <p>本冊提供選擇題答案、非選擇題參考答案與評分說明，供練習後核對。考試時請勿翻閱。</p>
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">GSAT English Mock Exam Paper 10 — 解答</h1>
+<h1 class="sec">學測英文考科模擬考 第10回 解答</h1>
+<p>本卷為自編練習用模擬考，非大考中心官方試題。範圍：高中必修英文。</p>
+<hr>
+<h2 class="sec">答案總表</h2>
+<h3 class="sec">第壹部分、選擇題（Q1–46）</h3>
+<pre>1.C  2.D  3.B  4.A  5.C  6.D  7.B  8.A  9.C  10.D
+11.B 12.A 13.A 14.B 15.B 16.A 17.B 18.A 19.A 20.A
+21.A 22.B 23.C 24.D 25.E 26.F 27.G 28.H 29.I 30.J
+31.A 32.B 33.C 34.E
+35.B 36.A 37.C 38.B 39.B 40.B 41.A 42.B 43.B 44.A 45.B 46.C</pre>
+<h3 class="sec">第貳部分、混合題</h3>
+<pre>47. Thursday
+48. 2
+49. appointment
+50. controls</pre>
+<hr>
+<h2 class="sec">簡要解析</h2>
+<h3 class="sec">一、詞彙題</h3>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> <strong>C switch off</strong>：起飛與降落時須「關閉」電子裝置。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> <strong>D exhausted</strong>：走了一整天，旅客感到「筋疲力盡」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">3.</span> <strong>B notify</strong>：應用程式可在列車誤點時「通知」使用者。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">4.</span> <strong>A lower</strong>：均衡飲食與運動可「降低」心臟病風險。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">5.</span> <strong>C reviews</strong>：訂行程前閱讀其他旅客的「評論」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">6.</span> <strong>D screening</strong>：診所提供免費「篩檢」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">7.</span> <strong>B delayed</strong>：濃霧使班機「延誤」三小時。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">8.</span> <strong>A protect</strong>：新軟體旨在「保護」個人資料。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">9.</span> <strong>C safe</strong>：自來水可能不「安全」時，建議喝瓶裝水。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">10.</span> <strong>D conveniently</strong>：飯店位置「便利」，靠近車站。</p>
+</div>
+<h3 class="sec">二、綜合測驗</h3>
+<div class="q">
+<p class="stem"><span class="qn">11.</span> <strong>B track</strong>：數字讓健康習慣更容易「追蹤」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">12.</span> <strong>A diagnose</strong>：手錶無法完整「診斷」疾病。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">13.</span> <strong>A share</strong>：使用者應決定願意「分享」哪些資料。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">14.</span> <strong>B supports</strong>：科技應「支持」健康習慣，而非控制情緒。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">15.</span> <strong>B healthy</strong>：目標是支持平衡且「健康」的生活。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">16.</span> <strong>A ignore</strong>：高山症可能發生在任何人身上，不應「忽視」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">17.</span> <strong>B adjust</strong>：先在中海拔過夜，讓身體有時間「適應」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">18.</span> <strong>A force</strong>：嚮導不會「強迫」生病旅人繼續向上。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">19.</span> <strong>A courage</strong>：在山中折返有時是最聰明的「勇氣」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">20.</span> <strong>A adapt</strong>：身體需要時間「適應」較稀薄的空氣。</p>
+</div>
+<h3 class="sec">三、文意選填</h3>
+<div class="q">
+<p class="stem"><span class="qn">21.</span> <strong>A depend</strong>：數位地圖「依賴」衛星訊號、更新資料與電力。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">22.</span> <strong>B influence</strong>：科技不只描述城市，也可能「影響」人們如何移動。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">23.</span> <strong>C preparation</strong>：備用電源與紙本地圖是簡單的「準備」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">24.</span> <strong>D convenient</strong>：善用線上地圖可使旅行更「方便」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">25.</span> <strong>E judgment</strong>：地圖不應取代人類「判斷」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">26.</span> <strong>F decide</strong>：旅人仍須「決定」每一步。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">27.</span> <strong>G disappears</strong>：訊號中斷時，藍點會「消失」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">28.</span> <strong>H foresight</strong>：事先準備是帶著「先見」旅行的一部分。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">29.</span> <strong>I attention</strong>：抵達目的地同時依賴科技與人的「注意」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">30.</span> <strong>J control</strong>：地圖服務旅程，而不是「控制」旅程。</p>
+</div>
+<h3 class="sec">四、篇章結構</h3>
+<div class="q">
+<p class="stem"><span class="qn">31.</span> <strong>A</strong>：下一段寫平日少走路的人可能覺得整天觀光很累，體能準備容易被忽略。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">32.</span> <strong>B</strong>：下一段寫疫苗、防蟲與飲水規定因地而異，健康風險並非各地相同。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">33.</span> <strong>C</strong>：下一段寫長途飛行、飲食與睡眠變化，旅途本身也有挑戰。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">34.</span> <strong>E</strong>：下一段寫旅行應擴展經驗而非傷害健康，享受部分取決於保持健康。</p>
+<p class="stem">未使用選項：<strong>D</strong>（偏好豪華旅館）與後文健康主題不合。</p>
+</div>
+<h3 class="sec">五、閱讀測驗</h3>
+<div class="q">
+<p class="stem"><span class="qn">35.</span> <strong>B</strong>：遠距醫療在某些情況有用，但有明確限制。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">36.</span> <strong>A</strong>：住得離醫院遠的人受惠尤其明顯。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">37.</span> <strong>C</strong>：嚴重外傷或需要身體檢查的狀況仍須面對面診療。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">38.</span> <strong>B</strong>：支持者主張遠距醫療應成為更大醫療體系的一部分，並對應實際需求。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">39.</span> <strong>B</strong>：文章說明慢旅行的理念及其價值。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">40.</span> <strong>B</strong>：慢旅行者避免在著名景點之間匆忙趕場。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">41.</span> <strong>A</strong>：停留較久可能支持小店，並減輕熱門地標壓力。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">42.</span> <strong>B</strong>：作者認為即使沒有額外金錢或長住，也能以更專注的方式旅行。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">43.</span> <strong>B</strong>：文章主軸是如何更仔細閱讀食品標示。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">44.</span> <strong>A</strong>：營養數字常以一份為單位，而非整包。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">45.</span> <strong>B</strong>：成分通常由含量多到少排列。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">46.</span> <strong>C</strong>：仔細閱讀標示可避免只被包裝引導。</p>
+</div>
+<h3 class="sec">六、混合題</h3>
+<div class="q">
+<p class="stem"><span class="qn">47.</span> 公告寫明須在 <strong>Thursday</strong> 前完成線上登記。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">48.</span> 各桌結束時間為：Desk 1 下午 4:00、Desk 2 下午 3:00、Desk 3 下午 3:45、Desk 4 下午 3:30。最早結束的是第 <strong>2</strong> 桌。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">49.</span> 原文：Visitors do not need an <strong>appointment</strong> for general advice。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">50.</span> 原文：set privacy <strong>controls</strong> on health apps。</p>
+</div>
+<hr>
+<h2 class="sec">中譯英參考譯文</h2>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> Wearable devices can record steps and heart rate, but they cannot completely replace a doctor’s diagnosis.</p>
+<p class="stem">（亦可：Wearable devices can track steps and heart rate, yet they cannot fully take the place of a doctor’s diagnosis.）</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> When traveling in high mountain areas, if serious altitude symptoms appear, the safest action is to go down to a lower place and seek medical help.</p>
+<p class="stem">（亦可：If serious altitude sickness symptoms appear during a trip in high mountains, the safest thing to do is to descend to a lower place and get medical help.）</p>
+</div>
+<hr>
+<h2 class="sec">英文作文參考範例</h2>
+<p>Technology has made travel much easier to plan. With a phone, I can compare train times, check the weather, and read recent reviews of a small hotel. Online maps help me walk from a station to a museum without asking for directions at every corner. Translation apps are also useful when I need to order food or buy a ticket in a place where I do not speak the local language. In these ways, technology reduces worry and saves time.</p>
+<p>However, relying too much on technology can cause problems. A phone battery may die, and a map may show a shortcut that is unsafe at night. Some travelers also spend so much time taking photos and checking apps that they forget to look at the real street around them. My suggestion is to use technology as a helper, not as the only guide. I download offline maps, carry a backup battery, and still ask local people for advice when something looks unclear. If I keep this balance, technology can support a trip without controlling it.</p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

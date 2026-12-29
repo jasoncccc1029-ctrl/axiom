@@ -6,6 +6,7 @@ never pretend the student mastered a concept.
 
 from __future__ import annotations
 
+import re
 from enum import StrEnum
 
 from pydantic import BaseModel, Field
@@ -42,26 +43,69 @@ class OutcomeDecision(BaseModel):
     student_message: str
 
 
+def is_non_attempt_message(text: str | None) -> bool:
+    """True when the student is not submitting an answer this turn.
+
+    Covers practice requests, capability questions, greetings, and other meta
+    chat — these must not nag the learner to mark correct/incorrect.
+    None/空白不視為 meta（相容舊呼叫：未傳訊息時維持可評分路徑）。
+    """
+    raw = (text or "").strip()
+    if not raw:
+        return False
+    # If the message already looks like an answer / solve request, treat as attempt.
+    if re.search(
+        r"(答案|解答|我的答案|等於|=\s*\d|求解|請解|算出|compute|solve\b)",
+        raw,
+        flags=re.IGNORECASE,
+    ):
+        return False
+    return bool(
+        re.search(
+            r"(幫我)?出[題提]|出一題|出幾題|給我.*[題提]|練習題|再出一題|"
+            r"可以做什麼|能做什麼|有什麼功能|怎麼用|如何使用|"
+            r"what can you|capabilities|how (do|to) (i |you )?use|"
+            r"^(你好|嗨|哈囉|hello|hi|hey)[\s!！.。?？]*$",
+            raw,
+            flags=re.IGNORECASE,
+        )
+    )
+
+
 def decide_from_verification(
     *,
     verification: VerificationStatus,
     route: str,
     tool_names: list[str] | None = None,
     record_attempt: bool | None = None,
+    student_message_text: str | None = None,
 ) -> OutcomeDecision:
     """Map agent verification + evidence into a conservative learning outcome."""
     tools = set(tool_names or [])
     has_trusted_tools = bool(tools & TRUSTED_VERIFIER_TOOLS)
+    non_attempt = is_non_attempt_message(student_message_text)
 
-    if record_attempt is False:
+    if record_attempt is False or non_attempt:
+        reason = (
+            "non-attempt / meta turn; no mastery write or mark prompt."
+            if non_attempt
+            else "record_attempt=false; skip automatic learning-state write."
+        )
+        calm = (
+            "已出練習題。你作答後再標示對錯，或直接把答案傳給我。"
+            if non_attempt
+            and student_message_text
+            and re.search(r"出題|出一題|練習題|給我.*題", student_message_text)
+            else ""
+        )
         return OutcomeDecision(
             status=_status_without_mastery(verification),
             should_record_attempt=False,
             should_update_mastery=False,
             correct=None,
             evidence=[OutcomeEvidenceKind.NONE],
-            reason="record_attempt=false; skip automatic learning-state write.",
-            student_message=_student_message(_status_without_mastery(verification)),
+            reason=reason,
+            student_message=calm,
         )
 
     if verification == VerificationStatus.VERIFIED and (

@@ -19,6 +19,7 @@ Identity (stable):
 
 from __future__ import annotations
 
+import asyncio
 from typing import Any
 from urllib.parse import quote
 
@@ -43,6 +44,7 @@ _DEFAULT_TUTOR_SYSTEM = (
     "你是 Axiom AI Tutor，一位清楚、耐心的高中學習助教。"
     "用繁體中文回答，條理分明，適合學生閱讀。"
     "回覆精簡：優先短段落與要點；非必要不重複、不灌水。"
+    "若有先前對話，請延續同一條學習脈絡，不要當成全新對話。"
 )
 
 _DEFAULT_BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
@@ -64,7 +66,8 @@ class GeminiProvider(ModelProvider):
         timeout: float = 120.0,
         client: httpx.AsyncClient | None = None,
         temperature: float = 0.4,
-        max_output_tokens: int = 512,
+        max_output_tokens: int = 8192,
+        thinking_budget: int = 0,
     ) -> None:
         # Missing API key deferred to generate() so app can boot before secrets.
         key = (api_key or "").strip()
@@ -80,6 +83,7 @@ class GeminiProvider(ModelProvider):
         self._client = client
         self.temperature = float(temperature)
         self.max_output_tokens = max(64, int(max_output_tokens))
+        self.thinking_budget = max(0, int(thinking_budget))
 
     @classmethod
     def from_settings(cls, client: httpx.AsyncClient | None = None) -> GeminiProvider:
@@ -91,10 +95,13 @@ class GeminiProvider(ModelProvider):
             api_key=settings.gemini_api_key,
             model=settings.gemini_model,
             base_url=settings.gemini_base_url,
-            timeout=settings.model_timeout_seconds,
+            timeout=getattr(
+                settings, "gemini_timeout_seconds", settings.model_timeout_seconds
+            ),
             client=client,
             temperature=settings.gemini_temperature,
             max_output_tokens=settings.gemini_max_output_tokens,
+            thinking_budget=settings.gemini_thinking_budget,
         )
 
     @property
@@ -123,13 +130,69 @@ class GeminiProvider(ModelProvider):
 
     async def generate(self, request: GenerateRequest) -> GenerateResponse:
         self._ensure_configured()
-        content, raw = await self._call_generate_content(request)
-        return GenerateResponse(
-            content=content,
-            provider=self.provider_id,
-            model=self.model,
-            raw=raw,
-        )
+        # Respect cool-down after a prior 429 so "重試" does not burn more quota.
+        wait = _gemini_cooldown_remaining()
+        if wait > 0:
+            raise ProviderRequestError(
+                f"Gemini 額度暫時用盡，請約 {int(wait) + 1} 秒後再試"
+                "（或改選「自動」／其他 AI）。",
+                code="gemini_rate_limited",
+                provider=ProviderId.GEMINI.value,
+            )
+
+        last_exc: Exception | None = None
+        for attempt in range(2):
+            try:
+                content, raw = await self._call_generate_content(request)
+                # If model hit MAX_TOKENS mid-sentence, ask it to continue once.
+                finish = _finish_reason(raw.get("response") if isinstance(raw, dict) else None)
+                if finish == "MAX_TOKENS" and _looks_truncated(content):
+                    cont_req = request.model_copy(
+                        update={
+                            "message": (
+                                "請從上一則回覆中斷處繼續寫完，不要重頭開始，"
+                                "不要重複已寫過的句子。上一則未完成內容：\n"
+                                f"{content}"
+                            ),
+                            "metadata": {
+                                **(request.metadata or {}),
+                                "history": list((request.metadata or {}).get("history") or [])
+                                + [
+                                    {"role": "assistant", "content": content},
+                                ],
+                            },
+                        }
+                    )
+                    more, raw2 = await self._call_generate_content(cont_req)
+                    if more.strip():
+                        content = _merge_continuation(content, more)
+                        raw = {
+                            "endpoint": "generateContent+continue",
+                            "response": raw2.get("response") if isinstance(raw2, dict) else raw2,
+                            "continued_from_max_tokens": True,
+                        }
+                return GenerateResponse(
+                    content=content,
+                    provider=self.provider_id,
+                    model=self.model,
+                    raw=raw,
+                )
+            except ProviderRequestError as exc:
+                last_exc = exc
+                if exc.code == "gemini_rate_limited":
+                    _trip_gemini_cooldown(60.0)
+                    raise  # never hammer quota; let auto-failover try other brains
+                # One retry only for transient infra errors (not quota).
+                if exc.code not in {"gemini_unavailable", "gemini_timeout"} or attempt >= 1:
+                    raise
+                await asyncio.sleep(0.9)
+            except ProviderTimeoutError as exc:
+                last_exc = exc
+                if attempt >= 1:
+                    raise
+                await asyncio.sleep(0.9)
+        assert last_exc is not None
+        raise last_exc
 
     async def chat(self, message: str, context: str | None = None) -> str:
         result = await self.generate(
@@ -149,6 +212,24 @@ class GeminiProvider(ModelProvider):
             )
         )
         return self._shape_solve_dict(result.content, subject=subject)
+
+    def _build_contents(self, request: GenerateRequest) -> list[dict[str, Any]]:
+        """Native multi-turn contents when history is provided in metadata."""
+        contents: list[dict[str, Any]] = []
+        raw_history = request.metadata.get("history") if request.metadata else None
+        if isinstance(raw_history, list):
+            for item in raw_history[-8:]:
+                if not isinstance(item, dict):
+                    continue
+                role = str(item.get("role") or "").strip().lower()
+                text = str(item.get("content") or "").strip()
+                if not text or role not in {"user", "assistant"}:
+                    continue
+                # Gemini roles: user | model
+                gemini_role = "user" if role == "user" else "model"
+                contents.append({"role": gemini_role, "parts": [{"text": text[:600]}]})
+        contents.append({"role": "user", "parts": [{"text": request.message}]})
+        return contents
 
     def _build_system_instruction(self, request: GenerateRequest) -> str:
         if request.purpose == "solve":
@@ -171,19 +252,20 @@ class GeminiProvider(ModelProvider):
     async def _call_generate_content(
         self, request: GenerateRequest
     ) -> tuple[str, dict[str, Any]]:
+        contents = self._build_contents(request)
         payload: dict[str, Any] = {
             "system_instruction": {
                 "parts": [{"text": self._build_system_instruction(request)}]
             },
-            "contents": [
-                {
-                    "role": "user",
-                    "parts": [{"text": request.message}],
-                }
-            ],
+            "contents": contents,
             "generationConfig": {
                 "temperature": self.temperature,
                 "maxOutputTokens": self.max_output_tokens,
+                # gemini-2.5*: thinking shares the output budget with visible text.
+                "thinkingConfig": {
+                    "thinkingBudget": self.thinking_budget,
+                    "includeThoughts": False,
+                },
             },
         }
         data = await self._post_generate_content(payload)
@@ -212,6 +294,9 @@ class GeminiProvider(ModelProvider):
                 continue
             for part in parts:
                 if not isinstance(part, dict):
+                    continue
+                # Skip internal thinking parts — never show / never count as answer.
+                if part.get("thought") is True:
                     continue
                 text = part.get("text")
                 if isinstance(text, str) and text.strip():
@@ -302,15 +387,17 @@ class GeminiProvider(ModelProvider):
             )
 
         if response.status_code == 429:
+            _trip_gemini_cooldown(60.0)
             raise ProviderRequestError(
-                "Gemini 請求過於頻繁或額度不足，請稍後再試。",
+                "Gemini 請求過於頻繁或額度不足。請等待約 1 分鐘再試，"
+                "或在 tutor 上方把 AI 改成「自動」。",
                 code="gemini_rate_limited",
                 provider=ProviderId.GEMINI.value,
             )
 
         if response.status_code in {502, 503, 504}:
             raise ProviderRequestError(
-                "AI 目前忙碌或暫時無法回應，請稍後再試。",
+                "Gemini 目前過於繁忙。可改選「自動」或稍後再試。",
                 code="gemini_unavailable",
                 provider=ProviderId.GEMINI.value,
             )
@@ -318,9 +405,14 @@ class GeminiProvider(ModelProvider):
         if response.status_code >= 400:
             detail = (response.text or "")[:300]
             lower = detail.lower()
-            if "high demand" in lower or "unavailable" in lower:
+            if (
+                "high demand" in lower
+                or "unavailable" in lower
+                or "overloaded" in lower
+                or "resource_exhausted" in lower
+            ):
                 raise ProviderRequestError(
-                    "AI 目前忙碌或暫時無法回應，請稍後再試。",
+                    "Gemini 目前過於繁忙。可改選「自動」或稍後再試。",
                     code="gemini_unavailable",
                     provider=ProviderId.GEMINI.value,
                 )
@@ -366,3 +458,62 @@ class GeminiProvider(ModelProvider):
                     provider=ProviderId.GEMINI.value,
                 )
         return data
+
+
+_gemini_cooldown_until = 0.0
+
+
+def _trip_gemini_cooldown(seconds: float) -> None:
+    global _gemini_cooldown_until
+    import time
+
+    _gemini_cooldown_until = max(_gemini_cooldown_until, time.monotonic() + max(5.0, seconds))
+
+
+def _gemini_cooldown_remaining() -> float:
+    import time
+
+    return max(0.0, _gemini_cooldown_until - time.monotonic())
+
+
+def _finish_reason(response: Any) -> str:
+    if not isinstance(response, dict):
+        return ""
+    candidates = response.get("candidates")
+    if not isinstance(candidates, list) or not candidates:
+        return ""
+    first = candidates[0]
+    if not isinstance(first, dict):
+        return ""
+    return str(first.get("finishReason") or "").upper()
+
+
+def _looks_truncated(text: str) -> bool:
+    t = (text or "").strip()
+    if len(t) < 8:
+        return True
+    # Mid-phrase cuts common when MAX_TOKENS hits during CJK generation.
+    if t.endswith(("一步", "首先", "接著", "因此", "所以", "我們", "可以", "則", "得")):
+        return True
+    if t[-1] in "，、：:（(「『":
+        return True
+    if t[-1] not in "。！？.!?…」』）)":
+        # Short incomplete paragraph without terminal punctuation
+        return len(t) < 400
+    return False
+
+
+def _merge_continuation(prefix: str, more: str) -> str:
+    a = (prefix or "").rstrip()
+    b = (more or "").strip()
+    if not b:
+        return a
+    if b.startswith(a):
+        return b
+    # Avoid obvious duplicated openings
+    for n in (40, 24, 12):
+        if len(a) >= n and b.startswith(a[-n:]):
+            return a + b[n:]
+    if a[-1] in "，、：:（(「『" or not a.endswith(("。", "！", "？", ".", "!", "?")):
+        return f"{a}{b}"
+    return f"{a}\n\n{b}"

@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { FileUploader } from "@/components/learning/FileUploader";
 import { VisionResultCard } from "@/components/learning/VisionResultCard";
 import { ErrorState, LoadingBlock, UploadProgress } from "@/components/ui/States";
 import { useToast } from "@/components/ui/Toast";
 import { VerificationBadge } from "@/components/learning/VerificationBadge";
+import { RichMessage } from "@/components/learning/RichMessage";
 import {
   analyzeVisionImage,
   apiGet,
@@ -164,42 +166,47 @@ export default function SolverPage() {
 
   return (
     <div>
-      <PageHeader title="解題" />
+      <PageHeader
+        title="解題"
+        subtitle="輸入或上傳題目，過程、答案與驗證會分開呈現。"
+      />
 
-      <div className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <form onSubmit={handleSolve} className="panel space-y-4 p-5">
-          <label className="block text-sm">
-            <span className="mb-1 block text-xs text-ink-400">科目</span>
-            <select
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              className="w-full rounded-xl border border-ink-200 bg-ink-50/40 px-3 py-2.5 outline-none ring-accent-400 focus:ring-2"
-            >
-              {SUBJECT_OPTIONS.map((item) => (
-                <option key={item} value={item}>
-                  {item}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div>
+            <span className="mb-2 block text-xs text-ink-400">科目</span>
+            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="科目">
+              {SUBJECT_OPTIONS.map((item) => {
+                const active = subject === item;
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setSubject(item)}
+                    className={cn(
+                      "rounded-lg px-3 py-1.5 text-sm transition",
+                      active
+                        ? "bg-ink-950 text-white dark:bg-ink-100 dark:text-ink-950"
+                        : "bg-ink-50 text-ink-600 hover:bg-ink-100 dark:bg-ink-800 dark:text-ink-200 dark:hover:bg-ink-700"
+                    )}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
           <label className="block text-sm">
-            <span className="mb-1 block text-xs text-ink-400">主題（選填，用於個人化解說）</span>
+            <span className="mb-1 block text-xs text-ink-400">主題（選填）</span>
             <input
               value={topic ?? ""}
               onChange={(e) => setTopic(e.target.value.trim() ? e.target.value : null)}
               placeholder="例如：二次函數"
-              className="w-full rounded-xl border border-ink-200 bg-ink-50/40 px-3 py-2.5 outline-none ring-accent-400 focus:ring-2"
+              className="field"
             />
-            {topic ? (
-              <p className="mt-1 text-xs text-ink-400">
-                目前焦點：{subject} · {topic}（會帶入你的掌握度與錯因）
-              </p>
-            ) : (
-              <p className="mt-1 text-xs text-ink-400">
-                有主題時，解題會依你的學習狀態調整說明。
-              </p>
-            )}
           </label>
 
           <div className="block text-sm">
@@ -216,13 +223,10 @@ export default function SolverPage() {
               value={problem}
               onChange={(e) => setProblem(e.target.value)}
               rows={8}
-              placeholder="輸入題目，或上傳題目圖片自動辨識"
+              placeholder="題目"
               disabled={analyzing}
-              className="w-full rounded-xl border border-ink-200 bg-ink-50/40 px-3 py-2.5 outline-none ring-accent-400 focus:ring-2 disabled:opacity-60"
+              className="field disabled:opacity-60"
             />
-            <p className="mt-1.5 text-xs text-ink-400">
-              支援 JPG / PNG / WEBP（≤ 5 MB）。辨識後可再編輯文字再解題。
-            </p>
           </div>
 
           {previewUrl ? (
@@ -256,7 +260,7 @@ export default function SolverPage() {
           <button
             type="submit"
             disabled={busy || !problem.trim()}
-            className="rounded-xl bg-ink-950 px-4 py-2.5 text-sm text-white disabled:opacity-60"
+            className="btn-primary disabled:opacity-60"
           >
             {analyzing ? "辨識中…" : loading ? "解題中…" : "解題"}
           </button>
@@ -265,45 +269,65 @@ export default function SolverPage() {
         <div className="space-y-4">
           {loading ? <LoadingBlock rows={5} /> : null}
           {error ? <ErrorState message={error} onRetry={() => setError(null)} /> : null}
+          {!loading && !result && !error ? (
+            <div className="rounded-card border border-dashed border-ink-200 px-5 py-16 text-sm leading-6 text-ink-400 dark:border-white/[0.08]">
+              解題結果會出現在這裡。步驟、答案與驗證分開，方便逐段核對。
+            </div>
+          ) : null}
           {!loading && result ? (
             <div className="space-y-4">
-              <section className="panel p-5">
-                <div className="flex justify-end">
-                  <VerificationBadge status={result.verification_status} />
+              <section className="panel p-5 sm:p-6">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[12px] text-ink-400">
+                    題目
+                  </p>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      className="text-xs text-ink-500 hover:text-ink-900 dark:hover:text-ink-100"
+                      onClick={() => {
+                        const text = [result.final_answer, result.proposed_solution]
+                          .filter(Boolean)
+                          .join("\n\n");
+                        void navigator.clipboard.writeText(text).then(
+                          () => push("已複製", "success"),
+                          () => push("複製失敗", "error")
+                        );
+                      }}
+                    >
+                      複製
+                    </button>
+                    <VerificationBadge status={result.verification_status} />
+                  </div>
                 </div>
-                <p className="mt-2 text-sm text-ink-600">{result.problem}</p>
-                <p className="mt-4 text-sm text-ink-800">{result.final_answer}</p>
+                <div className="mt-3 text-[15px] leading-7 text-ink-600 dark:text-ink-300">
+                  <RichMessage content={result.problem} />
+                </div>
+                <div className="mt-6 border-t border-ink-100 pt-5 dark:border-white/[0.06]">
+                  <p className="text-[12px] text-ink-400">
+                    答案
+                  </p>
+                  <div className="mt-2 text-[15px] leading-7 text-ink-900 dark:text-ink-50">
+                    <RichMessage content={result.final_answer} />
+                  </div>
+                </div>
               </section>
               {result.proposed_solution ? (
-                <section className="panel p-5">
-                  <p className="whitespace-pre-wrap text-sm text-ink-700">
-                    {result.proposed_solution}
+                <section className="panel p-5 sm:p-6">
+                  <p className="text-[12px] text-ink-400">
+                    過程
                   </p>
+                  <div className="mt-3 text-[15px] leading-7 text-ink-700 dark:text-ink-200">
+                    <RichMessage content={result.proposed_solution} />
+                  </div>
                 </section>
               ) : null}
-              <section className="panel p-4">
-                {result.personalized ? (
-                  <p className="text-xs text-accent-800">
-                    已依你的學習狀態調整解說
-                    {result.subject
-                      ? `（${[result.subject, result.topic].filter(Boolean).join(" · ")}）`
-                      : ""}
-                  </p>
-                ) : (
-                  <p className="text-xs text-ink-400">
-                    未帶入個人化焦點；選科目／主題後再解，Axiom 會更懂你。
-                  </p>
-                )}
-                <p className="mt-2 text-sm text-ink-600">
-                  解題完成後，可回到教學依你的弱點繼續練習。
-                </p>
-                <Link
-                  href={tutorHref}
-                  className="mt-3 inline-flex text-sm font-medium text-accent-700 hover:text-ink-950"
-                >
-                  在教學中繼續 →
-                </Link>
-              </section>
+              <Link
+                href={tutorHref}
+                className="inline-flex text-sm font-medium text-accent-600 hover:text-ink-950 dark:text-accent-300 dark:hover:text-white"
+              >
+                在教學中繼續
+              </Link>
             </div>
           ) : null}
         </div>

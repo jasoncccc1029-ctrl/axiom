@@ -57,13 +57,16 @@ def test_gemini_from_settings(monkeypatch):
         "https://generativelanguage.googleapis.com/v1beta",
     )
     monkeypatch.setattr(config_mod.settings, "model_timeout_seconds", 90.0)
+    monkeypatch.setattr(config_mod.settings, "gemini_timeout_seconds", 90.0)
     monkeypatch.setattr(config_mod.settings, "gemini_temperature", 0.3)
     monkeypatch.setattr(config_mod.settings, "gemini_max_output_tokens", 256)
+    monkeypatch.setattr(config_mod.settings, "gemini_thinking_budget", 0)
     provider = GeminiProvider.from_settings()
     assert provider.api_key == "g-from-settings"
     assert provider.model == "gemini-2.5-flash"
     assert provider.timeout == 90.0
     assert provider.max_output_tokens == 256
+    assert provider.thinking_budget == 0
 
 
 @pytest.mark.asyncio
@@ -105,7 +108,9 @@ async def test_gemini_generate_uses_generate_content():
         body = seen["body"]
         assert isinstance(body, dict)
         assert body["contents"][0]["parts"][0]["text"] == "什麼是矩陣？"
-        assert body["generationConfig"]["maxOutputTokens"] == 512
+        assert body["generationConfig"]["maxOutputTokens"] == 8192
+        assert body["generationConfig"]["thinkingConfig"]["thinkingBudget"] == 0
+        assert body["generationConfig"]["thinkingConfig"]["includeThoughts"] is False
 
 
 @pytest.mark.asyncio
@@ -195,3 +200,71 @@ def test_factory_gemini(monkeypatch):
     provider = get_provider()
     assert provider.name == "gemini"
     assert provider.model == "gemini-2.5-flash"
+
+
+def test_extract_skips_thought_parts():
+    from app.providers.gemini import GeminiProvider
+
+    provider = GeminiProvider(api_key="g-test")
+    text = provider._extract_text(
+        {
+            "candidates": [
+                {
+                    "finishReason": "STOP",
+                    "content": {
+                        "parts": [
+                            {"thought": True, "text": "internal chain"},
+                            {"text": "可見的完整解答。"},
+                        ]
+                    },
+                }
+            ]
+        }
+    )
+    assert text == "可見的完整解答。"
+    assert "internal" not in text
+
+
+@pytest.mark.asyncio
+async def test_gemini_continues_on_max_tokens():
+    calls = {"n": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return httpx.Response(
+                200,
+                json={
+                    "candidates": [
+                        {
+                            "finishReason": "MAX_TOKENS",
+                            "content": {
+                                "parts": [{"text": "同學你好！我們一步"}]
+                            },
+                        }
+                    ]
+                },
+            )
+        return httpx.Response(
+            200,
+            json={
+                "candidates": [
+                    {
+                        "finishReason": "STOP",
+                        "content": {
+                            "parts": [{"text": "一步步拆解：先求 n，再求選法。"}]
+                        },
+                    }
+                ]
+            },
+        )
+
+    transport = httpx.MockTransport(handler)
+    async with httpx.AsyncClient(transport=transport) as client:
+        provider = GeminiProvider(api_key="g-test", client=client)
+        result = await provider.generate(
+            GenerateRequest(message="解這題", purpose="chat")
+        )
+        assert calls["n"] == 2
+        assert "同學你好" in result.content
+        assert "選法" in result.content

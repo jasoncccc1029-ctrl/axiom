@@ -22,6 +22,7 @@ from app.application.outcome_automation import (  # noqa: E402
     LearningOutcomeStatus,
     decide_from_student_mark,
     decide_from_verification,
+    is_non_attempt_message,
 )
 from app.database import Base  # noqa: E402
 from app.models import (  # noqa: E402
@@ -141,6 +142,31 @@ def test_outcome_rules_verified_failed_partial_needs_review():
     mark = decide_from_student_mark(correct=True)
     assert mark.status == LearningOutcomeStatus.VERIFIED
     assert mark.should_update_mastery is True
+
+
+def test_practice_request_is_non_attempt_no_mark_nag():
+    assert is_non_attempt_message("幫我出題") is True
+    assert is_non_attempt_message("你具體來說可以做什麼?") is True
+    assert is_non_attempt_message("我的答案是 x=2") is False
+
+    practice = decide_from_verification(
+        verification=VerificationStatus.NOT_VERIFIABLE,
+        route="tutor",
+        tool_names=[],
+        student_message_text="幫我出題",
+    )
+    assert practice.should_update_mastery is False
+    assert practice.should_record_attempt is False
+    assert "標示正確或錯誤" not in practice.student_message
+    assert "出練習題" in practice.student_message
+
+    meta = decide_from_verification(
+        verification=VerificationStatus.NOT_VERIFIABLE,
+        route="tutor",
+        tool_names=[],
+        student_message_text="你具體來說可以做什麼?",
+    )
+    assert meta.student_message == ""
 
 
 def test_tutor_route_with_trusted_tools_can_auto_record():

@@ -18,6 +18,8 @@ class ProviderId(StrEnum):
     OLLAMA = "ollama"
     OPENAI = "openai"
     GEMINI = "gemini"
+    DEEPSEEK = "deepseek"
+    GROQ = "groq"
     ANTHROPIC = "anthropic"
 
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 import uuid
 from typing import Any
@@ -34,6 +35,7 @@ from app.application.subject_aliases import (
 from app.config import settings
 from app.models import AgentTrace, Conversation, Material, Message, Question, utcnow
 from app.providers.base import ModelProvider
+from app.providers.types import GenerateRequest
 from app.tools.base import ToolResult
 from app.tools.router import ToolRouter
 
@@ -118,6 +120,19 @@ class AgentService:
             topic=request.topic,
         )
         effective_request = request.model_copy(update={"mode": adapted_mode})
+
+        # Load prior turns BEFORE appending this user message — used for LLM context.
+        prior_rows = (
+            self.db.query(Message)
+            .filter(Message.conversation_id == conversation.id)
+            .order_by(Message.id.asc())
+            .all()
+        )
+        conversation_history = [
+            {"role": row.role, "content": row.content}
+            for row in prior_rows
+            if row.role in {"user", "assistant"} and (row.content or "").strip()
+        ]
 
         question = Question(
             user_id=self.user_id,
@@ -234,6 +249,16 @@ class AgentService:
                     subject=request.subject,
                     topic=request.topic,
                 ).model_dump()
+            # Compact history for native multi-turn (Gemini/Ollama). Do NOT also
+            # dump the same turns into context — that doubles tokens and triggers
+            # Gemini high-demand / slow failures.
+            history_for_model = [
+                {
+                    "role": item["role"],
+                    "content": (item["content"] or "")[:600],
+                }
+                for item in conversation_history[-8:]
+            ]
             context = self.context_builder.build(
                 tool_outputs={name: result.output for name, result in tool_results.items()},
                 mode=adapted_mode.value,
@@ -247,11 +272,19 @@ class AgentService:
                 memory=memory_snapshot,
                 learning_state=learning_state_snapshot,
                 intent=f"{decision.intent.value} / {decision.route}: {decision.reason}",
+                conversation_history=None,
             )
-            answer = await self.model_provider.chat(
-                _mode_instruction(adapted_mode, request.confirmed_problem or request.message),
-                context=context,
+            answer = await self.model_provider.generate(
+                GenerateRequest(
+                    message=_mode_instruction(
+                        adapted_mode, request.confirmed_problem or request.message
+                    ),
+                    context=context,
+                    purpose="chat",
+                    metadata={"history": history_for_model},
+                )
             )
+            answer = answer.content
             # Only surface verification when tools were involved and result is weak/failed.
             # Normal tutor chat (NOT_VERIFIABLE) should not append scary English status lines.
             if verification == VerificationStatus.FAILED:
@@ -293,6 +326,7 @@ class AgentService:
                 route=decision.route,
                 tool_names=selected_tool_names,
                 record_attempt=request.record_attempt,
+                student_message_text=request.message,
             )
             should_record = outcome_decision.should_record_attempt
             learning_trace_obj = None
@@ -542,6 +576,22 @@ class AgentService:
                 trace_id=response.trace_id,
             )
         )
+        conv = self.db.get(Conversation, response.conversation_id)
+        if conv is not None:
+            conv.updated_at = utcnow()
+            if not (conv.title or "").strip():
+                # Prefer first user message as title
+                first_user = (
+                    self.db.query(Message)
+                    .filter(
+                        Message.conversation_id == conv.id,
+                        Message.role == "user",
+                    )
+                    .order_by(Message.id.asc())
+                    .first()
+                )
+                if first_user:
+                    conv.title = first_user.content[:120]
         trace.verification_status = response.verification_status.value
         trace.latency_ms = response.latency_ms
         trace.completed_at = utcnow()
@@ -560,11 +610,21 @@ def _should_auto_record(
         route=route,
         tool_names=tool_names,
         record_attempt=request.record_attempt,
+        student_message_text=request.message,
     ).should_record_attempt
 
 
 def _mode_instruction(mode: TeachingMode, message: str) -> str:
-    brevity = "回覆控制在 120–220 字以內，除非學生明確要求詳解。"
+    # Detect practice request (incl. common typo 出提)
+    if re.search(r"(幫我)?出[題提]|出一題|練習題|給我.*[題提]", message or ""):
+        return (
+            "學生要求練習題。請用繁體中文出「一題完整」可作答的高中程度題目："
+            "含題幹、已知條件、明確問什麼；不要中途斷句；先不要給解答。"
+            "題目後加一句：作答後告訴我你的答案。學生訊息："
+            f"{message}"
+        )
+    complete = "請寫完整回覆，不要中途斷句或只寫半句。"
+    brevity = "回覆精簡清楚即可，但必須寫完；不要中途截斷。"
     if mode == TeachingMode.HINT:
         return f"只提供下一步提示，不要揭露最終答案。{brevity}學生問題：{message}"
     if mode in {TeachingMode.TUTOR, TeachingMode.SOCRATIC}:
@@ -574,8 +634,16 @@ def _mode_instruction(mode: TeachingMode, message: str) -> str:
     if mode == TeachingMode.ERROR_DIAGNOSIS:
         return f"診斷學生可能的錯誤與 misconception，再提供修正提示。{brevity}學生問題：{message}"
     if mode == TeachingMode.STEP_BY_STEP:
-        return f"提供逐步解釋，清楚標示每一步理由；最多 4 步。{brevity}學生問題：{message}"
-    return f"提供清楚解題流程，重點優先。{brevity}學生問題：{message}"
+        return (
+            f"提供逐步解釋，清楚標示每一步理由；最多 5 步。{complete}"
+            f"學生問題：{message}"
+        )
+    if mode in {TeachingMode.FULL_SOLUTION, TeachingMode.DIRECT_SOLVE}:
+        return (
+            f"提供完整解題流程與最終答案，條理分明。{complete}"
+            f"學生問題：{message}"
+        )
+    return f"提供清楚解題流程，重點優先。{complete}學生問題：{message}"
 
 
 def _safe_tool_summary(name: str, result: ToolResult) -> str:

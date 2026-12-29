@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>自然模擬考第9回答案</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考參考答案（自編練習）</h2>
+  <h3>自然考科</h3>
+  <p class="paper-no">第 9 回　參考答案</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：110 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    <p>本冊提供選擇題答案、非選擇題參考答案與評分說明，供練習後核對。考試時請勿翻閱。</p>
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">學測自然考科模擬考 第9回　解答</h1>
+<p>本卷為自編練習用模擬考，非大考中心官方試題。範圍：必修物理、化學、生物、地球科學（含探究與實作）。</p>
+<hr>
+<h2 class="sec">答案總表</h2>
+<h3 class="sec">第壹部分（每題 2 分）</h3>
+<table class="content"><tbody>
+<tr><th>題號</th><th>答案</th><th>題號</th><th>答案</th><th>題號</th><th>答案</th><th>題號</th><th>答案</th></tr>
+<tr><td>1</td><td>B</td><td>10</td><td>B</td><td>19</td><td>A</td><td>28</td><td>A</td></tr>
+<tr><td>2</td><td>A</td><td>11</td><td>B</td><td>20</td><td>A</td><td>29</td><td>B</td></tr>
+<tr><td>3</td><td>A</td><td>12</td><td>ABC</td><td>21</td><td>ABC</td><td>30</td><td>ABC</td></tr>
+<tr><td>4</td><td>ABD</td><td>13</td><td>B</td><td>22</td><td>A</td><td>31</td><td>A</td></tr>
+<tr><td>5</td><td>A</td><td>14</td><td>A</td><td>23</td><td>A</td><td>32</td><td>A</td></tr>
+<tr><td>6</td><td>A</td><td>15</td><td>ABDE</td><td>24</td><td>ABD</td><td>33</td><td>ABC</td></tr>
+<tr><td>7</td><td>ABD</td><td>16</td><td>C</td><td>25</td><td>A</td><td>34</td><td>B</td></tr>
+<tr><td>8</td><td>A</td><td>17</td><td>A</td><td>26</td><td>A</td><td>35</td><td>A</td></tr>
+<tr><td>9</td><td>A</td><td>18</td><td>ABD</td><td>27</td><td>ABC</td><td>36</td><td>ABC</td></tr>
+</tbody></table>
+<p>多選題計分：答錯 $k$ 個選項得 $\dfrac{5-2k}{5}\times 2$ 分；低於零分以零分計。</p>
+<h3 class="sec">第貳部分</h3>
+<table class="content"><tbody>
+<tr><th>題號</th><th>配分</th><th>答案</th></tr>
+<tr><td>37</td><td>2</td><td>B</td></tr>
+<tr><td>38</td><td>3</td><td>D</td></tr>
+<tr><td>39</td><td>3</td><td>見詳解</td></tr>
+<tr><td>40</td><td>2</td><td>B</td></tr>
+<tr><td>41</td><td>4</td><td>C</td></tr>
+<tr><td>42</td><td>2</td><td>$\mathrm{Rr}:\mathrm{rr}=1:1$</td></tr>
+<tr><td>43</td><td>2</td><td>C</td></tr>
+<tr><td>44</td><td>3</td><td>B</td></tr>
+<tr><td>45</td><td>3</td><td>A</td></tr>
+<tr><td>46</td><td>3</td><td>見詳解</td></tr>
+<tr><td>47</td><td>2</td><td>A</td></tr>
+<tr><td>48</td><td>4</td><td>C</td></tr>
+<tr><td>49</td><td>2</td><td>T（胸腺嘧啶）</td></tr>
+<tr><td>50</td><td>2</td><td>A</td></tr>
+<tr><td>51</td><td>3</td><td>A</td></tr>
+<tr><td>52</td><td>4</td><td>A</td></tr>
+<tr><td>53</td><td>2</td><td>A</td></tr>
+<tr><td>54</td><td>3</td><td>A</td></tr>
+<tr><td>55</td><td>3</td><td>A</td></tr>
+<tr><td>56</td><td>4</td><td>見詳解</td></tr>
+</tbody></table>
+<p>第貳部分非選擇題合計 14 分（第 39、42、46、49、56 題）。</p>
+<hr>
+<h2 class="sec">第壹部分詳解</h2>
+<h3 class="sec">地球科學</h3>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> B**</p>
+<p class="stem">多數生態系的能量來自太陽輻射，經生產者光合作用進入生態系。深海熱泉生態系是例外，但本題問「最終主要來自」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> A**</p>
+<p class="stem">溫度與降水差異造成不同生態系分布。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">3.</span> A**</p>
+<p class="stem">水溫與湧升流改變會影響營養鹽與浮游生物，再經食物網影響漁業與生態。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">4.</span> ABD**</p>
+<p class="stem">植物吸收二氧化碳、根部促進風化、浮游植物影響碳循環，都是生物圈與其他圈層的交互作用。四季由公轉造成，但選項說「與生物活動完全無關」不正確。地磁與樹木年輪無關。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">5.</span> A**</p>
+<p class="stem">暖化可能使部分物種往高緯或高海拔移動。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">6.</span> A**</p>
+<p class="stem">光合作用把二氧化碳轉入有機物。其餘選項多是把碳釋回大氣。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">7.</span> ABD**</p>
+<p class="stem">蒸發、蒸散與降水都是水循環環節；水循環的能量主要來自太陽。陸地也有降水。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">8.</span> A**</p>
+<p class="stem">臺灣海拔落差大，可見垂直植被帶。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">9.</span> A**</p>
+<p class="stem">外來種可能競爭、捕食或改變棲地，使原生種減少。</p>
+</div>
+<h3 class="sec">物理</h3>
+<div class="q">
+<p class="stem"><span class="qn">10.</span> B**</p>
+<p class="stem">光是電磁波，可在真空中傳播。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">11.</span> B**</p>
+<p class="stem">綠葉反射或透射較多綠光，吸收較多紅光與藍紫光，因此看起來呈綠色。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">12.</span> ABC**</p>
+<p class="stem">真空中光速約 $3.0\times 10^8\,\mathrm{m/s}$；進入玻璃速率變小；反射角等於入射角。光可傳遞能量；可見光與無線電波頻率不同。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">13.</span> B**</p>
+<p class="stem">$\lambda=\dfrac{c}{f}=\dfrac{3.0\times 10^8}{6.0\times 10^{14}}=5.0\times 10^{-7}\,\mathrm{m}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">14.</span> A**</p>
+<p class="stem">溫室效應與輻射進入、吸收及紅外線散失受阻有關。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">15.</span> ABDE**</p>
+<p class="stem">光合作用與呼吸作用都涉及能量轉換；能量守恆；能量單位可用焦耳。生物不能創造能量。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">16.</span> C**</p>
+<p class="stem">$K=\dfrac{1}{2}\times 0.20\times(5.0)^2=2.5\,\mathrm{J}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">17.</span> A**</p>
+<p class="stem">聲音是力學波，需要介質。空氣中聲速約 $340\,\mathrm{m/s}$，不是光速。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">18.</span> ABD**</p>
+<p class="stem">動物體溫發出紅外線；紅外線是電磁波，可在空氣中傳播。紅外線頻率低於可見光，也不是聲波。</p>
+</div>
+<h3 class="sec">化學</h3>
+<div class="q">
+<p class="stem"><span class="qn">19.</span> A**</p>
+<p class="stem">DNA 與 RNA 都是核酸。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">20.</span> A**</p>
+<p class="stem">蛋白質由胺基酸組成。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">21.</span> ABC**</p>
+<p class="stem">葡萄糖是單醣；澱粉是儲存多醣；纖維素是細胞壁成分。醣類不是蛋白質；蔗糖是雙醣。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">22.</span> A**</p>
+<p class="stem">光合作用需要光能與葉綠素等條件。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">23.</span> A**</p>
+<p class="stem">有機物燃燒常產生二氧化碳與水，說明多含碳與氫。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">24.</span> ABD**</p>
+<p class="stem">葡萄糖、蛋白質、DNA 是有機化合物。氯化鈉與水是無機物。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">25.</span> A**</p>
+<p class="stem">酵素降低活化能、加快反應，具專一性，反應後可再使用。多數酵素是蛋白質。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">26.</span> A**</p>
+<p class="stem">脂肪屬於脂質。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">27.</span> ABC**</p>
+<p class="stem">碳可形成四個共價鍵，可形成鏈或環，是有機物骨架。碳原子序為 6；二氧化碳含碳。</p>
+</div>
+<h3 class="sec">生物</h3>
+<div class="q">
+<p class="stem"><span class="qn">28.</span> A**</p>
+<p class="stem">純品系高莖與矮莖雜交，子一代基因型皆為雜合，外表型全部高莖。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">29.</span> B**</p>
+<p class="stem">子一代自交，子二代顯性：隱性理論比為 3：1。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">30.</span> ABC**</p>
+<p class="stem">DNA 是多數生物的遺傳物質，由核苷酸組成，A 配 T、G 配 C。動物也有 DNA。DNA 含去氧核糖，RNA 含核糖。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">31.</span> A**</p>
+<p class="stem">減數分裂產生染色體數目減半的配子。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">32.</span> A**</p>
+<p class="stem">遺傳變異是個體差異的根本來源之一，也是演化的材料。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">33.</span> ABC**</p>
+<p class="stem">族群是同種個體；群集含多個族群；掠食、競爭、共生是種間交互作用。族群密度受出生、死亡、遷徙影響。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">34.</span> B**</p>
+<p class="stem">兔吃草，屬初級消費者。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">35.</span> A**</p>
+<p class="stem">生物多樣性包含遺傳、物種與生態系三個層次。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">36.</span> ABC**</p>
+<p class="stem">天擇作用於可遺傳變異，適應個體較易留下後代，族群遺傳組成可能改變。後天外傷通常不遺傳。</p>
+</div>
+<hr>
+<h2 class="sec">第貳部分詳解</h2>
+<h3 class="sec">第 37–39 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">37.</span> B**</p>
+<p class="stem">平均株數 $=\dfrac{4+6+5+3+7}{5}=5$，樣框面積 $1\,\mathrm{m^2}$，密度為 $5$ 株$/\mathrm{m^2}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">38.</span> D**</p>
+<p class="stem">估計總數 $=5\times 200=1000$ 株。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">39.</span> （3 分）</p>
+<p class="stem">參考答案（任一合理限制即可）：樣框須隨機放置；分布不均時估計誤差較大；樣框太少代表性不足；活動力強的動物不適用樣區法。</p>
+<p class="stem">給分：寫出合理限制 2 分；說明清楚再給 1 分。</p>
+</div>
+<h3 class="sec">第 40–42 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">40.</span> B**</p>
+<p class="stem">紅花與白花（rr）雜交，子代紅、白各半，符合測交，親代紅花為 Rr。若為 RR，子代應全為紅花。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">41.</span> C**</p>
+<p class="stem">Rr 經減數分裂，配子 R 與 r 各約 $\dfrac{1}{2}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">42.</span> （2 分）</p>
+<p class="stem">$\mathrm{Rr}:\mathrm{rr}=1:1$。只寫外表型紅：白 $=1:1$ 可給 1 分；基因型比例正確給 2 分。</p>
+</div>
+<h3 class="sec">第 43–46 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">43.</span> C**</p>
+<p class="stem">$10000\times 10\%=1000\,\mathrm{kJ}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">44.</span> B**</p>
+<p class="stem">大魚位於第四營養級（生產者之後第三級消費者），能量約 $10000\times(0.10)^3=10\,\mathrm{kJ}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">45.</span> A**</p>
+<p class="stem">大量有機物被分解時消耗溶氧，魚類可能缺氧。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">46.</span> （3 分）</p>
+<p class="stem">參考答案（任一即可）：分解有機物、使物質循環、把部分養分釋回環境。</p>
+<p class="stem">給分：功能正確 2 分；說明完整 1 分。</p>
+</div>
+<h3 class="sec">第 47–49 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">47.</span> A**</p>
+<p class="stem">模板股 3&#x27;-TAC GGA TTT-5&#x27;，互補 mRNA 為 5&#x27;-AUG CCU AAA-3&#x27;。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">48.</span> C**</p>
+<p class="stem">AUG、CCU、AAA 共 3 個密碼子。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">49.</span> （2 分）</p>
+<p class="stem">T（胸腺嘧啶）。寫出「T」或「胸腺嘧啶」皆可。</p>
+</div>
+<h3 class="sec">第 50–52 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">50.</span> A**</p>
+<p class="stem">資源有限時環境阻力增加，成長趨緩。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">51.</span> A**</p>
+<p class="stem">族群數量在附近波動的上限，接近環境負荷量。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">52.</span> A**</p>
+<p class="stem">食物減少會使環境負荷量下降。其餘選項多使負荷量上升或不變。</p>
+</div>
+<h3 class="sec">第 53–56 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">53.</span> A**</p>
+<p class="stem">氣溫上升使適合溫度帶上移，蝴蝶分布海拔隨之上升。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">54.</span> A**</p>
+<p class="stem">高海拔面積有限，適合棲地可能縮小。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">55.</span> A**</p>
+<p class="stem">應保護棲地連結並減緩暖化。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">56.</span> （4 分）</p>
+<p class="stem">參考答案：氣溫上升改變適合生存的溫度範圍，物種分布可能往高緯或高海拔移動。</p>
+<p class="stem">給分：提到溫度改變 1 分；提到分布改變 1 分；因果合理 1 分；語句完整 1 分。</p>
+</div>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

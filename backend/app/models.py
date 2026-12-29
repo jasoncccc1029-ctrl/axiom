@@ -490,3 +490,283 @@ class Message(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
     conversation = relationship("Conversation", back_populates="messages")
+
+
+class ReferenceBook(Base):
+    """Community-ranked GSAT reference book."""
+
+    __tablename__ = "reference_books"
+    __table_args__ = (UniqueConstraint("subject", "title", name="uq_reference_book_subject_title"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    seed_key: Mapped[str | None] = mapped_column(String(80), unique=True, nullable=True)
+    subject: Mapped[str] = mapped_column(String(40), nullable=False, index=True)
+    title: Mapped[str] = mapped_column(String(160), nullable=False)
+    publisher: Mapped[str] = mapped_column(String(80), default="")
+    stage: Mapped[str] = mapped_column(String(40), default="總複習")
+    blurb: Mapped[str] = mapped_column(Text, default="")
+    guide_order: Mapped[int] = mapped_column(Integer, default=100)
+    palette: Mapped[str] = mapped_column(String(40), default="")
+    audience: Mapped[str] = mapped_column(String(120), default="")
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    votes = relationship("BookVote", back_populates="book", cascade="all, delete-orphan")
+
+
+class BookVote(Base):
+    __tablename__ = "book_votes"
+    __table_args__ = (UniqueConstraint("book_id", "user_id", name="uq_book_vote_user"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    book_id: Mapped[int] = mapped_column(ForeignKey("reference_books.id"), nullable=False, index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    score: Mapped[int] = mapped_column(Integer, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+    book = relationship("ReferenceBook", back_populates="votes")
+
+
+class CommunityPost(Base):
+    __tablename__ = "community_posts"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    seed_key: Mapped[str | None] = mapped_column(String(80), unique=True, nullable=True)
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    kind: Mapped[str] = mapped_column(String(20), nullable=False, index=True)  # board | advice
+    board: Mapped[str] = mapped_column(String(40), nullable=False, index=True)
+    title: Mapped[str] = mapped_column(String(140), nullable=False)
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    cohort: Mapped[str] = mapped_column(String(40), default="")
+    highlight: Mapped[str] = mapped_column(String(80), default="")
+    book_id: Mapped[int | None] = mapped_column(ForeignKey("reference_books.id"), nullable=True, index=True)
+    editorial: Mapped[bool] = mapped_column(Boolean, default=False)
+    anonymous: Mapped[bool] = mapped_column(Boolean, default=False)
+    hashtags: Mapped[str] = mapped_column(String(200), default="")
+    topic: Mapped[str] = mapped_column(String(40), default="", index=True)
+    exam_year: Mapped[str] = mapped_column(String(8), default="")
+    question_no: Mapped[str] = mapped_column(String(20), default="")
+    exam_type: Mapped[str] = mapped_column(String(40), default="")
+    score_json: Mapped[str] = mapped_column(Text, default="{}")
+    hidden: Mapped[bool] = mapped_column(Boolean, default=False)
+    group_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+    author = relationship("User")
+    comments = relationship(
+        "CommunityComment", back_populates="post", cascade="all, delete-orphan"
+    )
+    likes = relationship("PostLike", back_populates="post", cascade="all, delete-orphan")
+
+
+class CommunityComment(Base):
+    __tablename__ = "community_comments"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    post_id: Mapped[int] = mapped_column(ForeignKey("community_posts.id"), nullable=False, index=True)
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    parent_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    anonymous: Mapped[bool] = mapped_column(Boolean, default=False)
+    hidden: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+    post = relationship("CommunityPost", back_populates="comments")
+    author = relationship("User")
+
+
+class PostLike(Base):
+    __tablename__ = "post_likes"
+    __table_args__ = (UniqueConstraint("post_id", "user_id", name="uq_post_like_user"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    post_id: Mapped[int] = mapped_column(ForeignKey("community_posts.id"), nullable=False, index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    post = relationship("CommunityPost", back_populates="likes")
+
+
+class StudyTask(Base):
+    __tablename__ = "study_tasks"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    subject: Mapped[str] = mapped_column(String(40), default="")
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    due_on: Mapped[date | None] = mapped_column(Date, nullable=True)
+    done: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+    user = relationship("User")
+
+
+class CommunityProfile(Base):
+    """Public face inside the GSAT community. Separate from the learning profile."""
+
+    __tablename__ = "community_profiles"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), unique=True, nullable=False)
+    handle: Mapped[str] = mapped_column(String(40), unique=True, nullable=False)
+    grade: Mapped[str] = mapped_column(String(40), default="")
+    city: Mapped[str] = mapped_column(String(40), default="")
+    bio: Mapped[str] = mapped_column(String(200), default="")
+    hue: Mapped[int] = mapped_column(Integer, default=200)
+    match_opt_in: Mapped[bool] = mapped_column(Boolean, default=False)
+    match_subjects: Mapped[str] = mapped_column(String(160), default="")
+    match_slots: Mapped[str] = mapped_column(String(160), default="")
+    share_progress: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+class CommunityBookmark(Base):
+    __tablename__ = "community_bookmarks"
+    __table_args__ = (UniqueConstraint("user_id", "post_id", name="uq_community_bookmark_user_post"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    post_id: Mapped[int] = mapped_column(ForeignKey("community_posts.id"), nullable=False, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class CommunityReport(Base):
+    __tablename__ = "community_reports"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    target_type: Mapped[str] = mapped_column(String(20), nullable=False)
+    target_id: Mapped[int] = mapped_column(Integer, nullable=False, index=True)
+    reason: Mapped[str] = mapped_column(String(200), nullable=False)
+    status: Mapped[str] = mapped_column(String(20), default="open")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class BookReview(Base):
+    __tablename__ = "book_reviews"
+    __table_args__ = (UniqueConstraint("book_id", "user_id", name="uq_book_review_user"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    book_id: Mapped[int] = mapped_column(ForeignKey("reference_books.id"), nullable=False, index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    used: Mapped[bool] = mapped_column(Boolean, default=False)
+    stage: Mapped[str] = mapped_column(String(40), default="")
+    rating: Mapped[int] = mapped_column(Integer, nullable=False)
+    body: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+
+
+class CommunityPoll(Base):
+    __tablename__ = "community_polls"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    question: Mapped[str] = mapped_column(String(200), nullable=False)
+    board: Mapped[str] = mapped_column(String(40), default="")
+    closed: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+
+class CommunityPollOption(Base):
+    __tablename__ = "community_poll_options"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    poll_id: Mapped[int] = mapped_column(ForeignKey("community_polls.id"), nullable=False, index=True)
+    label: Mapped[str] = mapped_column(String(80), nullable=False)
+    position: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class CommunityPollVote(Base):
+    __tablename__ = "community_poll_votes"
+    __table_args__ = (UniqueConstraint("poll_id", "user_id", name="uq_community_poll_vote_user"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    poll_id: Mapped[int] = mapped_column(ForeignKey("community_polls.id"), nullable=False, index=True)
+    option_id: Mapped[int] = mapped_column(ForeignKey("community_poll_options.id"), nullable=False, index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class StudyGroup(Base):
+    __tablename__ = "study_groups"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    owner_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    name: Mapped[str] = mapped_column(String(80), nullable=False)
+    subject: Mapped[str] = mapped_column(String(40), default="")
+    blurb: Mapped[str] = mapped_column(String(200), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class StudyGroupMember(Base):
+    __tablename__ = "study_group_members"
+    __table_args__ = (UniqueConstraint("group_id", "user_id", name="uq_study_group_member"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    group_id: Mapped[int] = mapped_column(ForeignKey("study_groups.id"), nullable=False, index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class ChallengeItem(Base):
+    __tablename__ = "challenge_items"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    seed_key: Mapped[str] = mapped_column(String(80), unique=True, nullable=False)
+    subject: Mapped[str] = mapped_column(String(40), nullable=False, index=True)
+    prompt: Mapped[str] = mapped_column(Text, nullable=False)
+    answer: Mapped[str] = mapped_column(String(80), nullable=False)
+    explanation: Mapped[str] = mapped_column(Text, default="")
+    source: Mapped[str] = mapped_column(String(80), default="Axiom 自編練習")
+
+
+class ChallengeAttempt(Base):
+    __tablename__ = "challenge_attempts"
+    __table_args__ = (UniqueConstraint("user_id", "item_id", "day", name="uq_challenge_attempt_day"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    item_id: Mapped[int] = mapped_column(ForeignKey("challenge_items.id"), nullable=False, index=True)
+    day: Mapped[str] = mapped_column(String(10), nullable=False, index=True)
+    answer: Mapped[str] = mapped_column(String(80), default="")
+    is_correct: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class ArenaProblem(Base):
+    __tablename__ = "arena_problems"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    subject: Mapped[str] = mapped_column(String(40), nullable=False, index=True)
+    title: Mapped[str] = mapped_column(String(140), nullable=False)
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    expected_answer: Mapped[str] = mapped_column(String(200), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+
+class ArenaSolution(Base):
+    __tablename__ = "arena_solutions"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    problem_id: Mapped[int] = mapped_column(ForeignKey("arena_problems.id"), nullable=False, index=True)
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class ResourceItem(Base):
+    __tablename__ = "resource_items"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    title: Mapped[str] = mapped_column(String(140), nullable=False)
+    kind: Mapped[str] = mapped_column(String(40), default="筆記")
+    subject: Mapped[str] = mapped_column(String(40), default="")
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    link: Mapped[str] = mapped_column(String(400), default="")
+    copyright_ok: Mapped[bool] = mapped_column(Boolean, default=False)
+    hidden: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)

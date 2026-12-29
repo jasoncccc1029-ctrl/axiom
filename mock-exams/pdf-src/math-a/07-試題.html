@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>數學A模擬考第7回試題</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.calc-space { display: block; width: 100%; }
+body.exam.math .q { margin: 0.45em 0 0.15em; }
+body.exam.math .calc-space.single { height: 22mm; }
+body.exam.math .calc-space.multi { height: 22mm; }
+body.exam.math .calc-space.fill { height: 18mm; }
+body.exam.math .calc-space.mixed { height: 10mm; }
+body.exam.math .formula-line { margin: 0.55em 0; line-height: 1.75; }
+body.exam.math .q.qn-5,
+body.exam.math .q.qn-9,
+body.exam.math .q.qn-11,
+body.exam.math .q.qn-17,
+body.exam.math h2.fillsec,
+body.exam.math h3.fillsec { page-break-before: always; }
+body.exam.natural .q { margin: 0.45em 0 0.15em; }
+body.exam.natural .calc-space { height: 18mm; }
+h1.formula, h2.formula, h3.formula { page-break-before: always; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body class="exam math">
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考試題（自編練習）</h2>
+  <h3>數學A考科</h3>
+  <p class="paper-no">第 7 回　試題</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：100 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    
+<p>選擇（填）題計分方式：</p>
+<ul>
+<li>單選題：每題有 n 個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。</li>
+<li>多選題：每題有 n 個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯 k 個選項者，得該題 (n−2k)/n 的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。</li>
+<li>選填題每題有 n 個空格，須全部答對才給分，答錯不倒扣。</li>
+</ul>
+<p>※試題中參考的附圖均為示意圖，試題後附有參考公式及數值。</p>
+<p>選填題考生必須依各題的格式填答。例如答案為 3/8 時，應分別填入對應空格。</p>
+
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h2 class="sec">第壹部分、選擇（填）題（占85分）</h2>
+<h3 class="sec">一、單選題（占30分）</h3>
+<div class="hint">說明：第 1 題至第 6 題，每題 5 分。每題有 5 個選項，其中只有一個是正確或最適當的選項。</div>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> 不等式 |2x − 1| &lt; 5 的整數解共有幾個？</p>
+<div class="opts-row"><span class="opt">(1) 2</span><span class="opt">(2) 3</span><span class="opt">(3) 4</span><span class="opt">(4) 5</span><span class="opt">(5) 6</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 設多項式 f(x) 除以 x − 1 的餘式為 2，除以 x + 1 的餘式為 4。若 f(x) 除以 x² − 1 的餘式為 ax + b，則 a² + b² 之值為何？</p>
+<div class="opts-row"><span class="opt">(1) 8</span><span class="opt">(2) 9</span><span class="opt">(3) 10</span><span class="opt">(4) 11</span><span class="opt">(5) 13</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> 無窮等比級數 8 + 4 + 2 + 1 + 1/2 + ⋯ 的和為何？</p>
+<div class="opts-row"><span class="opt">(1) 12</span><span class="opt">(2) 14</span><span class="opt">(3) 16</span><span class="opt">(4) 18</span><span class="opt">(5) 20</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-4">
+<p class="stem"><span class="qn">4.</span> 直角三角形 ABC 中，∠C = 90°，斜邊 AB = 13，AC = 5。試問 sin B 之值為何？</p>
+<div class="opts-row"><span class="opt">(1) 5/12</span><span class="opt">(2) 5/13</span><span class="opt">(3) 12/13</span><span class="opt">(4) 12/5</span><span class="opt">(5) 13/5</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-5">
+<p class="stem"><span class="qn">5.</span> 坐標空間中三點 A(1, 0, 1)、B(2, 2, 2)、C(0, 3, 1)。試問 |AB × AC|² 之值為何？</p>
+<div class="opts-row"><span class="opt">(1) 25</span><span class="opt">(2) 30</span><span class="opt">(3) 35</span><span class="opt">(4) 40</span><span class="opt">(5) 49</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-6">
+<p class="stem"><span class="qn">6.</span> 方程式 2ˣ⁺¹ + 2ˣ = 24 的實根為何？</p>
+<div class="opts-row"><span class="opt">(1) 1</span><span class="opt">(2) 2</span><span class="opt">(3) 3</span><span class="opt">(4) 4</span><span class="opt">(5) 5</span></div>
+<div class="calc-space single"></div>
+</div>
+<h3 class="sec">二、多選題（占30分）</h3>
+<div class="hint">說明：第 7 題至第 12 題，每題 5 分。每題有 5 個選項，其中至少有一個是正確的選項。各選項獨立判定，所有選項均答對者得 5 分；答錯 k 個選項者得 5 × (5 − 2k)/5 分（即錯 1 個得 3 分、錯 2 個得 1 分）；答錯 3 個以上或未作答者得 0 分。</div>
+<div class="q qn-7">
+<p class="stem"><span class="qn">7.</span> 坐標空間中平面 E：x + 2y − 2z = 3，點 P(1, 1, 1)。試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) 向量 (1, 2, −2) 為平面 E 的一個法向量</span><span class="opt">(2) 點 P 到平面 E 的距離為 2/3</span><span class="opt">(3) 點 P 在平面 E 上</span><span class="opt">(4) 通過點 P 且方向向量為 (1, 2, −2) 的直線與平面 E 垂直</span><span class="opt">(5) 平面 E 與 xy 平面的交線斜率為 −1/2</span></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-8">
+<p class="stem"><span class="qn">8.</span> 某社團有男生 5 人、女生 4 人，今從中選出 3 人。試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) 所有選法共有 84 種</span><span class="opt">(2) 恰有 2 男 1 女的選法共有 40 種</span><span class="opt">(3) 至少有 1 名女生的選法共有 70 種</span><span class="opt">(4) 3 人皆為男生的選法共有 10 種</span><span class="opt">(5) 恰有 1 名男生的選法共有 30 種</span></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-9">
+<p class="stem"><span class="qn">9.</span> 設函數 f(x) = 2 cos(x − π/4)。試選出正確的選項。</p>
+<div class="opts-col"><p>(1) f(x) 的最大值為 2</p><p>(2) f(x) 的最小正週期為 2π</p><p>(3) y = f(x) 的圖形可由 y = 2 cos x 的圖形向右平移 π/4 得到</p><p>(4) 當 x = π/4 時，f(x) = 2</p><p>(5) f(x) 的最小值為 0</p></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-10">
+<p class="stem"><span class="qn">10.</span> 空間中向量 a = (1, 2, 2)、b = (2, −2, 1)。試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) |a| = 3</span><span class="opt">(2) a · b = 0</span><span class="opt">(3) a 與 b 互相垂直</span><span class="opt">(4) |a × b| = 9</span><span class="opt">(5) |a + b| = 6</span></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-11">
+<p class="stem"><span class="qn">11.</span> 設三階方陣</p>
+<pre>A = | 1  0  2 |
+    | 0  1  1 |
+    | 1  1  0 |</pre>
+<p class="stem">試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) det A = −3</span><span class="opt">(2) A 為可逆矩陣</span><span class="opt">(3) det(2A) = −6</span><span class="opt">(4) det(Aᵀ) = −3</span><span class="opt">(5) det(A⁻¹) = −1/3</span></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-12">
+<p class="stem"><span class="qn">12.</span> 同時投擲兩顆公正骰子一次。試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) 點數和為 7 的機率為 1/6</span><span class="opt">(2) 點數和為 8 的機率為 5/36</span><span class="opt">(3) 至少有一顆出現 6 點的機率為 10/36</span><span class="opt">(4) 兩顆點數相同的機率為 1/6</span><span class="opt">(5) 點數和為 7 或 8 的機率為 11/36</span></div>
+<div class="calc-space multi"></div>
+</div>
+<h3 class="sec fillsec">三、選填題（占25分）</h3>
+<div class="hint">說明：第 13 題至第 17 題，每題 5 分。答案須依格式填寫；分數須化為最簡分數。</div>
+<div class="q qn-13">
+<p class="stem"><span class="qn">13.</span> 等差數列 7、11、15、⋯ 的第 20 項為 <span class="blank">13-1</span> <span class="blank">13-2</span> 。</p>
+<div class="calc-space fill"></div>
+</div>
+<div class="q qn-14">
+<p class="stem"><span class="qn">14.</span> 從 8 人中選出 3 人組成委員會，選法共有 <span class="blank">14-1</span> <span class="blank">14-2</span> 種。</p>
+<div class="calc-space fill"></div>
+</div>
+<div class="q qn-15">
+<p class="stem"><span class="qn">15.</span> 坐標空間中兩點 (0, 0, 0) 與 (2, 3, 6) 的距離為 <span class="blank">15-1</span> 。</p>
+<div class="calc-space fill"></div>
+</div>
+<div class="q qn-16">
+<p class="stem"><span class="qn">16.</span> 坐標空間中，平面 3x − 6y + 2z = 14 與原點的距離為 <span class="blank">16-1</span> 。</p>
+<div class="calc-space fill"></div>
+</div>
+<div class="q qn-17">
+<p class="stem"><span class="qn">17.</span> 空間中三向量 a = (1, 0, 1)、b = (0, 1, 1)、c = (1, 1, 0) 所張成的平行六面體體積為 <span class="blank">17-1</span> 。</p>
+<div class="calc-space fill"></div>
+</div>
+<h2 class="sec">第貳部分、混合題或非選擇題（占15分）</h2>
+<div class="hint">說明：第 18 題至第 20 題為題組。第 18 題為單選題，3 分；第 19、20 題為非選擇題，須寫出計算或推理過程，配分標於題末。</div>
+<p>坐標空間中四面體 OABC，其中 O(0, 0, 0)、A(2, 0, 0)、B(0, 4, 0)、C(0, 0, 6)。</p>
+<div class="q qn-18">
+<p class="stem"><span class="qn">18.</span> 試問三角形 OAB 的面積為何？（單選題，3 分）</p>
+<div class="opts-row"><span class="opt">(1) 2</span><span class="opt">(2) 4</span><span class="opt">(3) 6</span><span class="opt">(4) 8</span><span class="opt">(5) 12</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-19">
+<p class="stem"><span class="qn">19.</span> 試求平面 ABC 的方程式。（非選擇題，4 分）</p>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-20">
+<p class="stem"><span class="qn">20.</span> 試求四面體 OABC 的體積，並求點 O 到平面 ABC 的距離。（非選擇題，8 分）</p>
+<div class="calc-space single"></div>
+</div>
+<h2 class="sec formula">參考公式及可能用到的數值</h2>
+<p class="formula-line">1. 一元二次方程式 ax² + bx + c = 0 的公式解：x = [−b ± √(b² − 4ac)] / (2a)</p>
+<p class="formula-line">2. 等差數列前 n 項和：Sₙ = n[2a₁ + (n − 1)d] / 2</p>
+<p>等比數列前 n 項和：Sₙ = a₁(1 − rⁿ) / (1 − r)（r ≠ 1）</p>
+<p>無窮等比級數和（|r| &lt; 1）：S = a₁ / (1 − r)</p>
+<p class="formula-line">3. 正弦定理：a / sin A = b / sin B = c / sin C = 2R</p>
+<p>餘弦定理：c² = a² + b² − 2ab cos C</p>
+<p class="formula-line">4. 和差角公式：</p>
+<p>sin(α ± β) = sin α cos β ± cos α sin β</p>
+<p>cos(α ± β) = cos α cos β ∓ sin α sin β</p>
+<p class="formula-line">5. 二倍角公式：sin 2θ = 2 sin θ cos θ，cos 2θ = cos²θ − sin²θ</p>
+<p class="formula-line">6. 正餘弦疊合：a sin x + b cos x = √(a² + b²) sin(x + φ)</p>
+<p class="formula-line">7. 對數運算與換底：logₐ(xy) = logₐ x + logₐ y，logₐ b = (log_c b) / (log_c a)</p>
+<p class="formula-line">8. 點到直線、點到平面的距離公式</p>
+<p>空間直線參數式：過點 P₀ 且方向向量為 d 的直線可寫成 r = r₀ + t d</p>
+<p class="formula-line">9. 向量內積：a · b = |a| |b| cos θ</p>
+<p>外積 a × b 同時垂直於 a 與 b，且 |a × b| 等於所張平行四邊形面積</p>
+<p class="formula-line">10. 三階行列式的絕對值等於三列（行）向量所張平行六面體體積</p>
+<p>四面體體積 V = (1/6) |純量三重積|</p>
+<p class="formula-line">11. 條件機率與貝氏定理</p>
+<p class="formula-line">12. 參考數值：√2 ≈ 1.414，√3 ≈ 1.732，√5 ≈ 2.236，π ≈ 3.14</p>
+<p>log 2 ≈ 0.3010，log 3 ≈ 0.4771，log 5 ≈ 0.6990，log 7 ≈ 0.8451</p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

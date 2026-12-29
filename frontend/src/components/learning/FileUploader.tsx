@@ -19,8 +19,8 @@ export function FileUploader({
   return (
     <label
       className={cn(
-        "inline-flex h-[42px] cursor-pointer items-center rounded-xl text-ink-500 transition hover:bg-ink-50 hover:text-ink-800",
-        iconOnly ? "w-[42px] justify-center" : "gap-1.5 px-2.5 text-xs"
+        "inline-flex h-8 cursor-pointer items-center rounded-lg text-ink-500 transition hover:bg-ink-50 hover:text-ink-800 dark:hover:bg-ink-800 dark:hover:text-ink-100",
+        iconOnly ? "w-8 justify-center" : "gap-1.5 px-2.5 text-xs"
       )}
       title={label}
       aria-label={label}

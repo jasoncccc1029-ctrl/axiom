@@ -1,0 +1,435 @@
+{
+  "title": "116 學測自編練習",
+  "note": "自編練習卷，不是大考中心官方試題。",
+  "subjects": [
+    {
+      "id": "math-a",
+      "name": "數學A",
+      "minutes": 100,
+      "score": 100,
+      "sheet": {
+        "label": "數學A答題卷",
+        "url": "/tongjie/practice-exams/math-a/sheet.pdf",
+        "download": "數學A-答題卷.pdf"
+      },
+      "papers": [
+        {
+          "no": 1,
+          "exam": {
+            "label": "第 1 回試題",
+            "url": "/tongjie/practice-exams/math-a/01-exam.pdf",
+            "download": "數學A-第01回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 1 回解答",
+            "url": "/tongjie/practice-exams/math-a/01-answer.pdf",
+            "download": "數學A-第01回-解答.pdf"
+          }
+        },
+        {
+          "no": 2,
+          "exam": {
+            "label": "第 2 回試題",
+            "url": "/tongjie/practice-exams/math-a/02-exam.pdf",
+            "download": "數學A-第02回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 2 回解答",
+            "url": "/tongjie/practice-exams/math-a/02-answer.pdf",
+            "download": "數學A-第02回-解答.pdf"
+          }
+        },
+        {
+          "no": 3,
+          "exam": {
+            "label": "第 3 回試題",
+            "url": "/tongjie/practice-exams/math-a/03-exam.pdf",
+            "download": "數學A-第03回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 3 回解答",
+            "url": "/tongjie/practice-exams/math-a/03-answer.pdf",
+            "download": "數學A-第03回-解答.pdf"
+          }
+        },
+        {
+          "no": 4,
+          "exam": {
+            "label": "第 4 回試題",
+            "url": "/tongjie/practice-exams/math-a/04-exam.pdf",
+            "download": "數學A-第04回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 4 回解答",
+            "url": "/tongjie/practice-exams/math-a/04-answer.pdf",
+            "download": "數學A-第04回-解答.pdf"
+          }
+        },
+        {
+          "no": 5,
+          "exam": {
+            "label": "第 5 回試題",
+            "url": "/tongjie/practice-exams/math-a/05-exam.pdf",
+            "download": "數學A-第05回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 5 回解答",
+            "url": "/tongjie/practice-exams/math-a/05-answer.pdf",
+            "download": "數學A-第05回-解答.pdf"
+          }
+        },
+        {
+          "no": 6,
+          "exam": {
+            "label": "第 6 回試題",
+            "url": "/tongjie/practice-exams/math-a/06-exam.pdf",
+            "download": "數學A-第06回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 6 回解答",
+            "url": "/tongjie/practice-exams/math-a/06-answer.pdf",
+            "download": "數學A-第06回-解答.pdf"
+          }
+        },
+        {
+          "no": 7,
+          "exam": {
+            "label": "第 7 回試題",
+            "url": "/tongjie/practice-exams/math-a/07-exam.pdf",
+            "download": "數學A-第07回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 7 回解答",
+            "url": "/tongjie/practice-exams/math-a/07-answer.pdf",
+            "download": "數學A-第07回-解答.pdf"
+          }
+        },
+        {
+          "no": 8,
+          "exam": {
+            "label": "第 8 回試題",
+            "url": "/tongjie/practice-exams/math-a/08-exam.pdf",
+            "download": "數學A-第08回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 8 回解答",
+            "url": "/tongjie/practice-exams/math-a/08-answer.pdf",
+            "download": "數學A-第08回-解答.pdf"
+          }
+        },
+        {
+          "no": 9,
+          "exam": {
+            "label": "第 9 回試題",
+            "url": "/tongjie/practice-exams/math-a/09-exam.pdf",
+            "download": "數學A-第09回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 9 回解答",
+            "url": "/tongjie/practice-exams/math-a/09-answer.pdf",
+            "download": "數學A-第09回-解答.pdf"
+          }
+        },
+        {
+          "no": 10,
+          "exam": {
+            "label": "第 10 回試題",
+            "url": "/tongjie/practice-exams/math-a/10-exam.pdf",
+            "download": "數學A-第10回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 10 回解答",
+            "url": "/tongjie/practice-exams/math-a/10-answer.pdf",
+            "download": "數學A-第10回-解答.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "natural",
+      "name": "自然",
+      "minutes": 110,
+      "score": 128,
+      "sheet": {
+        "label": "自然答題卷",
+        "url": "/tongjie/practice-exams/natural/sheet.pdf",
+        "download": "自然-答題卷.pdf"
+      },
+      "papers": [
+        {
+          "no": 1,
+          "exam": {
+            "label": "第 1 回試題",
+            "url": "/tongjie/practice-exams/natural/01-exam.pdf",
+            "download": "自然-第01回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 1 回解答",
+            "url": "/tongjie/practice-exams/natural/01-answer.pdf",
+            "download": "自然-第01回-解答.pdf"
+          }
+        },
+        {
+          "no": 2,
+          "exam": {
+            "label": "第 2 回試題",
+            "url": "/tongjie/practice-exams/natural/02-exam.pdf",
+            "download": "自然-第02回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 2 回解答",
+            "url": "/tongjie/practice-exams/natural/02-answer.pdf",
+            "download": "自然-第02回-解答.pdf"
+          }
+        },
+        {
+          "no": 3,
+          "exam": {
+            "label": "第 3 回試題",
+            "url": "/tongjie/practice-exams/natural/03-exam.pdf",
+            "download": "自然-第03回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 3 回解答",
+            "url": "/tongjie/practice-exams/natural/03-answer.pdf",
+            "download": "自然-第03回-解答.pdf"
+          }
+        },
+        {
+          "no": 4,
+          "exam": {
+            "label": "第 4 回試題",
+            "url": "/tongjie/practice-exams/natural/04-exam.pdf",
+            "download": "自然-第04回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 4 回解答",
+            "url": "/tongjie/practice-exams/natural/04-answer.pdf",
+            "download": "自然-第04回-解答.pdf"
+          }
+        },
+        {
+          "no": 5,
+          "exam": {
+            "label": "第 5 回試題",
+            "url": "/tongjie/practice-exams/natural/05-exam.pdf",
+            "download": "自然-第05回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 5 回解答",
+            "url": "/tongjie/practice-exams/natural/05-answer.pdf",
+            "download": "自然-第05回-解答.pdf"
+          }
+        },
+        {
+          "no": 6,
+          "exam": {
+            "label": "第 6 回試題",
+            "url": "/tongjie/practice-exams/natural/06-exam.pdf",
+            "download": "自然-第06回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 6 回解答",
+            "url": "/tongjie/practice-exams/natural/06-answer.pdf",
+            "download": "自然-第06回-解答.pdf"
+          }
+        },
+        {
+          "no": 7,
+          "exam": {
+            "label": "第 7 回試題",
+            "url": "/tongjie/practice-exams/natural/07-exam.pdf",
+            "download": "自然-第07回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 7 回解答",
+            "url": "/tongjie/practice-exams/natural/07-answer.pdf",
+            "download": "自然-第07回-解答.pdf"
+          }
+        },
+        {
+          "no": 8,
+          "exam": {
+            "label": "第 8 回試題",
+            "url": "/tongjie/practice-exams/natural/08-exam.pdf",
+            "download": "自然-第08回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 8 回解答",
+            "url": "/tongjie/practice-exams/natural/08-answer.pdf",
+            "download": "自然-第08回-解答.pdf"
+          }
+        },
+        {
+          "no": 9,
+          "exam": {
+            "label": "第 9 回試題",
+            "url": "/tongjie/practice-exams/natural/09-exam.pdf",
+            "download": "自然-第09回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 9 回解答",
+            "url": "/tongjie/practice-exams/natural/09-answer.pdf",
+            "download": "自然-第09回-解答.pdf"
+          }
+        },
+        {
+          "no": 10,
+          "exam": {
+            "label": "第 10 回試題",
+            "url": "/tongjie/practice-exams/natural/10-exam.pdf",
+            "download": "自然-第10回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 10 回解答",
+            "url": "/tongjie/practice-exams/natural/10-answer.pdf",
+            "download": "自然-第10回-解答.pdf"
+          }
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": "英文",
+      "minutes": 100,
+      "score": 100,
+      "sheet": {
+        "label": "英文答題卷",
+        "url": "/tongjie/practice-exams/english/sheet.pdf",
+        "download": "英文-答題卷.pdf"
+      },
+      "papers": [
+        {
+          "no": 1,
+          "exam": {
+            "label": "第 1 回試題",
+            "url": "/tongjie/practice-exams/english/01-exam.pdf",
+            "download": "英文-第01回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 1 回解答",
+            "url": "/tongjie/practice-exams/english/01-answer.pdf",
+            "download": "英文-第01回-解答.pdf"
+          }
+        },
+        {
+          "no": 2,
+          "exam": {
+            "label": "第 2 回試題",
+            "url": "/tongjie/practice-exams/english/02-exam.pdf",
+            "download": "英文-第02回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 2 回解答",
+            "url": "/tongjie/practice-exams/english/02-answer.pdf",
+            "download": "英文-第02回-解答.pdf"
+          }
+        },
+        {
+          "no": 3,
+          "exam": {
+            "label": "第 3 回試題",
+            "url": "/tongjie/practice-exams/english/03-exam.pdf",
+            "download": "英文-第03回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 3 回解答",
+            "url": "/tongjie/practice-exams/english/03-answer.pdf",
+            "download": "英文-第03回-解答.pdf"
+          }
+        },
+        {
+          "no": 4,
+          "exam": {
+            "label": "第 4 回試題",
+            "url": "/tongjie/practice-exams/english/04-exam.pdf",
+            "download": "英文-第04回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 4 回解答",
+            "url": "/tongjie/practice-exams/english/04-answer.pdf",
+            "download": "英文-第04回-解答.pdf"
+          }
+        },
+        {
+          "no": 5,
+          "exam": {
+            "label": "第 5 回試題",
+            "url": "/tongjie/practice-exams/english/05-exam.pdf",
+            "download": "英文-第05回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 5 回解答",
+            "url": "/tongjie/practice-exams/english/05-answer.pdf",
+            "download": "英文-第05回-解答.pdf"
+          }
+        },
+        {
+          "no": 6,
+          "exam": {
+            "label": "第 6 回試題",
+            "url": "/tongjie/practice-exams/english/06-exam.pdf",
+            "download": "英文-第06回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 6 回解答",
+            "url": "/tongjie/practice-exams/english/06-answer.pdf",
+            "download": "英文-第06回-解答.pdf"
+          }
+        },
+        {
+          "no": 7,
+          "exam": {
+            "label": "第 7 回試題",
+            "url": "/tongjie/practice-exams/english/07-exam.pdf",
+            "download": "英文-第07回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 7 回解答",
+            "url": "/tongjie/practice-exams/english/07-answer.pdf",
+            "download": "英文-第07回-解答.pdf"
+          }
+        },
+        {
+          "no": 8,
+          "exam": {
+            "label": "第 8 回試題",
+            "url": "/tongjie/practice-exams/english/08-exam.pdf",
+            "download": "英文-第08回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 8 回解答",
+            "url": "/tongjie/practice-exams/english/08-answer.pdf",
+            "download": "英文-第08回-解答.pdf"
+          }
+        },
+        {
+          "no": 9,
+          "exam": {
+            "label": "第 9 回試題",
+            "url": "/tongjie/practice-exams/english/09-exam.pdf",
+            "download": "英文-第09回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 9 回解答",
+            "url": "/tongjie/practice-exams/english/09-answer.pdf",
+            "download": "英文-第09回-解答.pdf"
+          }
+        },
+        {
+          "no": 10,
+          "exam": {
+            "label": "第 10 回試題",
+            "url": "/tongjie/practice-exams/english/10-exam.pdf",
+            "download": "英文-第10回-試題.pdf"
+          },
+          "answer": {
+            "label": "第 10 回解答",
+            "url": "/tongjie/practice-exams/english/10-answer.pdf",
+            "download": "英文-第10回-解答.pdf"
+          }
+        }
+      ]
+    }
+  ]
+}

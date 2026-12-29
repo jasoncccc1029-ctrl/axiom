@@ -7,12 +7,20 @@ import { useToast } from "@/components/ui/Toast";
 import { FileUploader } from "@/components/learning/FileUploader";
 import { ProblemConfirmation } from "@/components/learning/ProblemConfirmation";
 import { TeachingModeSelector } from "@/components/learning/TeachingModeSelector";
+import { BrainSelector } from "@/components/learning/BrainSelector";
 import { Chat, type ChatItem } from "@/components/learning/Chat";
+import { ConversationList } from "@/components/learning/ConversationList";
 import {
   analyzeVisionImage,
   apiGet,
   apiPostJson,
+  deleteConversation,
+  getConversation,
+  listBrains,
+  listConversations,
   type AgentRunResponse,
+  type BrainOptionDto,
+  type ConversationSummary,
   type LearningOutcomeResponse,
   type Material,
   type NextProblemResponse,
@@ -21,6 +29,16 @@ import {
   type VisionAnalyzeResponse,
   type TeachingMode,
 } from "@/lib/api";
+import { History, MessageSquarePlus } from "lucide-react";
+import { TutorStatus, resolveTutorPhase } from "@/components/learning/TutorStatus";
+import { cn, learnerNote } from "@/lib/utils";
+import {
+  loadBrainPreference,
+  saveBrainPreference,
+  type BrainId,
+} from "@/lib/brain";
+
+const TUTOR_DRAFT_KEY = "axiom_tutor_draft_v1";
 
 type BrainHealth = {
   ok: boolean;
@@ -66,8 +84,14 @@ export default function TutorPage() {
   const [confirmedProblem, setConfirmedProblem] = useState("");
   const [visionConfirmed, setVisionConfirmed] = useState(false);
   const [mode, setMode] = useState<TeachingMode>("tutor");
+  const [brain, setBrain] = useState<BrainId>("auto");
+  const [brainOptions, setBrainOptions] = useState<BrainOptionDto[]>([]);
   const [conversationId, setConversationId] = useState<number | null>(null);
   const [sessionId, setSessionId] = useState<number | null>(null);
+  const [conversations, setConversations] = useState<ConversationSummary[]>([]);
+  const [convLoading, setConvLoading] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [draftReady, setDraftReady] = useState(false);
   const [recordingId, setRecordingId] = useState<string | null>(null);
   const [practiceLoading, setPracticeLoading] = useState(false);
   const [practiceError, setPracticeError] = useState<string | null>(null);
@@ -82,6 +106,7 @@ export default function TutorPage() {
   const [focusSessionId, setFocusSessionId] = useState<number | null>(null);
   const [evalBannerDismissed, setEvalBannerDismissed] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const composerRef = useRef<HTMLTextAreaElement>(null);
   const selectedIdRef = useRef<number | null>(null);
   const turnsRef = useRef<ChatTurn[]>([]);
 
@@ -92,6 +117,154 @@ export default function TutorPage() {
   useEffect(() => {
     turnsRef.current = turns;
   }, [turns]);
+
+  useEffect(() => {
+    setHistoryOpen(window.matchMedia("(min-width: 768px)").matches);
+  }, []);
+
+  useEffect(() => {
+    try {
+      setBrain(loadBrainPreference());
+      const raw = window.localStorage.getItem(TUTOR_DRAFT_KEY);
+      if (raw) {
+        const draft = JSON.parse(raw) as {
+          turns?: ChatTurn[];
+          mode?: TeachingMode;
+          conversationId?: number | null;
+          sessionId?: number | null;
+        };
+        if (Array.isArray(draft.turns)) {
+          setTurns(
+            draft.turns.map((t) => ({
+              ...t,
+              imagePreviewUrl: undefined,
+            }))
+          );
+        }
+        if (draft.mode) setMode(draft.mode);
+        if (draft.conversationId != null) setConversationId(draft.conversationId);
+        if (draft.sessionId != null) setSessionId(draft.sessionId);
+      }
+    } catch {
+      // ignore corrupt draft
+    }
+    setDraftReady(true);
+    void listBrains()
+      .then(setBrainOptions)
+      .catch(() => setBrainOptions([]));
+  }, []);
+
+  const refreshConversations = useCallback(async () => {
+    setConvLoading(true);
+    try {
+      setConversations(await listConversations(40));
+    } catch {
+      setConversations([]);
+    } finally {
+      setConvLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!draftReady) return;
+    void refreshConversations();
+  }, [draftReady, refreshConversations]);
+
+  const openedFromQuery = useRef(false);
+  useEffect(() => {
+    if (!draftReady || openedFromQuery.current) return;
+    const id = Number(new URLSearchParams(window.location.search).get("conversation"));
+    if (!Number.isFinite(id) || id <= 0) return;
+    openedFromQuery.current = true;
+    void openConversation(id);
+  }, [draftReady]);
+
+  function startNewConversation() {
+    setTurns([]);
+    setConversationId(null);
+    setSessionId(null);
+    setChatError(null);
+    setHistoryOpen(false);
+    try {
+      window.localStorage.removeItem(TUTOR_DRAFT_KEY);
+    } catch {
+      // ignore
+    }
+  }
+
+  async function openConversation(id: number) {
+    try {
+      const detail = await getConversation(id);
+      setConversationId(detail.id);
+      setSessionId(null);
+      setChatError(null);
+      setTurns(
+        detail.messages
+          .filter((m) => m.role === "user" || m.role === "assistant")
+          .map((m) => ({
+            id: `c-${detail.id}-${m.id}`,
+            role: m.role as "user" | "assistant",
+            content: m.content,
+          }))
+      );
+      setHistoryOpen(false);
+      try {
+        window.localStorage.setItem(
+          TUTOR_DRAFT_KEY,
+          JSON.stringify({
+            turns: detail.messages.map((m) => ({
+              id: `c-${detail.id}-${m.id}`,
+              role: m.role,
+              content: m.content,
+            })),
+            mode,
+            conversationId: detail.id,
+            sessionId: null,
+          })
+        );
+      } catch {
+        // ignore
+      }
+    } catch (err) {
+      push(err instanceof Error ? err.message : "無法載入對話", "error");
+    }
+  }
+
+  async function removeConversation(id: number) {
+    try {
+      await deleteConversation(id);
+      if (conversationId === id) startNewConversation();
+      await refreshConversations();
+    } catch (err) {
+      push(err instanceof Error ? err.message : "刪除失敗", "error");
+    }
+  }
+
+  useEffect(() => {
+    if (!draftReady) return;
+    try {
+      const slimTurns = turns.map(({ imagePreviewUrl: _, ...rest }) => {
+        void _;
+        return rest;
+      });
+      window.localStorage.setItem(
+        TUTOR_DRAFT_KEY,
+        JSON.stringify({
+          turns: slimTurns.slice(-40),
+          mode,
+          conversationId,
+          sessionId,
+        })
+      );
+    } catch {
+      // ignore quota errors
+    }
+  }, [turns, mode, conversationId, sessionId, draftReady]);
+
+  function handleBrainChange(id: BrainId) {
+    setBrain(id);
+    saveBrainPreference(id);
+  }
 
   useEffect(() => {
     try {
@@ -296,6 +469,7 @@ export default function TutorPage() {
         mode: effectiveMode,
         conversation_id: conversationId,
         session_id: sessionId,
+        provider: brain,
       });
 
       setTurns((prev) => [
@@ -305,6 +479,7 @@ export default function TutorPage() {
           role: "assistant",
           content: res.final_answer,
           model: res.model,
+          provider: res.provider,
           trace: res,
           outcomeRecorded: Boolean(res.learning_trace?.mastery_update),
         },
@@ -312,6 +487,7 @@ export default function TutorPage() {
       setConversationId(res.conversation_id);
       if (res.session_id) setSessionId(res.session_id);
       clearImage();
+      void refreshConversations();
     } catch (err) {
       const msg = err instanceof Error ? err.message : "發送失敗";
       setChatError(msg);
@@ -330,11 +506,6 @@ export default function TutorPage() {
       push("請先確認題目", "error");
       return;
     }
-    if (brainHealth && !brainHealth.ok) {
-      push(brainHealth.message, "error");
-      return;
-    }
-
     const content =
       message.trim() ||
       visionResult?.analysis.problem_text ||
@@ -356,6 +527,18 @@ export default function TutorPage() {
 
   async function handleRetry() {
     if (!lastFailedPayload || sending) return;
+    const quotaHit = /額度|過於頻繁|繁忙|rate.?limit/i.test(chatError || "");
+    if (quotaHit) {
+      // Avoid instantly re-hitting Gemini free-tier RPM; prefer auto failover.
+      if (brain === "gemini") {
+        setBrain("auto");
+        saveBrainPreference("auto");
+        push("Gemini 額度緊張，已改為「自動」並稍候再試…", "info");
+      } else {
+        push("稍候幾秒再重試，避免連續撞到額度上限…", "info");
+      }
+      await new Promise((r) => setTimeout(r, 4000));
+    }
     await sendToProvider(lastFailedPayload.content, lastFailedPayload.imageName);
   }
 
@@ -496,6 +679,20 @@ export default function TutorPage() {
   }
 
   const previewProblem = practiceStarted ? practiceProblem : practiceReco?.problem ?? null;
+  const showPracticeBar = Boolean(
+    previewProblem ||
+      practiceLoading ||
+      practiceError ||
+      (practiceReco?.message && !practiceReco.message.includes("尚無科目"))
+  );
+
+  const tutorPhase = resolveTutorPhase({
+    analyzing,
+    practiceLoading,
+    sending,
+    practiceSubmitting,
+    recordingId,
+  });
 
   const whyReason = practiceReco?.selection_reason
     ? [
@@ -515,19 +712,48 @@ export default function TutorPage() {
     : null;
 
   return (
-    <div className="-mb-10 flex h-[calc(100dvh-4rem)] flex-col md:h-[calc(100dvh-2rem)]">
+    <div className="flex min-h-0 flex-1 flex-col">
       {loading ? <LoadingBlock rows={4} /> : null}
       {error ? <ErrorState message={error} onRetry={load} /> : null}
 
       {!loading && !error ? (
-        <section className="panel flex min-h-0 flex-1 flex-col overflow-hidden">
-          <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-ink-100/80 px-4 py-2 sm:px-5">
+        <section
+          className="surface-ambient relative flex min-h-0 flex-1 overflow-hidden"
+          data-active={tutorPhase ? "true" : "false"}
+        >
+          <ConversationList
+            items={conversations}
+            activeId={conversationId}
+            open={historyOpen}
+            loading={convLoading}
+            onClose={() => setHistoryOpen(false)}
+            onSelect={(id) => void openConversation(id)}
+            onNew={startNewConversation}
+            onDelete={(id) => void removeConversation(id)}
+          />
+
+          <div className="relative z-[1] flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+          <div className="glass-nav relative flex shrink-0 flex-wrap items-center gap-2 px-4 py-2.5 sm:px-6">
+            <button
+              type="button"
+              onClick={() => setHistoryOpen((v) => !v)}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-btn border px-2.5 py-1.5 text-xs transition duration-150",
+                historyOpen
+                  ? "border-accent-200 bg-accent-50 text-accent-900 dark:border-accent-800 dark:bg-accent-400/15 dark:text-accent-100"
+                  : "border-ink-200 bg-white text-ink-600 hover:bg-ink-50 dark:border-white/10 dark:bg-ink-900 dark:text-ink-200 dark:hover:bg-ink-800"
+              )}
+              title="對話紀錄"
+            >
+              <History className="h-3.5 w-3.5" />
+              紀錄
+            </button>
             <div className="min-w-0 flex-1">
               {materials.length > 0 ? (
                 <label className="block">
                   <span className="sr-only">教材</span>
                   <select
-                    className="w-full max-w-md truncate rounded-xl border border-ink-200 bg-white px-3 py-1.5 text-sm text-ink-900 outline-none ring-accent-400/30 focus:ring-2"
+                    className="w-full max-w-md truncate rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-sm text-ink-900 outline-none ring-accent-400/30 focus:ring-2 dark:border-ink-700 dark:bg-ink-900 dark:text-ink-100"
                     value={selectedId ?? ""}
                     onChange={(e) => setSelectedId(Number(e.target.value))}
                   >
@@ -539,8 +765,8 @@ export default function TutorPage() {
                   </select>
                 </label>
               ) : (
-                <p className="text-sm text-ink-600">
-                  尚無教材（仍可練習題庫／對話）。
+                <p className="text-sm text-ink-500">
+                  Axiom 教學
                   <Link href="/materials" className="ml-2 text-accent-700 hover:underline">
                     上傳教材
                   </Link>
@@ -552,24 +778,19 @@ export default function TutorPage() {
                 </p>
               ) : null}
             </div>
-            {brainHealth && !brainHealth.ok ? (
-              <button
-                type="button"
-                onClick={() => void loadHealth()}
-                className="max-w-[14rem] truncate text-xs text-red-600 hover:underline"
-              >
-                {brainHealth.message}
-              </button>
-            ) : brainHealth?.ok ? (
-              <span className="max-w-[12rem] truncate text-xs text-ink-400">
-                {brainHealth.provider}
-                {brainHealth.model ? ` · ${brainHealth.model}` : ""}
-              </span>
-            ) : null}
+            <button
+              type="button"
+              onClick={startNewConversation}
+              className="inline-flex items-center gap-1 rounded-btn px-3 py-1.5 text-xs text-ink-500 transition hover:bg-ink-100 hover:text-ink-800 dark:hover:bg-white/[0.06] dark:hover:text-ink-100"
+              title="開始新的對話串"
+            >
+              <MessageSquarePlus className="h-3.5 w-3.5" />
+              新對話
+            </button>
           </div>
 
-          {previewProblem || practiceLoading || practiceError || practiceReco?.message ? (
-            <div className="shrink-0 border-b border-ink-100/80 px-4 py-2.5 sm:px-5">
+          {showPracticeBar ? (
+            <div className="glass-inset shrink-0 rounded-none border-x-0 border-t-0 px-4 py-2.5 sm:px-5">
               {practiceLoading ? (
                 <p className="text-sm text-ink-400">正在依你的學習狀態選題…</p>
               ) : null}
@@ -577,12 +798,13 @@ export default function TutorPage() {
                 <ErrorState message={practiceError} onRetry={() => void loadPractice()} />
               ) : null}
               {!practiceLoading && !previewProblem && practiceReco?.message ? (
-                <p className="text-sm text-ink-500">
-                  {practiceReco.message.includes("No problems available")
-                    ? "這個科目／主題還沒有題庫題目，仍可直接在下方對話練習。"
-                    : practiceReco.message}{" "}
+                <p className="text-sm text-ink-500 dark:text-ink-400">
+                  {learnerNote(
+                    practiceReco.message,
+                    "這個科目還沒有題庫題目，可以直接在下方提問。"
+                  )}{" "}
                   <Link
-                    href="/"
+                    href="/home"
                     className="font-medium text-accent-700 hover:text-ink-950"
                   >
                     回總覽看推薦 →
@@ -593,7 +815,7 @@ export default function TutorPage() {
               {previewProblem && !practiceStarted ? (
                 <div className="flex flex-wrap items-center gap-3">
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-ink-900">
+                    <p className="truncate text-sm font-medium text-ink-900 dark:text-ink-50">
                       {previewProblem.topic}
                       {previewProblem.concept ? ` · ${previewProblem.concept}` : ""}
                       <span className="font-normal text-ink-400">
@@ -602,10 +824,10 @@ export default function TutorPage() {
                     </p>
                     {whyReason ? (
                       <details className="mt-1 text-xs text-ink-500">
-                        <summary className="cursor-pointer select-none hover:text-ink-700">
+                        <summary className="cursor-pointer select-none hover:text-ink-700 dark:hover:text-ink-200">
                           為什麼出這題
                         </summary>
-                        <p className="mt-1 leading-relaxed text-ink-600">{whyReason}</p>
+                        <p className="mt-1 leading-relaxed text-ink-600 dark:text-ink-300">{whyReason}</p>
                       </details>
                     ) : null}
                   </div>
@@ -613,14 +835,14 @@ export default function TutorPage() {
                     type="button"
                     onClick={() => void loadPractice()}
                     disabled={practiceLoading}
-                    className="text-xs text-ink-400 hover:text-ink-700 disabled:opacity-40"
+                    className="text-xs text-ink-400 hover:text-ink-700 disabled:opacity-40 dark:hover:text-ink-200"
                   >
                     換題
                   </button>
                   <button
                     type="button"
                     onClick={handleStartPractice}
-                    className="rounded-xl bg-ink-950 px-4 py-2 text-sm font-medium text-white hover:bg-ink-800"
+                    className="btn-primary px-4 py-2"
                   >
                     開始
                   </button>
@@ -639,12 +861,12 @@ export default function TutorPage() {
                       type="button"
                       onClick={() => void loadPractice()}
                       disabled={practiceLoading}
-                      className="shrink-0 text-xs text-ink-400 hover:text-ink-700 disabled:opacity-40"
+                      className="shrink-0 text-xs text-ink-400 hover:text-ink-700 disabled:opacity-40 dark:hover:text-ink-200"
                     >
                       換題
                     </button>
                   </div>
-                  <p className="whitespace-pre-wrap text-sm leading-relaxed text-ink-900">
+                  <p className="whitespace-pre-wrap text-sm leading-relaxed text-ink-900 dark:text-ink-50">
                     {practiceProblem?.question}
                   </p>
                   <textarea
@@ -652,7 +874,7 @@ export default function TutorPage() {
                     onChange={(e) => setPracticeAnswer(e.target.value)}
                     placeholder="作答"
                     rows={2}
-                    className="w-full rounded-xl border border-ink-200 bg-white px-3 py-2 text-sm outline-none ring-accent-400/30 focus:ring-2"
+                    className="field min-h-0"
                     disabled={practiceSubmitting}
                   />
                   <div className="flex flex-wrap gap-2">
@@ -660,7 +882,7 @@ export default function TutorPage() {
                       type="button"
                       onClick={() => void handlePracticeSubmit()}
                       disabled={practiceSubmitting || !practiceAnswer.trim()}
-                      className="rounded-xl bg-ink-950 px-3 py-1.5 text-sm text-white hover:bg-ink-800 disabled:opacity-50"
+                      className="btn-primary px-3 py-1.5"
                     >
                       提交
                     </button>
@@ -668,7 +890,7 @@ export default function TutorPage() {
                       type="button"
                       onClick={() => void handlePracticeOutcome(true)}
                       disabled={practiceSubmitting}
-                      className="rounded-xl border border-ink-200 bg-white px-3 py-1.5 text-sm text-ink-800 hover:bg-ink-50 disabled:opacity-50"
+                      className="btn-ghost px-3 py-1.5"
                     >
                       對
                     </button>
@@ -676,7 +898,7 @@ export default function TutorPage() {
                       type="button"
                       onClick={() => void handlePracticeOutcome(false)}
                       disabled={practiceSubmitting}
-                      className="rounded-xl border border-ink-200 bg-white px-3 py-1.5 text-sm text-ink-800 hover:bg-ink-50 disabled:opacity-50"
+                      className="btn-ghost px-3 py-1.5"
                     >
                       錯
                     </button>
@@ -684,7 +906,7 @@ export default function TutorPage() {
                       type="button"
                       onClick={() => void askTutorAboutPractice()}
                       disabled={sending || practiceSubmitting}
-                      className="rounded-xl border border-ink-200 bg-white px-3 py-1.5 text-sm text-ink-600 hover:bg-ink-50 disabled:opacity-50"
+                      className="btn-ghost px-3 py-1.5"
                     >
                       提示
                     </button>
@@ -694,9 +916,9 @@ export default function TutorPage() {
             </div>
           ) : null}
 
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain scroll-smooth px-4 py-4 sm:px-6">
+          <div className="scroll-soft min-h-0 flex-1 overflow-y-auto overscroll-contain scroll-smooth px-4 py-6 sm:px-6">
             {focusSessionId && !evalBannerDismissed ? (
-              <div className="mb-4 flex items-start justify-between gap-3 rounded-xl border border-accent-200 bg-accent-50/80 px-3 py-2.5 text-sm text-accent-950">
+              <div className="mx-auto mb-6 flex max-w-3xl items-start justify-between gap-3 rounded-xl border border-accent-200 bg-accent-50/80 px-3 py-2.5 text-sm text-accent-950 dark:border-accent-800 dark:bg-accent-950/40 dark:text-accent-100">
                 <p>
                   試驗模式 · {[focusSubject, focusTopic].filter(Boolean).join(" · ")}
                   {` · session #${focusSessionId}`}
@@ -704,29 +926,44 @@ export default function TutorPage() {
                 <button
                   type="button"
                   onClick={() => setEvalBannerDismissed(true)}
-                  className="text-xs text-accent-800 hover:underline"
+                  className="text-xs text-accent-800 hover:underline dark:text-accent-200"
                 >
                   關閉
                 </button>
               </div>
             ) : null}
             {turns.length === 0 && !sending ? (
-              <div className="flex min-h-[40vh] flex-col items-center justify-center px-4 text-center">
-                <p className="text-base font-medium text-ink-800">對話與講解會出現在這裡</p>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-ink-500">
-                  {previewProblem && !practiceStarted
-                    ? "先按「開始」作答，Axiom 會依你的掌握度與錯因出題；內容變多時可在此區上下滑動。"
-                    : focusSubject && focusTopic
-                      ? `目前焦點：${focusSubject} · ${focusTopic}。直接提問，或從上方開始練習。`
-                      : "從總覽選推薦進入，或直接提問。無教材也能練題庫。"}
+              <div className="mx-auto flex min-h-[42vh] max-w-xl flex-col justify-center px-1">
+                <p className="text-3xl font-semibold leading-[1.15] tracking-tight text-ink-900 dark:text-ink-50 sm:text-4xl">
+                  {focusSubject && focusTopic
+                    ? [focusSubject, focusTopic].filter(Boolean).join(" · ")
+                    : "從卡住的那一步開始"}
                 </p>
-                {!previewProblem && !focusSubject ? (
-                  <Link
-                    href="/"
-                    className="mt-4 rounded-xl bg-ink-950 px-4 py-2 text-sm text-white hover:bg-ink-800"
-                  >
-                    看推薦下一步
-                  </Link>
+                <p className="mt-2 max-w-md text-sm leading-6 text-ink-500 dark:text-ink-400">
+                  {previewProblem && !practiceStarted
+                    ? "按開始練習，或直接提問。"
+                    : "選一個開場，或在下方輸入問題。"}
+                </p>
+                {!previewProblem ? (
+                  <div className="mt-6 flex flex-col gap-2">
+                    {[
+                      "請用提問帶我理解二次函數的頂點，先不要給完整答案。",
+                      "出一題一元二次方程式，我做完後再幫我看錯在哪。",
+                      "用一個生活例子說明斜率，然後給我一題練習。",
+                    ].map((prompt) => (
+                      <button
+                        key={prompt}
+                        type="button"
+                        onClick={() => {
+                          setMessage(prompt);
+                          composerRef.current?.focus();
+                        }}
+                        className="glass-card px-4 py-3.5 text-left text-sm leading-relaxed text-ink-700 dark:text-ink-200"
+                      >
+                        {prompt}
+                      </button>
+                    ))}
+                  </div>
                 ) : null}
               </div>
             ) : null}
@@ -740,19 +977,9 @@ export default function TutorPage() {
                   practiceReco?.problem
               )}
             />
-            {sending ? (
-              <div
-                className="mt-5 inline-flex items-center gap-1.5 rounded-2xl border border-ink-100 bg-ink-50/80 px-4 py-3"
-                aria-live="polite"
-                aria-label="AI 回覆中"
-              >
-                <span className="h-1.5 w-1.5 rounded-full bg-ink-400 animate-typingDot [animation-delay:0ms]" />
-                <span className="h-1.5 w-1.5 rounded-full bg-ink-400 animate-typingDot [animation-delay:160ms]" />
-                <span className="h-1.5 w-1.5 rounded-full bg-ink-400 animate-typingDot [animation-delay:320ms]" />
-              </div>
-            ) : null}
+            <TutorStatus phase={tutorPhase} />
             {chatError ? (
-              <div className="mt-4 max-w-xl">
+              <div className="mx-auto mt-4 max-w-3xl">
                 <ErrorState message={chatError} onRetry={handleRetry} />
               </div>
             ) : null}
@@ -761,7 +988,7 @@ export default function TutorPage() {
 
           <form
             onSubmit={handleSend}
-            className="shrink-0 border-t border-ink-100/80 bg-white/50 px-4 py-3 backdrop-blur-sm sm:px-5"
+            className="sticky bottom-0 z-[2] shrink-0 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:px-6"
           >
             {analyzing || uploadPct !== null ? (
               <div className="mb-3">
@@ -808,31 +1035,57 @@ export default function TutorPage() {
               </div>
             ) : null}
 
-            <div className="flex items-end gap-2 rounded-2xl border border-ink-200/90 bg-white p-2 shadow-soft focus-within:border-ink-300 focus-within:ring-2 focus-within:ring-accent-400/30">
-              <FileUploader
-                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                onSelect={(file) => void handlePickImage(file)}
-                disabled={sending || analyzing}
-                label="附加圖片"
-                iconOnly
-              />
-              <input
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="問題"
-                className="min-w-0 flex-1 bg-transparent px-2 py-2.5 text-sm outline-none placeholder:text-ink-400"
-                disabled={sending || analyzing}
-              />
-              <TeachingModeSelector value={mode} onChange={setMode} disabled={sending} />
-              <button
-                type="submit"
-                disabled={sending || analyzing || Boolean(brainHealth && !brainHealth.ok)}
-                className="shrink-0 rounded-xl bg-ink-950 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-ink-800 disabled:opacity-50"
-              >
-                {sending ? "…" : "送出"}
-              </button>
+            <div className="mx-auto max-w-3xl">
+              <div className="glass-ai rounded-container p-2">
+                <textarea
+                  ref={composerRef}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      if (!sending && !analyzing) {
+                        void handleSend(e as unknown as React.FormEvent);
+                      }
+                    }
+                  }}
+                  placeholder="訊息"
+                  rows={2}
+                  className="max-h-40 min-h-[52px] w-full resize-none bg-transparent px-3 py-2.5 text-[15px] leading-relaxed text-ink-900 outline-none placeholder:text-ink-400 dark:text-ink-100"
+                  disabled={sending || analyzing}
+                />
+                <div className="flex flex-wrap items-center gap-2 px-1 pb-1 pt-0.5">
+                  <FileUploader
+                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                    onSelect={(file) => void handlePickImage(file)}
+                    disabled={sending || analyzing}
+                    label="附加圖片"
+                    iconOnly
+                  />
+                  <TeachingModeSelector value={mode} onChange={setMode} disabled={sending} />
+                  <BrainSelector
+                    value={brain}
+                    options={brainOptions}
+                    onChange={handleBrainChange}
+                    disabled={sending}
+                    compact
+                  />
+                  <div className="flex-1" />
+                  <button
+                    type="submit"
+                    disabled={sending || analyzing || (!message.trim() && !image)}
+                    className="btn-primary px-4 py-2 disabled:opacity-40"
+                  >
+                    {sending ? "…" : "送出"}
+                  </button>
+                </div>
+              </div>
+              {brainHealth && !brainHealth.ok ? (
+                <p className="mt-1.5 text-center text-[11px] text-ink-400">{brainHealth.message}</p>
+              ) : null}
             </div>
           </form>
+          </div>
         </section>
       ) : null}
     </div>

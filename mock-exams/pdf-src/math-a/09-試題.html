@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>數學A模擬考第9回試題</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.calc-space { display: block; width: 100%; }
+body.exam.math .q { margin: 0.45em 0 0.15em; }
+body.exam.math .calc-space.single { height: 22mm; }
+body.exam.math .calc-space.multi { height: 22mm; }
+body.exam.math .calc-space.fill { height: 18mm; }
+body.exam.math .calc-space.mixed { height: 10mm; }
+body.exam.math .formula-line { margin: 0.55em 0; line-height: 1.75; }
+body.exam.math .q.qn-5,
+body.exam.math .q.qn-9,
+body.exam.math .q.qn-11,
+body.exam.math .q.qn-17,
+body.exam.math h2.fillsec,
+body.exam.math h3.fillsec { page-break-before: always; }
+body.exam.natural .q { margin: 0.45em 0 0.15em; }
+body.exam.natural .calc-space { height: 18mm; }
+h1.formula, h2.formula, h3.formula { page-break-before: always; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body class="exam math">
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考試題（自編練習）</h2>
+  <h3>數學A考科</h3>
+  <p class="paper-no">第 9 回　試題</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：100 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    
+<p>選擇（填）題計分方式：</p>
+<ul>
+<li>單選題：每題有 n 個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。</li>
+<li>多選題：每題有 n 個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯 k 個選項者，得該題 (n−2k)/n 的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。</li>
+<li>選填題每題有 n 個空格，須全部答對才給分，答錯不倒扣。</li>
+</ul>
+<p>※試題中參考的附圖均為示意圖，試題後附有參考公式及數值。</p>
+<p>選填題考生必須依各題的格式填答。例如答案為 3/8 時，應分別填入對應空格。</p>
+
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h2 class="sec">第壹部分、選擇（填）題（占85分）</h2>
+<h3 class="sec">一、單選題（占30分）</h3>
+<div class="hint">說明：第 1 題至第 6 題，每題 5 分。每題有 5 個選項，其中只有一個是正確或最適當的選項。</div>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> 袋中有 5 顆紅球與 3 顆藍球。以不放回方式取出 2 球，試問兩球同色的機率為何？</p>
+<div class="opts-row"><span class="opt">(1) 13/28</span><span class="opt">(2) 15/28</span><span class="opt">(3) 1/2</span><span class="opt">(4) 5/8</span><span class="opt">(5) 3/8</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 若 3、x、15 成等差數列，則 x 之值為何？</p>
+<div class="opts-row"><span class="opt">(1) 6</span><span class="opt">(2) 8</span><span class="opt">(3) 9</span><span class="opt">(4) 12</span><span class="opt">(5) 15</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> 已知 tan θ = 2 且 θ 為銳角。試問 sin θ 之值為何？</p>
+<div class="opts-row"><span class="opt">(1) 1/2</span><span class="opt">(2) 2√5/5</span><span class="opt">(3) √5/5</span><span class="opt">(4) 2/5</span><span class="opt">(5) √5/2</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-4">
+<p class="stem"><span class="qn">4.</span> 設 f(x) = x³ − 6x² + 11x − 6。試問 f(4) 之值為何？</p>
+<div class="opts-row"><span class="opt">(1) 0</span><span class="opt">(2) 2</span><span class="opt">(3) 4</span><span class="opt">(4) 6</span><span class="opt">(5) 8</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-5">
+<p class="stem"><span class="qn">5.</span> 坐標空間中三點 A(1, 0, 0)、B(0, 2, 0)、C(0, 0, 3)。試問原點到平面 ABC 的距離為何？</p>
+<div class="opts-row"><span class="opt">(1) 5/7</span><span class="opt">(2) 6/7</span><span class="opt">(3) 1</span><span class="opt">(4) 6/√7</span><span class="opt">(5) 7/6</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-6">
+<p class="stem"><span class="qn">6.</span> 方程式 log₂(3x − 1) = 3 的實根為何？</p>
+<div class="opts-row"><span class="opt">(1) 1</span><span class="opt">(2) 2</span><span class="opt">(3) 3</span><span class="opt">(4) 4</span><span class="opt">(5) 5</span></div>
+<div class="calc-space single"></div>
+</div>
+<h3 class="sec">二、多選題（占30分）</h3>
+<div class="hint">說明：第 7 題至第 12 題，每題 5 分。每題有 5 個選項，其中至少有一個是正確的選項。各選項獨立判定，所有選項均答對者得 5 分；答錯 k 個選項者得 5 × (5 − 2k)/5 分（即錯 1 個得 3 分、錯 2 個得 1 分）；答錯 3 個以上或未作答者得 0 分。</div>
+<div class="q qn-7">
+<p class="stem"><span class="qn">7.</span> 某班男生占 60%、女生占 40%。男生中有 20% 戴眼鏡，女生中有 30% 戴眼鏡。今從全班隨機抽取一人。試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) 抽到戴眼鏡學生的機率為 0.25</span><span class="opt">(2) 抽到「男生且戴眼鏡」的機率為 0.12</span><span class="opt">(3) 已知抽到戴眼鏡學生，該生為男生的條件機率為 1/2</span><span class="opt">(4) 已知抽到男生，該生戴眼鏡的條件機率為 0.2</span><span class="opt">(5) 戴眼鏡的學生中，女生所占比例為 1/2</span></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-8">
+<p class="stem"><span class="qn">8.</span> 甲、乙、丙、丁、戊五人排成一列。試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) 所有排列共有 120 種</span><span class="opt">(2) 甲、乙相鄰的排列共有 48 種</span><span class="opt">(3) 甲、乙不相鄰的排列共有 60 種</span><span class="opt">(4) 甲排在乙左邊（不一定相鄰）的排列共有 60 種</span><span class="opt">(5) 甲排在最左端的排列共有 24 種</span></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-9">
+<p class="stem"><span class="qn">9.</span> 設函數 f(x) = sin x + cos x。試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) f(x) 的最大值為 2</span><span class="opt">(2) f(x) 的最小值為 −√2</span><span class="opt">(3) f(x) 的最小正週期為 2π</span><span class="opt">(4) 當 x = π/4 時，f(x) 取得最大值</span><span class="opt">(5) f(0) = 1</span></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-10">
+<p class="stem"><span class="qn">10.</span> 坐標空間中平面 E：2x − y + 2z = 9，點 A(1, 1, 2)。試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) 向量 (2, −1, 2) 為平面 E 的一個法向量</span><span class="opt">(2) 點 A 到平面 E 的距離為 4/3</span><span class="opt">(3) 點 A 在平面 E 上</span><span class="opt">(4) 平面 E 與 z 軸的交點為 (0, 0, 9/2)</span><span class="opt">(5) 通過點 A 且與 E 平行的平面方程式為 2x − y + 2z = 5</span></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-11">
+<p class="stem"><span class="qn">11.</span> 設 A、B 為同一樣本空間中的事件，且 P(A) &gt; 0、P(B) &gt; 0。試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) P(A|B) = P(A ∩ B) / P(B)</span><span class="opt">(2) 若 A、B 互相獨立，則 P(A|B) = P(A)</span><span class="opt">(3) 對任意這樣的 A、B，恒有 P(A|B) = P(B|A)</span><span class="opt">(4) P(A ∩ B) = P(A) P(B|A)</span><span class="opt">(5) 若 A、B 互斥，則 P(A|B) = 0</span></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-12">
+<p class="stem"><span class="qn">12.</span> 有一組數據：4、6、6、8、11。試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) 平均數為 7</span><span class="opt">(2) 中位數為 6</span><span class="opt">(3) 眾數為 6</span><span class="opt">(4) 全距為 7</span><span class="opt">(5) 若每筆數據都乘以 2 再加 1，則平均數變為 14</span></div>
+<div class="calc-space multi"></div>
+</div>
+<h3 class="sec fillsec">三、選填題（占25分）</h3>
+<div class="hint">說明：第 13 題至第 17 題，每題 5 分。答案須依格式填寫；分數須化為最簡分數。</div>
+<div class="q qn-13">
+<p class="stem"><span class="qn">13.</span> 已知 P(A) = 1/2、P(B) = 1/3、P(A ∩ B) = 1/6，則條件機率 P(A|B) 為 <br><table class="fillkeep"><tr><td><table class="fillfrac"><tr><td class="fillnum"><span class="blank">13-1</span></td></tr><tr><td class="fillden"><span class="blank">13-2</span></td></tr></table></td></tr></table>。（化為最簡分數）</p>
+<div class="calc-space fill"></div>
+</div>
+<div class="q qn-14">
+<p class="stem"><span class="qn">14.</span> 某工廠甲線產量占 70%、乙線產量占 30%。甲線不良率 1%，乙線不良率 4%。已知抽到一件不良品，則該不良品來自乙線的條件機率為 <br><table class="fillkeep"><tr><td><table class="fillfrac"><tr><td class="fillnum"><span class="blank">14-1</span> <span class="blank">14-2</span></td></tr><tr><td class="fillden"><span class="blank">14-3</span> <span class="blank">14-4</span></td></tr></table></td></tr></table>。（化為最簡分數）</p>
+<div class="calc-space fill"></div>
+</div>
+<div class="q qn-15">
+<p class="stem"><span class="qn">15.</span> 投擲一顆公正骰子一次，令 X 為出現的點數。則期望值 E(X) 為 <br><table class="fillkeep"><tr><td><table class="fillfrac"><tr><td class="fillnum"><span class="blank">15-1</span></td></tr><tr><td class="fillden"><span class="blank">15-2</span></td></tr></table></td></tr></table>。（化為最簡分數）</p>
+<div class="calc-space fill"></div>
+</div>
+<div class="q qn-16">
+<p class="stem"><span class="qn">16.</span> 坐標空間中，點 (1, 2, 2) 到平面 x + 2y + 2z = 1 的距離為 <br><table class="fillkeep"><tr><td><table class="fillfrac"><tr><td class="fillnum"><span class="blank">16-1</span></td></tr><tr><td class="fillden"><span class="blank">16-2</span></td></tr></table></td></tr></table>。（化為最簡分數）</p>
+<div class="calc-space fill"></div>
+</div>
+<div class="q qn-17">
+<p class="stem"><span class="qn">17.</span> 已知 sin θ = 5/13 且 θ 為銳角，則 cos 2θ 之值為 <br><table class="fillkeep"><tr><td><table class="fillfrac"><tr><td class="fillnum"><span class="blank">17-1</span> <span class="blank">17-2</span> <span class="blank">17-3</span></td></tr><tr><td class="fillden"><span class="blank">17-4</span> <span class="blank">17-5</span> <span class="blank">17-6</span></td></tr></table></td></tr></table>。（化為最簡分數）</p>
+<div class="calc-space fill"></div>
+</div>
+<h2 class="sec">第貳部分、混合題或非選擇題（占15分）</h2>
+<div class="hint">說明：第 18 題至第 20 題為題組。第 18 題為單選題，3 分；第 19、20 題為非選擇題，須寫出計算或推理過程，配分標於題末。</div>
+<p>某種疾病在某地區的盛行率為 2%。現有一種檢驗方式：若受檢者患病，檢驗呈陽性的機率為 90%；若受檢者未患病，檢驗呈陽性的機率為 10%。今從該地區隨機抽取一人接受檢驗。</p>
+<div class="q qn-18">
+<p class="stem"><span class="qn">18.</span> 試問檢驗結果呈陽性的機率為何？（單選題，3 分）</p>
+<div class="opts-row"><span class="opt">(1) 9/500</span><span class="opt">(2) 29/250</span><span class="opt">(3) 1/10</span><span class="opt">(4) 9/50</span><span class="opt">(5) 29/50</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-19">
+<p class="stem"><span class="qn">19.</span> 已知檢驗結果呈陽性，試求受檢者確實患病的機率。（非選擇題，4 分）</p>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-20">
+<p class="stem"><span class="qn">20.</span> 假設在「是否患病」已確定的條件下，同一人連續兩次檢驗的結果互相獨立，且每次檢驗的陽性機率與前述相同。今同一人連續接受兩次檢驗，結果皆為陽性。試求此人確實患病的機率。（非選擇題，8 分）</p>
+<div class="calc-space single"></div>
+</div>
+<h2 class="sec formula">參考公式及可能用到的數值</h2>
+<p class="formula-line">1. 一元二次方程式公式解</p>
+<p class="formula-line">2. 等差、等比數列求和公式</p>
+<p class="formula-line">3. 正弦定理與餘弦定理</p>
+<p class="formula-line">4. 和差角公式：sin(α − β) = sin α cos β − cos α sin β</p>
+<p>二倍角公式</p>
+<p class="formula-line">5. 正餘弦疊合：a sin x + b cos x = √(a² + b²) sin(x + φ)</p>
+<p class="formula-line">6. 對數運算與換底公式</p>
+<p class="formula-line">7. 點到直線、點到平面的距離公式</p>
+<p class="formula-line">8. 向量內積與外積</p>
+<p class="formula-line">9. 排列數 P(n, k) = n! / (n − k)!，組合數 C(n, k) = n! / [k!(n − k)!]</p>
+<p class="formula-line">10. 條件機率：P(A|B) = P(A ∩ B) / P(B)</p>
+<p>貝氏定理：P(Aᵢ|B) = P(Aᵢ) P(B|Aᵢ) / Σ P(Aⱼ) P(B|Aⱼ)</p>
+<p>若 A、B 獨立，則 P(A ∩ B) = P(A)P(B)</p>
+<p class="formula-line">11. 期望值 E(X) = Σ xᵢ P(X = xᵢ)</p>
+<p class="formula-line">12. 參考數值：√2 ≈ 1.414，√3 ≈ 1.732，√5 ≈ 2.236，π ≈ 3.14</p>
+<p>log 2 ≈ 0.3010，log 3 ≈ 0.4771，log 5 ≈ 0.6990，log 7 ≈ 0.8451</p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

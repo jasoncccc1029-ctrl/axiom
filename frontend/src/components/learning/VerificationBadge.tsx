@@ -20,10 +20,11 @@ export function VerificationBadge({ status }: { status: string }) {
   return (
     <span
       className={cn(
-        "inline-flex rounded-full px-2.5 py-1 text-xs font-medium",
-        verified && "bg-emerald-50 text-emerald-700",
-        failed && "bg-red-50 text-red-700",
-        (partial || needsReview || (!verified && !failed)) && "bg-amber-50 text-amber-700"
+        "inline-flex rounded-btn px-2.5 py-1 text-xs font-medium",
+        verified && "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300",
+        failed && "bg-red-50 text-red-700 dark:bg-red-500/15 dark:text-red-300",
+        (partial || needsReview || (!verified && !failed)) &&
+          "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-200"
       )}
       title={status}
     >

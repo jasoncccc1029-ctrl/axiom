@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>英文模擬考第8回答案</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考參考答案（自編練習）</h2>
+  <h3>英文考科</h3>
+  <p class="paper-no">第 8 回　參考答案</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：100 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    <p>本冊提供選擇題答案、非選擇題參考答案與評分說明，供練習後核對。考試時請勿翻閱。</p>
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">GSAT English Mock Exam Paper 8 — 解答</h1>
+<h1 class="sec">學測英文考科模擬考 第8回 解答</h1>
+<p>本卷為自編練習用模擬考，非大考中心官方試題。範圍：高中必修英文。</p>
+<hr>
+<h2 class="sec">答案總表</h2>
+<h3 class="sec">第壹部分、選擇題（Q1–46）</h3>
+<pre>1.C  2.D  3.B  4.A  5.C  6.D  7.A  8.B  9.D  10.C
+11.B 12.A 13.C 14.C 15.B 16.B 17.C 18.A 19.B 20.A
+21.A 22.B 23.C 24.D 25.E 26.F 27.G 28.H 29.I 30.J
+31.C 32.A 33.E 34.B
+35.B 36.B 37.B 38.A 39.B 40.B 41.B 42.B 43.B 44.B 45.B 46.C</pre>
+<h3 class="sec">第貳部分、混合題</h3>
+<pre>47. 11:00 a.m.
+48. B
+49. book
+50. canceled</pre>
+<hr>
+<h2 class="sec">簡要解析</h2>
+<h3 class="sec">一、詞彙題</h3>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> <strong>C cause</strong>：塑膠垃圾入海會「造成」嚴重傷害。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> <strong>D stabilize</strong>：種樹以「穩固」土壤、降低山崩風險。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">3.</span> <strong>B clean</strong>：溪流逐漸變「乾淨」，魚群才會回來。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">4.</span> <strong>A disappear</strong>：海平面上升，島國可能「消失」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">5.</span> <strong>C requires</strong>：新法「要求」公司申報廢棄物量。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">6.</span> <strong>D reusable</strong>：改用「可重複使用」的袋子。disposable 是拋棄式，與句意相反。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">7.</span> <strong>A shrank</strong>：乾旱使湖面「縮小」到一半。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">8.</span> <strong>B collecting</strong>：志工「撿拾／收集」海灘垃圾。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">9.</span> <strong>D reduce</strong>：再生能源有助「減少」對煤的依賴。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">10.</span> <strong>C protect</strong>：限制遊客數量以「保護」脆弱棲地。</p>
+</div>
+<h3 class="sec">二、綜合測驗</h3>
+<div class="q">
+<p class="stem"><span class="qn">11.</span> <strong>B protect</strong>：紅樹林根系減緩波浪，並「保護」海岸。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">12.</span> <strong>A supports</strong>：紅樹林「支持／供養」多樣生命。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">13.</span> <strong>C vulnerable</strong>：樹木消失後，海岸更「容易受到」洪水侵害。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">14.</span> <strong>C grow</strong>：幼樹須被保護，直到它們「成長」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">15.</span> <strong>B importance</strong>：了解紅樹林的「重要性」才較願支持保育。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">16.</span> <strong>B release</strong>：建材白天吸熱，夜晚「釋放」熱能。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">17.</span> <strong>C dangerous</strong>：少樹的街區在熱浪中可能變得「危險」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">18.</span> <strong>A reflect</strong>：淺色屋頂有助「反射」陽光。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">19.</span> <strong>B lessen</strong>：這些措施能「減輕」熱浪衝擊。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">20.</span> <strong>A take</strong>：鼓勵步行、較少「進行」開車行程（take fewer car trips）。</p>
+</div>
+<h3 class="sec">三、文意選填</h3>
+<div class="q">
+<p class="stem"><span class="qn">21.</span> <strong>A depend</strong>：許多食物「依賴」授粉服務（depend on）。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">22.</span> <strong>B declined</strong>：近數十年蜂群數量「下降」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">23.</span> <strong>C cause</strong>：棲地消失是另一項「原因」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">24.</span> <strong>D pressure</strong>：疾病與氣候變遷再增加「壓力」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">25.</span> <strong>E rarer</strong>：依賴蜜蜂的野生植物可能變得更「稀少」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">26.</span> <strong>F reduce</strong>：農民可「減少」不必要的農藥使用。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">27.</span> <strong>G survive</strong>：這些行動讓蜜蜂有較好機會「存活」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">28.</span> <strong>H curious</strong>：學童變得更「好奇」、較不害怕。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">29.</span> <strong>I productive</strong>：沒有蜜蜂的地景會較不「豐饒／具生產力」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">30.</span> <strong>J secure</strong>：協助「確保」農場與野生棲地都能延續的未來。</p>
+</div>
+<h3 class="sec">四、篇章結構</h3>
+<div class="q">
+<p class="stem"><span class="qn">31.</span> <strong>C</strong>：下一段寫塑膠只用幾分鐘就被丟棄，問題始於使用方式。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">32.</span> <strong>A</strong>：下一段寫海龜、海鳥誤食塑膠，傷害在海洋中特別明顯。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">33.</span> <strong>E</strong>：下一段寫城市禁塑膠袋或收費，屬政府開始回應。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">34.</span> <strong>B</strong>：下一段寫重複使用、修理容器，強調個人習慣與公共規範同樣重要。</p>
+<p class="stem">未使用選項：<strong>D</strong>（塑膠可熔解再製）與後文「延長使用」的論點不同。</p>
+</div>
+<h3 class="sec">五、閱讀測驗</h3>
+<div class="q">
+<p class="stem"><span class="qn">35.</span> <strong>B</strong>：全文說明濕地功能並主張應予保護。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">36.</span> <strong>B</strong>：大雨時濕地蓄水並緩慢釋出。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">37.</span> <strong>B</strong>：濕土乾燥後，儲存的碳可能進入空氣。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">38.</span> <strong>A</strong>：末段指出恢復濕地比破壞更難。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">39.</span> <strong>B</strong>：文章涵蓋都市空污成因、健康影響與改善方式。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">40.</span> <strong>B</strong>：空污往往看不見，即使晴天也可能存在。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">41.</span> <strong>B</strong>：每日空氣品質報告協助民眾判斷是否適合戶外活動。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">42.</span> <strong>B</strong>：作者主張空氣品質應視為公共責任。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">43.</span> <strong>B</strong>：文章說明水資源用途與謹慎管理的必要。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">44.</span> <strong>B</strong>：大量淡水用於農場與工廠。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">45.</span> <strong>B</strong>：滴灌把水直接送到根部，減少蒸發。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">46.</span> <strong>C</strong>：末段主張應事先規劃，因乾旱期可能更長。</p>
+</div>
+<h3 class="sec">六、混合題</h3>
+<div class="q">
+<p class="stem"><span class="qn">47.</span> 電影場次為 9:00、11:00、2:00；10:30 之後最近一場是 <strong>11:00 a.m.</strong>。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">48.</span> 僅 <strong>B</strong> 符合規定：留下證件即可免費借用望遠鏡。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">49.</span> 原文：large tour buses must <strong>book</strong> in advance。must 之後用原形，不可填 booked。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">50.</span> 原文：The walk is <strong>canceled</strong> if ... lightning is reported。英式拼法 cancelled 亦可接受。</p>
+</div>
+<hr>
+<h2 class="sec">中譯英參考譯文</h2>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> Wetlands can hold water during heavy rain and release it slowly, so they help reduce flooding downstream.</p>
+<p class="stem">（亦可：Wetlands store extra water when it rains heavily and let it out slowly, which helps reduce floods in downstream areas.）</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> If cities plant more trees and reduce the number of cars, air quality may improve.</p>
+<p class="stem">（亦可：Air quality may get better if cities plant more trees and cut down on cars.）</p>
+<p class="stem">評分參考：每題 4 分。達意且文法正確給滿分；時態、主謂一致、用字或拼字錯誤酌扣。</p>
+</div>
+<hr>
+<h2 class="sec">英文作文參考範例</h2>
+<p>Near my home, a small stream runs behind the apartment buildings. A few years ago, the water was clear enough for children to see small fish. Now the banks are often covered with plastic bags, drink cups, and food boxes. After rain, the trash floats downstream and gathers under the bridge. Some neighbors also pour dirty water from washing scooters into the stream. The place that used to feel cool and quiet now looks neglected.</p>
+<p>This problem affects both nature and people. Fish and insects disappear when the water becomes dirty, and the smell can be unpleasant on hot days. Trash can also block the flow of water and make local flooding worse. I think two actions would help. First, the community office could place more covered trash bins near the stream and empty them regularly. Second, residents could join a monthly cleanup and agree not to dump waste into the water. If people treat the stream as a shared space rather than a hidden dump, it can become a healthy part of the neighborhood again.</p>
+<p>（約 160 詞。正式閱卷仍依內容、組織、文法與用字整體評分；未滿 120 詞或未分段宜酌扣。）</p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

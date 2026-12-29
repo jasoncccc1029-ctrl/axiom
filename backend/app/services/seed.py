@@ -14,6 +14,9 @@ def init_db() -> None:
     db = SessionLocal()
     try:
         seed_default_user(db)
+        from app.community.service import seed_community
+
+        seed_community(db)
         _sync_postgres_sequences(db)
     finally:
         db.close()

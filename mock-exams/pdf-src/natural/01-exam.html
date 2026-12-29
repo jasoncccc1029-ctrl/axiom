@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>自然模擬考第1回試題</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.72em 0 0.9em; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85em;
+  height: 1.55em;
+  padding: 0 0.18em;
+  border: 1.15px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1;
+  vertical-align: middle;
+  margin: 0 1px;
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.15em;
+  line-height: 1.15;
+}
+.frac .num {
+  border-bottom: 1px solid #000;
+  padding: 0 0.2em 1px;
+}
+.frac .den { padding: 1px 0.2em 0; }
+.sqrt {
+  display: inline-flex;
+  align-items: flex-start;
+  vertical-align: middle;
+}
+.sqrt .sqrt-in {
+  border-top: 1px solid #000;
+  padding: 0 0.12em;
+}
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考試題（自編練習）</h2>
+  <h3>自然考科</h3>
+  <p class="paper-no">第 1 回　試題</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：110 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    
+<p>選擇題計分方式：</p>
+<ul>
+<li>單選題：每題有 n 個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。</li>
+<li>多選題：每題有 n 個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯 k 個選項者，得該題 (n−2k)/n 的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。</li>
+</ul>
+
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h2 class="sec">第壹部分、選擇題（占 72 分）</h2>
+<div class="hint">說明：第 1 題至第 36 題，含單選題與多選題，每題 2 分。第 1–9 題以地球科學為主，第 10–18 題以物理為主，第 19–27 題以化學為主，第 28–36 題以生物為主。</div>
+<h3 class="sec">一、地球科學（第 1–9 題）</h3>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> （單選）臺灣本島位於哪兩個板塊的交界帶？</p>
+<div class="opts-row"><span class="opt">(A) 太平洋板塊與歐亞板塊</span><span class="opt">(B) 菲律賓海板塊與歐亞板塊</span><span class="opt">(C) 菲律賓海板塊與太平洋板塊</span><span class="opt">(D) 印澳板塊與歐亞板塊</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> （單選）某測站觀測到：氣溫在數小時內明顯下降，氣壓由下降轉為上升，風向由偏南轉為偏北，並出現短時強降雨。此天氣變化最可能對應下列何者？</p>
+<div class="opts-row"><span class="opt">(A) 暖鋒通過</span><span class="opt">(B) 冷鋒通過</span><span class="opt">(C) 滯留鋒長時間籠罩且鋒面靜止不動</span><span class="opt">(D) 太平洋高壓增強、各地持續晴朗</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">3.</span> （多選）關於黑潮，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 黑潮大致沿臺灣東岸由南向北流動</span><span class="opt">(B) 黑潮水溫通常高於同緯度鄰近海水，屬於暖流</span><span class="opt">(C) 黑潮鹽度通常較周圍海水高</span><span class="opt">(D) 黑潮是源自高緯的寒流，主要影響臺灣海峽西側</span><span class="opt">(E) 黑潮可將低緯熱量向北輸送，影響東亞氣候</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">4.</span> （單選）石灰岩在高溫高壓下可轉變為大理岩。大理岩屬於下列哪一類岩石？</p>
+<div class="opts-row"><span class="opt">(A) 沉積岩</span><span class="opt">(B) 火成岩中的侵入岩</span><span class="opt">(C) 火成岩中的噴出岩</span><span class="opt">(D) 變質岩</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">5.</span> （單選）能大量吸收太陽紫外線、使地表生物較不易受紫外線傷害的臭氧，主要分布在大氣的哪一層？</p>
+<div class="opts-row"><span class="opt">(A) 對流層</span><span class="opt">(B) 平流層</span><span class="opt">(C) 中氣層</span><span class="opt">(D) 增溫層</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">6.</span> （多選）關於地震波，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 同一介質中，P 波傳播速率通常大於 S 波</span><span class="opt">(B) S 波無法在液體中傳播</span><span class="opt">(C) 多數淺源地震中，表面波常造成較嚴重的地表破壞</span><span class="opt">(D) P 波只能在固體中傳播，不能通過地核</span><span class="opt">(E) 同一測站 P 波與 S 波到達的時間差，可用來估計震央距離</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">7.</span> （單選）若不考慮地形與氣象等局部因素，臺灣沿海出現大潮（潮差較大）的時機，最可能是下列何者？</p>
+<div class="opts-row"><span class="opt">(A) 農曆初一或十五前後（新月或滿月）</span><span class="opt">(B) 農曆初七或二十二前後（上弦或下弦）</span><span class="opt">(C) 僅在夏至當天</span><span class="opt">(D) 僅在冬至當天</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">8.</span> （單選）某探究活動測量不同高度的氣壓，得到下表（已校正至相同溫度條件下比較）：</p>
+</div>
+<table class="content"><tbody>
+<tr><th>高度（m）</th><th>0</th><th>500</th><th>1000</th><th>1500</th><th>2000</th></tr>
+<tr><td>氣壓（hPa）</td><td>1013</td><td>955</td><td>899</td><td>846</td><td>795</td></tr>
+</tbody></table>
+<p>根據上表，下列推論何者最合理？</p>
+<div class="opts-col"><p>(A) 氣壓隨高度增加而線性上升</p><p>(B) 從 0 m 到 2000 m，氣壓大約每升高 500 m 減少約 50–60 hPa，且高度愈高，同樣升高 500 m 時氣壓減少量略為變小</p><p>(C) 2000 m 處的氣壓約為海平面的一半</p><p>(D) 氣壓只與溫度有關，與高度無關</p></div>
+<div class="q">
+<p class="stem"><span class="qn">9.</span> （多選）關於天氣與氣候，下列敘述哪些正確？</p>
+<div class="opts-col"><p>(A) 天氣描述某地短時間內的大氣狀態，氣候則是長時間天氣的統計特徵</p><p>(B) 「今天午後臺北下雷陣雨」屬於天氣的描述</p><p>(C) 「臺灣冬季北部較濕冷」屬於單日天氣的描述</p><p>(D) 聖嬰現象期間，赤道太平洋中東部海溫常偏高，可影響全球大氣環流</p><p>(E) 氣候資料通常需要多年觀測才能歸納，不能只憑一天的氣溫下結論</p></div>
+</div>
+<h3 class="sec">二、物理（第 10–18 題）</h3>
+<div class="q">
+<p class="stem"><span class="qn">10.</span> （單選）一物體由靜止開始，在光滑水平面上受固定水平合力作用，以 \(2.0\,\mathrm{m/s^2}\) 的加速度運動 5.0 s。此段時間內物體的位移量值為多少？</p>
+<div class="opts-row"><span class="opt">(A) 5.0 m</span><span class="opt">(B) 10 m</span><span class="opt">(C) 25 m</span><span class="opt">(D) 50 m</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">11.</span> （單選）質量 2.0 kg 的木塊在水平面上受水平拉力 10 N。若動摩擦力為 4.0 N，且木塊仍沿拉力方向加速，則木塊加速度量值為多少？</p>
+<div class="opts-row"><span class="opt">(A) \(1.0\,\mathrm{m/s^2}\)</span><span class="opt">(B) \(2.0\,\mathrm{m/s^2}\)</span><span class="opt">(C) \(3.0\,\mathrm{m/s^2}\)</span><span class="opt">(D) \(5.0\,\mathrm{m/s^2}\)</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">12.</span> （多選）關於功與能量，下列敘述哪些正確？（忽略空氣阻力，除非題目另有說明）</p>
+<div class="opts-row"><span class="opt">(A) 力對物體作功，等於力在位移方向的分量與位移量值的乘積</span><span class="opt">(B) 物體動能的變化量等於合力對它所作的功</span><span class="opt">(C) 只要有力作用在物體上，該力一定對物體作正功</span><span class="opt">(D) 將物體等速鉛直上舉時，上舉的力對物體作正功，重力作負功</span><span class="opt">(E) 在只有重力作功的過程中，物體的力學能守恆</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">13.</span> （單選）一週期波的頻率為 5.0 Hz，波長為 0.40 m，則波速為多少？</p>
+<div class="opts-row"><span class="opt">(A) 0.080 m/s</span><span class="opt">(B) 1.25 m/s</span><span class="opt">(C) 2.0 m/s</span><span class="opt">(D) 5.4 m/s</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">14.</span> （單選）兩個電阻分別為 \(6.0\,\Omega\) 與 \(3.0\,\Omega\)，將它們並聯後接在電路中。並聯等效電阻為多少？</p>
+<div class="opts-row"><span class="opt">(A) \(2.0\,\Omega\)</span><span class="opt">(B) \(4.5\,\Omega\)</span><span class="opt">(C) \(9.0\,\Omega\)</span><span class="opt">(D) \(18\,\Omega\)</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">15.</span> （多選）關於光的反射與折射，下列敘述哪些正確？</p>
+<div class="opts-col"><p>(A) 反射定律指出：入射角等於反射角，且入射線、反射線與法線共平面</p><p>(B) 光由空氣斜向射入水中時，折射角小於入射角</p><p>(C) 光由水中斜向射入空氣時，若入射角大於臨界角，可發生全反射</p><p>(D) 光的折射是因為光在不同介質中頻率改變</p><p>(E) 平面鏡成像為正立虛像，像與物大小相同</p></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">16.</span> （單選）某人將質量 10 kg 的箱子，以等速度鉛直向上抬高 2.0 m。取 \(g=10\,\mathrm{m/s^2}\)，則此人對箱子所作的功為多少？</p>
+<div class="opts-row"><span class="opt">(A) 20 J</span><span class="opt">(B) 50 J</span><span class="opt">(C) 100 J</span><span class="opt">(D) 200 J</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">17.</span> （單選）某組學生以彈簧做探究，在彈性限度內懸掛不同砝碼，測得伸長量如下：</p>
+</div>
+<table class="content"><tbody>
+<tr><th>砝碼重量（N）</th><th>0.50</th><th>1.00</th><th>1.50</th><th>2.00</th><th>2.50</th></tr>
+<tr><td>伸長量（cm）</td><td>2.0</td><td>4.0</td><td>6.0</td><td>8.0</td><td>10.0</td></tr>
+</tbody></table>
+<p>若彈簧遵守虎克定律 \(F=kx\)，則此彈簧的力常數 \(k\) 最接近下列何者？</p>
+<div class="opts-row"><span class="opt">(A) 0.25 N/m</span><span class="opt">(B) 2.5 N/m</span><span class="opt">(C) 25 N/m</span><span class="opt">(D) 250 N/m</span></div>
+<div class="q">
+<p class="stem"><span class="qn">18.</span> （多選）關於電流的磁效應與電磁感應的基礎概念，下列敘述哪些正確？</p>
+<div class="opts-col"><p>(A) 載流長直導線周圍會產生磁場</p><p>(B) 通電螺線管內部的磁場，可近似視為均勻且方向沿管軸</p><p>(C) 只要導線附近有磁場，導線中就一定有感應電流</p><p>(D) 通過封閉線圈的磁通量發生變化時，線圈中可產生感應電動勢</p><p>(E) 右手開掌定則或安培右手定則可用來判斷長直導線電流的磁場方向</p></div>
+</div>
+<h3 class="sec">三、化學（第 19–27 題）</h3>
+<div class="q">
+<p class="stem"><span class="qn">19.</span> （單選）氯有兩種穩定同位素 \(^{35}\mathrm{Cl}\) 與 \(^{37}\mathrm{Cl}\)。下列敘述何者正確？</p>
+<div class="opts-row"><span class="opt">(A) 兩者質子數不同，因此化學性質完全不同</span><span class="opt">(B) 兩者中子數不同，但質子數相同，化學性質相近</span><span class="opt">(C) 兩者質量數相同，電子數不同</span><span class="opt">(D) \(^{37}\mathrm{Cl}\) 的原子序為 37</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">20.</span> （單選）反應 \(2\mathrm{H_2}+\mathrm{O_2}\rightarrow 2\mathrm{H_2O}\) 中，若有 4.0 mol \(\mathrm{H_2}\) 與足量 \(\mathrm{O_2}\) 完全反應，可生成多少莫耳的水？</p>
+<div class="opts-row"><span class="opt">(A) 1.0 mol</span><span class="opt">(B) 2.0 mol</span><span class="opt">(C) 4.0 mol</span><span class="opt">(D) 8.0 mol</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">21.</span> （多選）關於化學鍵與物質性質，下列敘述哪些正確？</p>
+<div class="opts-col"><p>(A) 氯化鈉晶體由鈉離子與氯離子以離子鍵結合</p><p>(B) 水分子中，氫與氧以共價鍵結合</p><p>(C) 金屬銅導電是因為銅離子在固體中可自由移動</p><p>(D) 金剛石硬度高，與其網狀共價結構有關</p><p>(E) 乾冰（固態 \(\mathrm{CO_2}\)）昇華時，主要克服的是分子間作用力，而非打斷分子內共價鍵</p></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">22.</span> （單選）在定溫下，某理想氣體體積為 2.0 L、壓力為 1.0 atm。若溫度不變，將體積壓縮為 1.0 L，則壓力變為多少？</p>
+<div class="opts-row"><span class="opt">(A) 0.50 atm</span><span class="opt">(B) 1.0 atm</span><span class="opt">(C) 2.0 atm</span><span class="opt">(D) 4.0 atm</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">23.</span> （單選）25°C 時，0.010 M 鹽酸（假設完全解離）的 pH 值為多少？</p>
+<div class="opts-row"><span class="opt">(A) 1</span><span class="opt">(B) 2</span><span class="opt">(C) 3</span><span class="opt">(D) 12</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">24.</span> （多選）關於氧化還原，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 氧化反應中，物質失去電子，氧化數上升</span><span class="opt">(B) 還原劑本身被氧化</span><span class="opt">(C) \(\mathrm{Zn}+\mathrm{Cu^{2+}}\rightarrow\mathrm{Zn^{2+}}+\mathrm{Cu}\) 中，Zn 是氧化劑</span><span class="opt">(D) 燃燒鎂帶生成氧化鎂，鎂被氧化</span><span class="opt">(E) 同一反應中，氧化與還原必同時發生</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">25.</span> （單選）將 5.85 g 氯化鈉（式量 58.5）溶於水，配成 500 mL 溶液。此溶液的體積莫耳濃度為多少？</p>
+<div class="opts-row"><span class="opt">(A) 0.050 M</span><span class="opt">(B) 0.10 M</span><span class="opt">(C) 0.20 M</span><span class="opt">(D) 0.50 M</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">26.</span> （單選）某探究測量碳酸鈣與稀鹽酸反應產生二氧化碳的情形。相同顆粒大小、相同酸濃度與體積下，只改變溫度，記錄產生 50 mL 氣體所需時間：</p>
+</div>
+<table class="content"><tbody>
+<tr><th>溫度（°C）</th><th>20</th><th>30</th><th>40</th><th>50</th></tr>
+<tr><td>時間（s）</td><td>80</td><td>48</td><td>30</td><td>20</td></tr>
+</tbody></table>
+<p>下列推論何者最合理？</p>
+<div class="opts-row"><span class="opt">(A) 溫度愈高，反應愈慢，因為時間變短代表速率變慢</span><span class="opt">(B) 溫度升高使反應速率加快，因為產生相同體積氣體所需時間變短</span><span class="opt">(C) 此實驗證明反應速率與溫度無關</span><span class="opt">(D) 50°C 時完全不產生氣體</span></div>
+<div class="q">
+<p class="stem"><span class="qn">27.</span> （多選）關於週期表與元素性質的一般趨勢，下列敘述哪些正確？</p>
+<div class="opts-col"><p>(A) 同一週期由左至右，原子半徑大致逐漸減小</p><p>(B) 同一族由上而下，金屬元素的金屬性通常增強</p><p>(C) 鹼金屬都容易失去最外層 1 個電子，形成 \(+1\) 價陽離子</p><p>(D) 稀有氣體最外層電子都已達穩定結構，因此化學性質都完全相同且從不形成任何化合物</p><p>(E) 鹵素原子容易得到 1 個電子，形成 \(-1\) 價陰離子</p></div>
+</div>
+<h3 class="sec">四、生物（第 28–36 題）</h3>
+<div class="q">
+<p class="stem"><span class="qn">28.</span> （單選）真核細胞中，進行有氧呼吸主要階段並產生大量 ATP 的胞器是？</p>
+<div class="opts-row"><span class="opt">(A) 核糖體</span><span class="opt">(B) 高基氏體</span><span class="opt">(C) 粒線體</span><span class="opt">(D) 溶體</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">29.</span> （單選）關於酵素，下列敘述何者正確？</p>
+<div class="opts-col"><p>(A) 酵素都是蛋白質，且一定在高溫下活性最高</p><p>(B) 酵素可降低反應活化能，加快反應速率，本身在反應前後不被消耗</p><p>(C) 酵素不具專一性，任何酵素都能催化所有反應</p><p>(D) pH 改變不會影響酵素活性</p></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">30.</span> （多選）關於光合作用，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 光合作用主要在葉綠體中進行</span><span class="opt">(B) 光反應可產生 ATP 與 NADPH，並釋放氧氣</span><span class="opt">(C) 暗反應（碳反應）完全不需要任何能量，也不需要光反應產物</span><span class="opt">(D) 光合作用的碳源主要來自二氧化碳</span><span class="opt">(E) 光合作用將光能轉換為有機物中的化學能</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">31.</span> （單選）豌豆莖的高度，高莖（T）對矮莖（t）為顯性。若兩株基因型皆為 Tt 的植株雜交，子代出現矮莖的機率為多少？</p>
+<div class="opts-row"><span class="opt">(A) 0</span><span class="opt">(B) \(\dfrac{1}{2}\)</span><span class="opt">(C) \(\dfrac{1}{4}\)</span><span class="opt">(D) \(\dfrac{3}{4}\)</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">32.</span> （單選）在一個穩定的生態系中，能量沿食物鏈流動。下列敘述何者最合理？</p>
+<div class="opts-col"><p>(A) 能量可百分之百由生產者傳遞到最高級消費者</p><p>(B) 營養階層愈高，可利用的能量通常愈少，因此能量金字塔通常呈底寬頂窄</p><p>(C) 分解者不能獲得任何能量</p><p>(D) 能量在生態系中可循環使用，永不散失</p></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">33.</span> （多選）關於細胞分裂，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 有絲分裂產生的子細胞，染色體數目通常與母細胞相同</span><span class="opt">(B) 減數分裂使染色體數目減半，與有性生殖有關</span><span class="opt">(C) 有絲分裂過程中不會進行 DNA 複製</span><span class="opt">(D) 同源染色體分離發生在減數分裂</span><span class="opt">(E) 人體成熟紅血球可不斷進行有絲分裂以補充數量</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">34.</span> （單選）神經衝動在突觸處由一個神經元傳向另一個神經元，最主要依賴下列何者？</p>
+<div class="opts-row"><span class="opt">(A) 電流直接跳過突觸間隙，不需任何化學物質</span><span class="opt">(B) 突觸前神經元釋放神經傳遞物質，作用於突觸後細胞</span><span class="opt">(C) 激素經由血液瞬間完成所有突觸傳遞</span><span class="opt">(D) 抗體辨識突觸後膜上的抗原</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">35.</span> （單選）某班探究綠豆發芽，設置四組，每組 30 粒種子，其餘條件相同，7 日後記錄發芽數：</p>
+</div>
+<table class="content"><tbody>
+<tr><th>組別</th><th>水分</th><th>溫度</th><th>光照</th><th>發芽數</th></tr>
+<tr><td>甲</td><td>充足</td><td>25°C</td><td>有光</td><td>27</td></tr>
+<tr><td>乙</td><td>充足</td><td>25°C</td><td>黑暗</td><td>26</td></tr>
+<tr><td>丙</td><td>乾燥</td><td>25°C</td><td>有光</td><td>1</td></tr>
+<tr><td>丁</td><td>充足</td><td>5°C</td><td>有光</td><td>4</td></tr>
+</tbody></table>
+<p>根據上表，下列結論何者最合理？</p>
+<div class="opts-col"><p>(A) 綠豆發芽一定需要光照</p><p>(B) 水分與適宜溫度是此實驗中影響發芽的重要因子；光照在此條件下對發芽數影響不大</p><p>(C) 低溫可促進發芽</p><p>(D) 乾燥環境最適合種子發芽</p></div>
+<div class="q">
+<p class="stem"><span class="qn">36.</span> （多選）關於人體防禦，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 皮膚與黏膜屬於非專一性防禦的一部分</span><span class="opt">(B) 發炎反應可吸引白血球到達感染部位</span><span class="opt">(C) 疫苗接種的目的之一，是誘發專一性免疫並產生記憶性</span><span class="opt">(D) 抗體由紅血球大量製造並分泌</span><span class="opt">(E) 專一性免疫可針對特定病原的抗原產生反應</span></div>
+</div>
+<hr>
+<h2 class="sec">第貳部分、混合題（占 56 分）</h2>
+<div class="hint">說明：第 37 題至第 56 題，共 6 題組、20 子題。每子題配分標示於題號後。選擇子題作答方式與第壹部分相同；非選擇題請依題意作答。</div>
+<h3 class="sec">第 37–40 題為題組（地球科學：校園氣象探究）</h3>
+<p>某校社團在操場設置簡易氣象箱，連續一日每 3 小時記錄氣溫與相對濕度，並在正午以日照計粗估日照。當日為晴到多雲，午後有短暫對流雲發展。部分資料如下：</p>
+<table class="content"><tbody>
+<tr><th>時刻</th><th>06</th><th>09</th><th>12</th><th>15</th><th>18</th><th>21</th></tr>
+<tr><td>氣溫（°C）</td><td>22.1</td><td>25.4</td><td>29.8</td><td>31.2</td><td>28.0</td><td>25.3</td></tr>
+<tr><td>相對濕度（%）</td><td>88</td><td>76</td><td>62</td><td>58</td><td>70</td><td>82</td></tr>
+</tbody></table>
+<div class="q">
+<p class="stem"><span class="qn">37.</span> （選擇 2 分）若只根據上表，當日最高氣溫最可能出現在哪一時段附近？</p>
+<div class="opts-row"><span class="opt">(A) 06 時</span><span class="opt">(B) 09 時</span><span class="opt">(C) 15 時</span><span class="opt">(D) 21 時</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">38.</span> （選擇 4 分）關於相對濕度與氣溫的關係，下列推論何者最合理？</p>
+<div class="opts-row"><span class="opt">(A) 相對濕度上升一定代表空氣中水氣含量（絕對濕度）必然上升</span><span class="opt">(B) 正午前後氣溫升高時，若水氣含量變化不大，相對濕度常下降</span><span class="opt">(C) 相對濕度與氣溫永遠呈正相關</span><span class="opt">(D) 表中 15 時相對濕度最低，代表當時一定正在下雨</span><span class="opt">(E) 相對濕度達 100% 時，氣溫必為 0°C</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">39.</span> （非選擇 3 分）社團想判斷「午後對流雲發展」是否與地表受熱有關。請寫出一項支持此推論的觀測證據（可引用表中趨勢），並說明理由。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">40.</span> （選擇 2 分）若要比較「百葉箱內氣溫」與「水泥地面上方 10 cm 氣溫」，下列實驗設計何者較合理？</p>
+<div class="opts-row"><span class="opt">(A) 只在正午各測一次，且兩支溫度計廠牌不同也不校正</span><span class="opt">(B) 同一時段、以校正過的溫度計多次測量並記錄天氣狀況</span><span class="opt">(C) 把溫度計直接放在陽光下曝曬後立即讀取，當作百葉箱氣溫</span><span class="opt">(D) 只詢問同學感覺哪裡比較熱，不必測量</span></div>
+</div>
+<h3 class="sec">第 41–43 題為題組（物理：斜面運動探究）</h3>
+<p>學生讓同一台車從斜面頂端由靜止下滑，斜面光滑程度可視為固定。他們用光電門測得車通過斜面底端的速率 \(v\)，並改變斜面高度 \(h\)（斜面長度隨之調整，使車皆由靜止下滑）。忽略空氣阻力。部分數據：</p>
+<table class="content"><tbody>
+<tr><th>斜面高度 \(h\)（m）</th><th>0.20</th><th>0.45</th><th>0.80</th></tr>
+<tr><td>底端速率 \(v\)（m/s）</td><td>2.0</td><td>3.0</td><td>4.0</td></tr>
+</tbody></table>
+<div class="q">
+<p class="stem"><span class="qn">41.</span> （選擇 2 分）若力學能守恆且取底端為重力位能零點，則車在頂端的重力位能轉換為底端動能。質量 \(m\) 的車滿足下列哪一關係？</p>
+<div class="opts-row"><span class="opt">(A) \(mgh=\dfrac{1}{2}mv^2\)</span><span class="opt">(B) \(mgh=mv\)</span><span class="opt">(C) \(mgh=\dfrac{1}{2}mv\)</span><span class="opt">(D) \(gh=v\)</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">42.</span> （非選擇 3 分）取 \(g=10\,\mathrm{m/s^2}\)。請以 \(h=0.80\,\mathrm{m}\) 的數據，計算理論速率，並與實測 4.0 m/s 比較，說明兩者接近的原因。須寫出計算過程。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">43.</span> （選擇 4 分）若改用較粗糙的斜面，其他條件相同，則同一高度下滑到底端的速率會如何？最合理的解釋是？</p>
+<div class="opts-row"><span class="opt">(A) 速率變大，因為摩擦力對車作正功</span><span class="opt">(B) 速率變小，因為摩擦力作負功，部分力學能轉為內能</span><span class="opt">(C) 速率不變，因為重力位能只與高度有關</span><span class="opt">(D) 速率變為零，因為只要有摩擦車就無法下滑</span><span class="opt">(E) 速率變大，因為粗糙斜面使加速度一定變大</span></div>
+</div>
+<h3 class="sec">第 44–47 題為題組（化學：食醋醋酸含量）</h3>
+<p>市售食醋主要酸性成分為醋酸 \(\mathrm{CH_3COOH}\)。學生以 0.100 M \(\mathrm{NaOH}\) 滴定 10.00 mL 食醋樣品（已稀釋並加入酚酞），達滴定終點時用去 \(\mathrm{NaOH}\) 12.50 mL。醋酸與 \(\mathrm{NaOH}\) 以 1：1 反應。</p>
+<div class="q">
+<p class="stem"><span class="qn">44.</span> （選擇 2 分）滴定達終點時，與醋酸反應的 \(\mathrm{NaOH}\) 物質的量為多少？</p>
+<div class="opts-row"><span class="opt">(A) \(1.25\times 10^{-4}\,\mathrm{mol}\)</span><span class="opt">(B) \(1.25\times 10^{-3}\,\mathrm{mol}\)</span><span class="opt">(C) \(1.25\times 10^{-2}\,\mathrm{mol}\)</span><span class="opt">(D) \(0.125\,\mathrm{mol}\)</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">45.</span> （選擇 2 分）此 10.00 mL 食醋樣品中醋酸的物質的量為多少？</p>
+<div class="opts-row"><span class="opt">(A) 與所用 \(\mathrm{NaOH}\) 的物質的量相同</span><span class="opt">(B) 為所用 \(\mathrm{NaOH}\) 物質的量的 2 倍</span><span class="opt">(C) 為所用 \(\mathrm{NaOH}\) 物質的量的一半</span><span class="opt">(D) 無法由滴定結果得知，因為醋酸是弱酸</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">46.</span> （選擇 4 分）下列操作何者會使測得的醋酸濃度偏低？</p>
+<div class="opts-col"><p>(A) 滴定前未用待裝 \(\mathrm{NaOH}\) 溶液潤洗滴定管，管內殘留少量蒸餾水</p><p>(B) 錐形瓶用蒸餾水潤洗後直接裝入食醋樣品（樣品體積仍以移液管準確量取）</p><p>(C) 滴定終點判斷過晚，讀到過量的 \(\mathrm{NaOH}\) 體積</p><p>(D) 移液管量取食醋前，未用食醋樣品潤洗，管內殘留蒸餾水</p><p>(E) 滴定管尖端氣泡在滴定前未排除，滴定後氣泡消失，使讀到的體積偏大</p></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">47.</span> （非選擇 3 分）請計算此 10.00 mL 食醋樣品中醋酸的體積莫耳濃度（單位：M）。須寫出計算過程。</p>
+</div>
+<h3 class="sec">第 48–50 題為題組（生物：葉片與光合作用）</h3>
+<p>學生取同一植株、大小相近的葉片，以打孔器取圓葉片，抽氣使葉片沉入水中，再置於不同光照下，記錄 10 分鐘內重新上浮的葉圓片數目（上浮與光合作用釋放氧氣有關）：</p>
+<table class="content"><tbody>
+<tr><th>光照強度（相對值）</th><th>0</th><th>2</th><th>4</th><th>6</th><th>8</th></tr>
+<tr><td>上浮葉圓片數</td><td>0</td><td>3</td><td>7</td><td>9</td><td>9</td></tr>
+</tbody></table>
+<div class="q">
+<p class="stem"><span class="qn">48.</span> （選擇 2 分）光照強度由 0 增至 6 時，上浮葉圓片數增加。此結果最直接支持下列何者？</p>
+<div class="opts-row"><span class="opt">(A) 在此範圍內，光照增強使光合作用產氧速率上升</span><span class="opt">(B) 葉片在黑暗中光合作用最強</span><span class="opt">(C) 上浮與氣體無關</span><span class="opt">(D) 光照愈強，葉片密度一定愈大</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">49.</span> （選擇 2 分）光照由 6 增至 8 時，上浮數不再增加。最合理的解釋是？</p>
+<div class="opts-row"><span class="opt">(A) 此時葉片已死亡</span><span class="opt">(B) 光合作用可能已受其他因子限制，例如二氧化碳濃度或溫度</span><span class="opt">(C) 光照過強會使氧氣全部溶回水中，所以看不到上浮</span><span class="opt">(D) 實驗記錄錯誤，因為光合速率必與光強永遠成正比</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">50.</span> （非選擇 2 分）請寫出此實驗的一個自變因與一個應變變因。</p>
+</div>
+<h3 class="sec">第 51–53 題為題組（跨科：能源與溫室效應）</h3>
+<p>閱讀短文：</p>
+<p>地表吸收太陽短波輻射後，會放出紅外線。大氣中的水氣、二氧化碳、甲烷等氣體可吸收部分地表紅外線，再向地表與太空放射，使地表平均溫度高於沒有大氣時的情形，此為溫室效應。人類活動使大氣二氧化碳濃度上升，強化溫室效應，與全球暖化有關。太陽能光電板可將部分太陽光能轉換為電能，使用階段幾乎不排放二氧化碳。</p>
+<div class="q">
+<p class="stem"><span class="qn">51.</span> （選擇 4 分）關於溫室效應，下列敘述何者正確？</p>
+<div class="opts-row"><span class="opt">(A) 溫室效應完全是近代工業造成的，自然界原本不存在</span><span class="opt">(B) 二氧化碳可吸收地表放出的部分紅外線，是溫室氣體之一</span><span class="opt">(C) 溫室氣體只吸收可見光，不與紅外線作用</span><span class="opt">(D) 若大氣中完全沒有溫室氣體，地表平均溫度會比現在更高</span><span class="opt">(E) 甲烷不是溫室氣體</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">52.</span> （選擇 2 分）太陽能光電板發電，主要的能量轉換為？</p>
+<div class="opts-row"><span class="opt">(A) 化學能轉成光能</span><span class="opt">(B) 光能轉成電能</span><span class="opt">(C) 核能轉成聲能</span><span class="opt">(D) 電能轉成光能</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">53.</span> （選擇 4 分）若某地區以光電取代部分燃煤發電，就「使用階段」而言，下列何者最合理？</p>
+<div class="opts-row"><span class="opt">(A) 光電使用階段仍會燃燒煤炭，因此二氧化碳排放量不變</span><span class="opt">(B) 光電使用階段幾乎不排放二氧化碳，有助於減少該階段的碳排放</span><span class="opt">(C) 光電板會把大氣中所有二氧化碳立刻吸收殆盡</span><span class="opt">(D) 只要裝設光電板，地球就不會再有溫室效應</span><span class="opt">(E) 燃煤發電不產生二氧化碳，與光電沒有差異</span></div>
+</div>
+<h3 class="sec">第 54–56 題為題組（地球科學與生物：潮間帶調查）</h3>
+<p>某校在臺灣北部岩岸潮間帶進行樣區調查。退潮後，學生在同一垂直海岸的三個潮位帶各設置 3 個 \(50\,\mathrm{cm}\times 50\,\mathrm{cm}\) 樣框，記錄優勢生物：</p>
+<table class="content"><tbody>
+<tr><th>潮位帶</th><th>暴露於空氣中的時間</th><th>常見生物（示例）</th></tr>
+<tr><td>高潮帶</td><td>長</td><td>玉黍螺較多</td></tr>
+<tr><td>中潮帶</td><td>中等</td><td>笠螺、藤壺較多</td></tr>
+<tr><td>低潮帶</td><td>短</td><td>大型藻類較多</td></tr>
+</tbody></table>
+<div class="q">
+<p class="stem"><span class="qn">54.</span> （選擇 2 分）潮間帶生物呈帶狀分布，最主要與下列哪一環境梯度有關？</p>
+<div class="opts-row"><span class="opt">(A) 距海平面高度不同，導致浸水與暴露時間不同</span><span class="opt">(B) 只有土壤 pH 不同，與海水無關</span><span class="opt">(C) 各潮位帶的日照時數在一天內完全相同且無其他差異</span><span class="opt">(D) 潮間帶沒有環境差異，分布純屬隨機</span></div>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">55.</span> （非選擇 3 分）請從「耐旱／耐暴露」或「競爭」的角度，提出一個可解釋「玉黍螺多分布在高潮帶」的合理假說，並寫出一項可進一步驗證的作法。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">56.</span> （選擇 4 分）若調查當日遇到長浪，部分低潮帶樣框無法安全接近，只完成高潮帶與中潮帶。下列處理何者較符合科學探究精神？</p>
+<div class="opts-col"><p>(A) 直接捏造低潮帶數據，使報告看起來完整</p><p>(B) 在報告中說明低潮帶資料缺失的原因，並避免對低潮帶下過度結論</p><p>(C) 把中潮帶數據直接複製成低潮帶數據</p><p>(D) 宣布潮間帶沒有低潮帶生物</p><p>(E) 刪除所有已完成的數據，改寫成純理論文章且不提調查限制</p></div>
+</div>
+<hr>
+<p>（試題結束）</p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

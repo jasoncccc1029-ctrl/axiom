@@ -30,12 +30,11 @@ def utc_today() -> date:
 
 
 def is_guest_account(user: User | None) -> bool:
+    """Guests use synthetic emails; password and Google users have real emails."""
     if user is None:
         return True
     email = (user.email or "").lower()
-    if email.endswith("@axiom.public") or email.endswith("@axiom.local"):
-        return True
-    return not bool(user.password_hash)
+    return email.endswith("@axiom.public") or email.endswith("@axiom.local")
 
 
 def daily_limit_for(user: User | None) -> int:

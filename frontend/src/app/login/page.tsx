@@ -1,14 +1,32 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { FormEvent, useEffect, useState } from "react";
-import { AxiomMark } from "@/components/brand/AxiomMark";
+import { useRouter, useSearchParams } from "next/navigation";
+import { FormEvent, Suspense, useEffect, useState } from "react";
+import { BrandLockup } from "@/components/brand/AxiomMark";
+import { GoogleSignInButton } from "@/components/auth/GoogleSignInButton";
+import { SiteFooter, SiteNav } from "@/components/layout/SiteNav";
 import { useAuth } from "@/lib/auth";
 import { ApiError } from "@/lib/api";
 
-export default function LoginPage() {
+function resolveNext(raw: string | null): string {
+  const next = raw || "";
+  if (!next.startsWith("/") || next.startsWith("//")) return "/home";
+  if (next === "/") return "/home";
+  if (next === "/community" || next === "/community/board" || next === "/community/advice") {
+    return "/tongjie";
+  }
+  if (next.startsWith("/community/books")) return "/tongjie/books";
+  if (next.startsWith("/community/plan")) return "/tongjie/plan";
+  const thread = next.match(/^\/community\/board\/(\d+)/);
+  if (thread) return `/tongjie/p/${thread[1]}`;
+  return next;
+}
+
+function LoginForm() {
   const router = useRouter();
+  const params = useSearchParams();
+  const dest = resolveNext(params.get("next"));
   const { user, loading, login, register } = useAuth();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [name, setName] = useState("");
@@ -16,10 +34,11 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const fromTongjie = dest.startsWith("/tongjie");
 
   useEffect(() => {
-    if (!loading && user) router.replace("/");
-  }, [loading, user, router]);
+    if (!loading && user) router.replace(dest);
+  }, [loading, user, router, dest]);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -31,7 +50,7 @@ export default function LoginPage() {
       } else {
         await login(email.trim(), password);
       }
-      router.replace("/");
+      router.replace(dest);
       router.refresh();
     } catch (err) {
       const msg =
@@ -47,25 +66,30 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-2">
-      <div className="panel p-6 md:p-8">
-        <div className="mb-6 flex items-center gap-3">
-          <AxiomMark size={40} />
-          <div>
-            <div className="font-display text-xl text-ink-950">Axiom</div>
-            <p className="text-sm text-ink-600">
-              {mode === "login"
-                ? "登入後同步進度，並獲得較高每日 AI 額度"
-                : "免費註冊：進度跟著帳號，每日 AI 額度比訪客更多"}
-            </p>
-          </div>
+    <div className="flex min-h-dvh flex-col">
+      <SiteNav compact />
+      <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center px-4 py-12">
+        <div className="glass-float rounded-container p-6 sm:p-8">
+        <div className="mb-8">
+          <BrandLockup />
+          <p className="mt-3 text-[13px] text-ink-500">
+            {fromTongjie
+              ? mode === "login"
+                ? "登入後回到 Axiom community"
+                : "註冊後回到 Axiom community"
+              : mode === "login"
+                ? "登入以同步學習進度"
+                : "建立帳號，保存學習狀態"}
+          </p>
         </div>
 
-        <div className="mb-5 flex rounded-xl border border-ink-100 bg-white/60 p-1 text-sm">
+        <div className="mb-5 grid grid-cols-2 rounded-btn glass-inset p-1 text-[13.5px]">
           <button
             type="button"
-            className={`flex-1 rounded-lg py-2 transition ${
-              mode === "login" ? "bg-ink-950 text-white" : "text-ink-600"
+            className={`rounded-[7px] py-2 transition duration-150 ${
+              mode === "login"
+                ? "bg-white/80 text-ink-950 shadow-soft dark:bg-white/10 dark:text-white"
+                : "text-ink-500 hover:text-ink-800 dark:hover:text-ink-200"
             }`}
             onClick={() => {
               setMode("login");
@@ -76,8 +100,10 @@ export default function LoginPage() {
           </button>
           <button
             type="button"
-            className={`flex-1 rounded-lg py-2 transition ${
-              mode === "register" ? "bg-ink-950 text-white" : "text-ink-600"
+            className={`rounded-[7px] py-2 transition duration-150 ${
+              mode === "register"
+                ? "bg-white/80 text-ink-950 shadow-soft dark:bg-white/10 dark:text-white"
+                : "text-ink-500 hover:text-ink-800 dark:hover:text-ink-200"
             }`}
             onClick={() => {
               setMode("register");
@@ -88,12 +114,25 @@ export default function LoginPage() {
           </button>
         </div>
 
-        <form className="space-y-4" onSubmit={onSubmit}>
+        <GoogleSignInButton
+          onError={(msg) => setError(msg)}
+          onSuccess={() => {
+            router.replace(dest);
+            router.refresh();
+          }}
+        />
+        <div className="my-5 flex items-center gap-3 text-xs text-ink-400">
+          <div className="h-px flex-1 bg-ink-200 dark:bg-white/10" />
+          或使用電子郵件
+          <div className="h-px flex-1 bg-ink-200 dark:bg-white/10" />
+        </div>
+
+        <form className="space-y-3" onSubmit={onSubmit}>
           {mode === "register" ? (
             <label className="block text-sm">
-              <span className="mb-1.5 block text-ink-700">名稱</span>
+              <span className="label-quiet">名稱</span>
               <input
-                className="w-full rounded-xl border border-ink-100 bg-white px-3 py-2.5 outline-none ring-accent/30 focus:ring-2"
+                className="field"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 autoComplete="name"
@@ -105,10 +144,10 @@ export default function LoginPage() {
           ) : null}
 
           <label className="block text-sm">
-            <span className="mb-1.5 block text-ink-700">電子郵件</span>
+            <span className="label-quiet">電子郵件</span>
             <input
               type="email"
-              className="w-full rounded-xl border border-ink-100 bg-white px-3 py-2.5 outline-none ring-accent/30 focus:ring-2"
+              className="field"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
@@ -117,43 +156,45 @@ export default function LoginPage() {
           </label>
 
           <label className="block text-sm">
-            <span className="mb-1.5 block text-ink-700">密碼</span>
+            <span className="label-quiet">密碼</span>
             <input
               type="password"
-              className="w-full rounded-xl border border-ink-100 bg-white px-3 py-2.5 outline-none ring-accent/30 focus:ring-2"
+              className="field"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete={mode === "login" ? "current-password" : "new-password"}
               required
               minLength={mode === "register" ? 8 : 1}
             />
-            {mode === "register" ? (
-              <span className="mt-1 block text-xs text-ink-500">至少 8 個字元</span>
-            ) : null}
           </label>
 
           {error ? (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+            <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/50 dark:text-red-200">
               {error}
             </div>
           ) : null}
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-xl bg-ink-950 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-ink-800 disabled:opacity-60"
-          >
+          <button type="submit" disabled={submitting} className="btn-primary mt-1 h-11 w-full">
             {submitting ? "處理中…" : mode === "login" ? "登入" : "建立帳號"}
           </button>
         </form>
 
-        <p className="mt-5 text-center text-xs text-ink-500">
-          也可先以訪客使用，不必登入。{" "}
-          <Link href="/" className="text-accent underline-offset-2 hover:underline">
-            返回總覽
+        <div className="mt-8 flex flex-col items-center gap-2 text-center text-[13px] text-ink-500">
+          <Link href={fromTongjie ? dest : "/home"} className="hover:text-ink-800 dark:hover:text-ink-200">
+            {fromTongjie ? "先不登入，回 Axiom community" : "以訪客繼續"}
           </Link>
-        </p>
+        </div>
+        </div>
       </div>
+      <SiteFooter />
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense>
+      <LoginForm />
+    </Suspense>
   );
 }

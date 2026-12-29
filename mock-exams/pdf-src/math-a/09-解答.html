@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>數學A模擬考第9回答案</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考參考答案（自編練習）</h2>
+  <h3>數學A考科</h3>
+  <p class="paper-no">第 9 回　參考答案</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：100 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    <p>本冊提供選擇題答案、非選擇題參考答案與評分說明，供練習後核對。考試時請勿翻閱。</p>
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">學測數學A模擬考 第09回　解答</h1>
+<p>本卷為自編練習用模擬考，非大考中心官方試題。範圍：10年級必修數學、11年級必修數學A類。</p>
+<hr>
+<h2 class="sec">答案總表</h2>
+<table class="content"><tbody>
+<tr><th>題號</th><th>答案</th><th>題號</th><th>答案</th></tr>
+<tr><td>1</td><td>(1)</td><td>11</td><td>(1)(2)(4)(5)</td></tr>
+<tr><td>2</td><td>(3)</td><td>12</td><td>(1)(2)(3)(4)</td></tr>
+<tr><td>3</td><td>(2)</td><td>13</td><td>1/2</td></tr>
+<tr><td>4</td><td>(4)</td><td>14</td><td>12/19</td></tr>
+<tr><td>5</td><td>(2)</td><td>15</td><td>7/2</td></tr>
+<tr><td>6</td><td>(3)</td><td>16</td><td>8/3</td></tr>
+<tr><td>7</td><td>(2)(3)(4)(5)</td><td>17</td><td>119/169</td></tr>
+<tr><td>8</td><td>(1)(2)(4)(5)</td><td>18</td><td>(2)</td></tr>
+<tr><td>9</td><td>(2)(3)(4)(5)</td><td>19</td><td>9/58</td></tr>
+<tr><td>10</td><td>(1)(2)(4)(5)</td><td>20</td><td>81/130</td></tr>
+</tbody></table>
+<p>多選題計分：全對 5 分；錯 1 個選項 3 分；錯 2 個選項 1 分；錯 3 個以上 0 分。</p>
+<hr>
+<h2 class="sec">第壹部分　詳解</h2>
+<h3 class="sec">一、單選題</h3>
+<p><strong>第 1 題　答案：(1)</strong></p>
+<p>總取法 C(8, 2) = 28。</p>
+<p>兩紅：C(5, 2) = 10；兩藍：C(3, 2) = 3。</p>
+<p>同色機率 = (10 + 3)/28 = 13/28。</p>
+<p><strong>第 2 題　答案：(3)</strong></p>
+<p>等差中項：2x = 3 + 15 = 18，x = 9。</p>
+<p><strong>第 3 題　答案：(2)</strong></p>
+<p>θ 為銳角，tan θ = 2，可視為對邊 2、鄰邊 1、斜邊 √5。</p>
+<p>sin θ = 2/√5 = 2√5/5。</p>
+<p><strong>第 4 題　答案：(4)</strong></p>
+<p>f(x) = (x − 1)(x − 2)(x − 3)，故 f(4) = 3·2·1 = 6。</p>
+<p>直接代入：64 − 6·16 + 11·4 − 6 = 64 − 96 + 44 − 6 = 6。</p>
+<p><strong>第 5 題　答案：(2)</strong></p>
+<p>平面 ABC 截距式：x/1 + y/2 + z/3 = 1，兩邊乘 6 得 6x + 3y + 2z = 6，即 6x + 3y + 2z − 6 = 0。</p>
+<p>原點距離 = 6 / √(36 + 9 + 4) = 6/7。</p>
+<p><strong>第 6 題　答案：(3)</strong></p>
+<p>真數 3x − 1 &gt; 0，且 3x − 1 = 2³ = 8，故 3x = 9，x = 3。</p>
+<p>此時 3·3 − 1 = 8 &gt; 0，成立。</p>
+<hr>
+<h3 class="sec">二、多選題</h3>
+<p><strong>第 7 題　答案：(2)(3)(4)(5)</strong></p>
+<p>P(男且眼鏡) = 0.6 × 0.2 = 0.12，(2) 正確。</p>
+<p>P(女且眼鏡) = 0.4 × 0.3 = 0.12。</p>
+<p>P(眼鏡) = 0.12 + 0.12 = 0.24，不是 0.25，(1) 錯誤。</p>
+<p>P(男|眼鏡) = 0.12/0.24 = 1/2，(3) 正確。</p>
+<p>P(眼鏡|男) = 0.2，(4) 正確。</p>
+<p>戴眼鏡者中女生比例 = 0.12/0.24 = 1/2，(5) 正確。</p>
+<p><strong>第 8 題　答案：(1)(2)(4)(5)</strong></p>
+<div class="opts-row"><span class="opt">(1) 5! = 120，正確。</span><span class="opt">(2) 甲乙綁在一起視為一人，4! · 2 = 48，正確。</span><span class="opt">(3) 不相鄰 = 120 − 48 = 72。選項寫 60，錯誤。</span><span class="opt">(4) 甲在乙左或乙在甲左各半，120/2 = 60，正確。</span><span class="opt">(5) 甲固定最左，其餘 4! = 24，正確。</span></div>
+<p><strong>第 9 題　答案：(2)(3)(4)(5)</strong></p>
+<p>f(x) = √2 sin(x + π/4)，最大值 √2、最小值 −√2，(1) 寫最大值為 2，錯誤；(2) 正確。</p>
+<p>最小正週期 2π，(3) 正確。</p>
+<p>f(π/4) = √2/2 + √2/2 = √2，為最大值，(4) 正確。</p>
+<p>f(0) = 0 + 1 = 1，(5) 正確。</p>
+<p><strong>第 10 題　答案：(1)(2)(4)(5)</strong></p>
+<p>法向量 (2, −1, 2)，(1) 正確。</p>
+<p>A 代入：2 − 1 + 4 = 5 ≠ 9，A 不在平面上，(3) 錯誤。</p>
+<p>距離 = |5 − 9| / √(4 + 1 + 4) = 4/3，(2) 正確。</p>
+<p>x = y = 0 時 2z = 9，z = 9/2，(4) 正確。</p>
+<p>過 A 且法向量相同的平面：2x − y + 2z = 5，(5) 正確。</p>
+<p><strong>第 11 題　答案：(1)(2)(4)(5)</strong></p>
+<div class="opts-col"><p>(1) 條件機率定義，正確。</p><p>(2) 獨立時 P(A ∩ B) = P(A)P(B)，故 P(A|B) = P(A)，正確。</p><p>(3) 一般 P(A|B) ≠ P(B|A)，除非 P(A) = P(B)，錯誤。</p><p>(4) 乘法公式，正確。</p><p>(5) 互斥則 A ∩ B 為空事件，P(A ∩ B) = 0，故 P(A|B) = 0，正確。</p></div>
+<p><strong>第 12 題　答案：(1)(2)(3)(4)</strong></p>
+<p>平均數 (4 + 6 + 6 + 8 + 11)/5 = 35/5 = 7，(1) 正確。</p>
+<p>排序後中位數 6，眾數 6，全距 11 − 4 = 7，(2)(3)(4) 正確。</p>
+<p>每筆乘 2 再加 1，平均數變 2·7 + 1 = 15，不是 14，(5) 錯誤。</p>
+<hr>
+<h3 class="sec">三、選填題</h3>
+<p><strong>第 13 題　答案：1/2</strong></p>
+<p>P(A|B) = P(A ∩ B) / P(B) = (1/6) / (1/3) = 1/2。</p>
+<p><strong>第 14 題　答案：12/19</strong></p>
+<p>P(不良) = 0.7 × 0.01 + 0.3 × 0.04 = 0.007 + 0.012 = 0.019。</p>
+<p>P(乙|不良) = 0.012 / 0.019 = 12/19。</p>
+<p><strong>第 15 題　答案：7/2</strong></p>
+<p>E(X) = (1 + 2 + 3 + 4 + 5 + 6)/6 = 21/6 = 7/2。</p>
+<p><strong>第 16 題　答案：8/3</strong></p>
+<p>平面 x + 2y + 2z − 1 = 0，距離 = |1 + 4 + 4 − 1| / √(1 + 4 + 4) = 8/3。</p>
+<p><strong>第 17 題　答案：119/169</strong></p>
+<p>θ 為銳角且 sin θ = 5/13，故 cos θ = 12/13。</p>
+<p>cos 2θ = 2 cos²θ − 1 = 2·(144/169) − 1 = 288/169 − 169/169 = 119/169。</p>
+<p>（或用 cos 2θ = 1 − 2 sin²θ = 1 − 2·(25/169) = 1 − 50/169 = 119/169。）</p>
+<hr>
+<h2 class="sec">第貳部分　詳解</h2>
+<p>記 D 為「患病」，+ 為「檢驗陽性」。</p>
+<p>P(D) = 2/100 = 1/50，P(+|D) = 9/10，P(+|Dᶜ) = 1/10。</p>
+<p><strong>第 18 題　答案：(2)</strong></p>
+<p>P(+) = P(D)P(+|D) + P(Dᶜ)P(+|Dᶜ)</p>
+<p>= (1/50)(9/10) + (49/50)(1/10)</p>
+<p>= 9/500 + 49/500</p>
+<p>= 58/500</p>
+<p>= 29/250。</p>
+<p><strong>第 19 題　答案：9/58</strong></p>
+<p>P(D|+) = P(D)P(+|D) / P(+) = (9/500) / (58/500) = 9/58。</p>
+<p><strong>評分說明（4 分）：</strong></p>
+<ul>
+<li>正確寫出全機率公式並求出 P(+) = 29/250（或 58/500），給 2 分。</li>
+<li>正確寫出貝氏公式並化簡得 9/58，給 2 分。</li>
+<li>僅有答案無過程，至多 1 分。</li>
+</ul>
+<p><strong>第 20 題　答案：81/130</strong></p>
+<p>在患病條件下，兩次皆陽性：P(++|D) = (9/10)² = 81/100。</p>
+<p>在未患病條件下：P(++|Dᶜ) = (1/10)² = 1/100。</p>
+<p>P(++) = (1/50)(81/100) + (49/50)(1/100)</p>
+<p>= 81/5000 + 49/5000</p>
+<p>= 130/5000</p>
+<p>= 13/500。</p>
+<p>P(D|++) = (81/5000) / (130/5000) = 81/130。</p>
+<p><strong>評分說明（8 分）：</strong></p>
+<ul>
+<li>正確使用條件獨立，寫出 P(++|D) = 81/100、P(++|Dᶜ) = 1/100，給 2 分。</li>
+<li>正確求出 P(++) = 13/500（或 130/5000），給 3 分。</li>
+<li>正確寫出貝氏公式並化簡得 81/130，給 3 分。</li>
+<li>分數未化至最簡，扣 1 分。</li>
+<li>僅有答案無過程，至多 2 分。</li>
+</ul>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

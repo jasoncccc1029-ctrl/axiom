@@ -29,7 +29,7 @@ export function TeachingModeSelector({
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value as TeachingMode)}
-        className="h-[42px] max-w-[7.5rem] truncate rounded-xl border-0 bg-ink-50 px-2.5 text-xs text-ink-700 outline-none ring-accent-400/30 focus:ring-2 disabled:opacity-50 sm:max-w-[9rem]"
+        className="h-8 max-w-[7.5rem] truncate rounded-btn border-0 bg-ink-50 px-2 text-xs text-ink-700 outline-none ring-accent-400/30 focus:ring-2 disabled:opacity-50 dark:bg-white/[0.05] dark:text-ink-200 sm:max-w-[9rem]"
       >
         {MODES.map((mode) => (
           <option key={mode.value} value={mode.value}>

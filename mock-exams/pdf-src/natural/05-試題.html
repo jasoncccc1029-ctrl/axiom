@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>自然模擬考第5回試題</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.calc-space { display: block; width: 100%; }
+body.exam.math .q { margin: 0.45em 0 0.15em; }
+body.exam.math .calc-space.single { height: 22mm; }
+body.exam.math .calc-space.multi { height: 30mm; }
+body.exam.math .calc-space.fill { height: 18mm; }
+body.exam.math .calc-space.mixed { height: 10mm; }
+body.exam.math .formula-line { margin: 0.55em 0; line-height: 1.75; }
+body.exam.math .q.qn-5,
+body.exam.math .q.qn-9,
+body.exam.math .q.qn-11,
+body.exam.math .q.qn-17,
+body.exam.math h2.fillsec,
+body.exam.math h3.fillsec { page-break-before: always; }
+body.exam.natural .q { margin: 0.45em 0 0.15em; }
+body.exam.natural .calc-space { height: 18mm; }
+h1.formula, h2.formula, h3.formula { page-break-before: always; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body class="exam natural">
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考試題（自編練習）</h2>
+  <h3>自然考科</h3>
+  <p class="paper-no">第 5 回　試題</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：110 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    
+<p>選擇題計分方式：</p>
+<ul>
+<li>單選題：每題有 n 個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。</li>
+<li>多選題：每題有 n 個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯 k 個選項者，得該題 (n−2k)/n 的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。</li>
+</ul>
+
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h2 class="sec">第壹部分、選擇題（占 72 分）</h2>
+<div class="hint">說明：第 1 題至第 36 題，含單選題與多選題，每題 2 分。第 1–9 題以地球科學為主，第 10–18 題以物理為主，第 19–27 題以化學為主，第 28–36 題以生物為主。</div>
+<h3 class="sec">一、地球科學（第 1–9 題）</h3>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> （單選）地球磁場能偏轉太陽風中的帶電粒子。下列何者與地球磁場及高層大氣交互作用較有直接關係？</p>
+<div class="opts-row"><span class="opt">(A) 極光</span><span class="opt">(B) 潮汐的每日兩次漲落（主因是引潮力）</span><span class="opt">(C) 河流曲流的形成</span><span class="opt">(D) 石灰岩洞中的鐘乳石成長</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> （單選）下列哪一項是再生能源？</p>
+<div class="opts-row"><span class="opt">(A) 煤</span><span class="opt">(B) 石油</span><span class="opt">(C) 天然氣</span><span class="opt">(D) 風力</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> （多選）關於海洋分層與海水運動，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 表層海水受風、日照與降水影響較大</span><span class="opt">(B) 深層海水溫度通常較表層低</span><span class="opt">(C) 溫鹽環流與海水密度差異有關</span><span class="opt">(D) 海洋完全靜止，沒有垂直或水平流動</span><span class="opt">(E) 湧升流可把深層營養鹽帶到表層，有利漁場形成</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-4">
+<p class="stem"><span class="qn">4.</span> （單選）下列哪一種災害與豪雨引發的斜坡破壞最直接相關？</p>
+<div class="opts-row"><span class="opt">(A) 土石流或山崩</span><span class="opt">(B) 日偏食</span><span class="opt">(C) 極光</span><span class="opt">(D) 月相變化</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-5">
+<p class="stem"><span class="qn">5.</span> （單選）哈伯發現遙遠星系光譜有紅移，這項觀測主要支持下列哪一概念？</p>
+<div class="opts-row"><span class="opt">(A) 宇宙正在膨脹</span><span class="opt">(B) 地球是宇宙唯一不動的中心且星系都靜止</span><span class="opt">(C) 所有星系都在向地球靠近且光譜藍移</span><span class="opt">(D) 恆星不會發光</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-6">
+<p class="stem"><span class="qn">6.</span> （多選）關於臺灣的地質與地形，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 臺灣島的形成與板塊擠壓抬升有關</span><span class="opt">(B) 中央山脈為島上主要分水嶺</span><span class="opt">(C) 東部多變質岩，與造山作用有關</span><span class="opt">(D) 臺灣完全沒有地震，因為地殼已完全穩定</span><span class="opt">(E) 西部平原多由河流沖積物堆積而成</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-7">
+<p class="stem"><span class="qn">7.</span> （單選）溫帶氣旋與鋒面常伴隨雲雨。暖鋒過境後，氣溫通常如何變化？</p>
+<div class="opts-row"><span class="opt">(A) 明顯下降</span><span class="opt">(B) 明顯上升</span><span class="opt">(C) 一定降到 0°C 以下</span><span class="opt">(D) 與鋒面無關且永遠不變</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-8">
+<p class="stem"><span class="qn">8.</span> （單選）某校觀測同一顆亮星在不同時刻的仰角：</p>
+<div class="calc-space natural"></div>
+</div>
+<table class="content"><tbody>
+<tr><th>時刻</th><th>20:00</th><th>21:00</th><th>22:00</th><th>23:00</th></tr>
+<tr><td>仰角</td><td>35°</td><td>42°</td><td>48°</td><td>41°</td></tr>
+</tbody></table>
+<p>下列推論何者最合理？</p>
+<div class="opts-row"><span class="opt">(A) 該星仰角先升後降，可能正在通過中天附近</span><span class="opt">(B) 恆星仰角整夜固定不變</span><span class="opt">(C) 23:00 仰角下降代表地球停止自轉</span><span class="opt">(D) 仰角變化與地球自轉無關</span></div>
+<div class="q qn-9">
+<p class="stem"><span class="qn">9.</span> （多選）關於地球系統的交互作用，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 火山噴發可把氣體與微粒送入大氣</span><span class="opt">(B) 植物光合作用連結生物圈與大氣圈的碳循環</span><span class="opt">(C) 海洋可儲存大量熱量，影響氣候</span><span class="opt">(D) 地球各圈層彼此孤立，完全沒有物質或能量交換</span><span class="opt">(E) 人類活動可改變大氣組成與土地利用，進而影響其他圈層</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h3 class="sec">二、物理（第 10–18 題）</h3>
+<div class="q qn-10">
+<p class="stem"><span class="qn">10.</span> （單選）一車以 20 m/s 行駛，煞車後以固定加速度減速，經 4.0 s 停止。加速度量值為多少？</p>
+<div class="opts-row"><span class="opt">(A) \(2.0\,\mathrm{m/s^2}\)</span><span class="opt">(B) \(4.0\,\mathrm{m/s^2}\)</span><span class="opt">(C) \(5.0\,\mathrm{m/s^2}\)</span><span class="opt">(D) \(8.0\,\mathrm{m/s^2}\)</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-11">
+<p class="stem"><span class="qn">11.</span> （單選）將物體以 6.0 m/s 鉛直上拋（忽略空氣阻力），取 \(g=10\,\mathrm{m/s^2}\)，到達最高點所需時間為多少？</p>
+<div class="opts-row"><span class="opt">(A) 0.30 s</span><span class="opt">(B) 0.60 s</span><span class="opt">(C) 1.2 s</span><span class="opt">(D) 6.0 s</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-12">
+<p class="stem"><span class="qn">12.</span> （多選）關於波動，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 波可傳遞能量，介質質點不一定隨波前進到遠方</span><span class="opt">(B) 波速、頻率與波長滿足 \(v=f\lambda\)</span><span class="opt">(C) 兩波相遇後仍可各自保持原波形繼續前進（疊加原理適用時）</span><span class="opt">(D) 頻率由介質決定，與波源無關</span><span class="opt">(E) 繩波是一種常見的橫波</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-13">
+<p class="stem"><span class="qn">13.</span> （單選）一物體質量 3.0 kg，在水平面上受 12 N 水平合力。加速度為多少？</p>
+<div class="opts-row"><span class="opt">(A) \(0.25\,\mathrm{m/s^2}\)</span><span class="opt">(B) \(4.0\,\mathrm{m/s^2}\)</span><span class="opt">(C) \(9.0\,\mathrm{m/s^2}\)</span><span class="opt">(D) \(36\,\mathrm{m/s^2}\)</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-14">
+<p class="stem"><span class="qn">14.</span> （單選）光電效應顯示光具有粒子性。愛因斯坦提出光子能量與何者成正比？</p>
+<div class="opts-row"><span class="opt">(A) 光的強度，與頻率無關</span><span class="opt">(B) 光的頻率</span><span class="opt">(C) 金屬板的面積</span><span class="opt">(D) 照射時間的平方</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-15">
+<p class="stem"><span class="qn">15.</span> （多選）關於近代物理的必修基礎概念，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 原子核由質子與中子組成</span><span class="opt">(B) 原子光譜具有特定譜線，與電子能階躍遷有關</span><span class="opt">(C) 放射性衰變是原子核自發變化的過程</span><span class="opt">(D) 所有原子核都絕對穩定，永遠不會衰變</span><span class="opt">(E) 質能可以互相轉換，核反應中可釋放巨大能量</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-16">
+<p class="stem"><span class="qn">16.</span> （單選）兩燈泡額定電壓相同，甲標示 20 W、乙標示 40 W。正常發光時，何者電流較大？</p>
+<div class="opts-row"><span class="opt">(A) 甲較大</span><span class="opt">(B) 乙較大</span><span class="opt">(C) 兩者相同</span><span class="opt">(D) 無法比較，因為功率與電流無關</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-17">
+<p class="stem"><span class="qn">17.</span> （單選）學生以光電計測量同一光源在不同距離的照度：</p>
+<div class="calc-space natural"></div>
+</div>
+<table class="content"><tbody>
+<tr><th>距離（m）</th><th>0.50</th><th>1.00</th><th>1.50</th><th>2.00</th></tr>
+<tr><td>照度（相對值）</td><td>400</td><td>100</td><td>44</td><td>25</td></tr>
+</tbody></table>
+<p>下列推論何者最合理？</p>
+<div class="opts-row"><span class="opt">(A) 距離變為 2 倍時，照度約變為原來的 1/4，接近平方反比關係</span><span class="opt">(B) 照度與距離成正比</span><span class="opt">(C) 距離愈遠照度愈大</span><span class="opt">(D) 照度完全不變</span></div>
+<div class="q qn-18">
+<p class="stem"><span class="qn">18.</span> （多選）關於靜電力與庫侖定律的基礎概念，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 兩點電荷間作用力大小與距離平方成反比</span><span class="opt">(B) 兩點電荷間作用力大小與兩電荷量乘積成正比</span><span class="opt">(C) 同號電荷相斥，異號電荷相吸</span><span class="opt">(D) 距離加倍時，作用力變為原來的 2 倍</span><span class="opt">(E) 庫侖力是向量，方向沿兩電荷連線</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h3 class="sec">三、化學（第 19–27 題）</h3>
+<div class="q qn-19">
+<p class="stem"><span class="qn">19.</span> （單選）下列哪一種鍵結使金屬具有延展性與導電性？</p>
+<div class="opts-row"><span class="opt">(A) 金屬鍵與自由電子</span><span class="opt">(B) 只有氫鍵，且金屬中沒有電子</span><span class="opt">(C) 金屬原子間完全沒有作用力</span><span class="opt">(D) 離子鍵，且金屬由陰陽離子交替排列成氯化鈉結構</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-20">
+<p class="stem"><span class="qn">20.</span> （單選）在 \(2\mathrm{KClO_3}\rightarrow 2\mathrm{KCl}+3\mathrm{O_2}\) 中，若生成 3.0 mol \(\mathrm{O_2}\)，至少需要分解多少莫耳 \(\mathrm{KClO_3}\)？</p>
+<div class="opts-row"><span class="opt">(A) 1.0 mol</span><span class="opt">(B) 2.0 mol</span><span class="opt">(C) 3.0 mol</span><span class="opt">(D) 6.0 mol</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-21">
+<p class="stem"><span class="qn">21.</span> （多選）關於氣體定律，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 定溫下，定量理想氣體的壓力與體積成反比</span><span class="opt">(B) 定壓下，定量理想氣體的體積與絕對溫度成正比</span><span class="opt">(C) 絕對溫度單位為 K，0°C 約等於 273 K</span><span class="opt">(D) 氣體體積與溫度無關，無論是否定壓</span><span class="opt">(E) 理想氣體方程式可寫成 \(PV=nRT\)</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-22">
+<p class="stem"><span class="qn">22.</span> （單選）下列何者是還原劑？</p>
+<p class="stem">（反應：\(\mathrm{Zn}+\mathrm{Cu^{2+}}\rightarrow\mathrm{Zn^{2+}}+\mathrm{Cu}\)）</p>
+<div class="opts-row"><span class="opt">(A) \(\mathrm{Zn}\)</span><span class="opt">(B) \(\mathrm{Cu^{2+}}\)</span><span class="opt">(C) \(\mathrm{Zn^{2+}}\)</span><span class="opt">(D) \(\mathrm{Cu}\)</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-23">
+<p class="stem"><span class="qn">23.</span> （單選）25°C 時，pH = 4 的水溶液，其 \([\mathrm{H^+}]\) 為多少？</p>
+<div class="opts-row"><span class="opt">(A) \(1.0\times 10^{-4}\,\mathrm{M}\)</span><span class="opt">(B) \(1.0\times 10^{-7}\,\mathrm{M}\)</span><span class="opt">(C) \(4.0\,\mathrm{M}\)</span><span class="opt">(D) \(1.0\times 10^{4}\,\mathrm{M}\)</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-24">
+<p class="stem"><span class="qn">24.</span> （多選）關於反應平衡的移動（勒沙特列原理基礎），下列敘述哪些正確？</p>
+<p class="stem">（以 \(\mathrm{N_2}+3\mathrm{H_2}\rightleftharpoons 2\mathrm{NH_3}\) 放熱反應為例）</p>
+<div class="opts-row"><span class="opt">(A) 增加 \(\mathrm{N_2}\) 濃度，平衡向生成 \(\mathrm{NH_3}\) 的方向移動</span><span class="opt">(B) 升高溫度，平衡向吸熱方向移動，對此反應即向左</span><span class="opt">(C) 催化劑可加快達平衡，但不改變平衡常數</span><span class="opt">(D) 達平衡後再加入催化劑，產物濃度一定變為無限大</span><span class="opt">(E) 減少 \(\mathrm{NH_3}\) 濃度，平衡向生成 \(\mathrm{NH_3}\) 的方向移動</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-25">
+<p class="stem"><span class="qn">25.</span> （單選）某有機物分子式為 \(\mathrm{C_2H_6O}\)，可與鈉反應產生氫氣，且可被氧化成乙酸。此有機物最可能是？</p>
+<div class="opts-row"><span class="opt">(A) 乙醇</span><span class="opt">(B) 乙烷</span><span class="opt">(C) 乙烯</span><span class="opt">(D) 甲烷</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-26">
+<p class="stem"><span class="qn">26.</span> （單選）探究酸鹼指示劑：某指示劑在 pH &lt; 3 呈紅色，pH &gt; 5 呈黃色。將它滴入某溶液呈黃色，則該溶液 pH 最可能？</p>
+<div class="opts-row"><span class="opt">(A) 大於 5</span><span class="opt">(B) 一定等於 1</span><span class="opt">(C) 一定小於 3</span><span class="opt">(D) 無法判斷且指示劑顏色與 pH 無關</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-27">
+<p class="stem"><span class="qn">27.</span> （多選）關於氧化還原滴定與生活應用的基礎概念，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 鐵生鏽是鐵被氧化的過程</span><span class="opt">(B) 抗氧化劑可減緩食物氧化變質</span><span class="opt">(C) 電池放電時發生氧化還原反應，化學能轉換為電能</span><span class="opt">(D) 氧化與還原可以各自單獨發生，不必同時進行</span><span class="opt">(E) 光合作用與呼吸作用也涉及電子轉移與氧化還原</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h3 class="sec">四、生物（第 28–36 題）</h3>
+<div class="q qn-28">
+<p class="stem"><span class="qn">28.</span> （單選）有絲分裂的主要意義是？</p>
+<div class="opts-row"><span class="opt">(A) 產生染色體數目減半的配子</span><span class="opt">(B) 使子細胞遺傳物質與母細胞大致相同，利於生長與修補</span><span class="opt">(C) 只發生在細菌，真核生物從不進行</span><span class="opt">(D) 把 DNA 全部分解掉</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-29">
+<p class="stem"><span class="qn">29.</span> （單選）人體消化後的葡萄糖主要在何處被吸收進入血液？</p>
+<div class="opts-row"><span class="opt">(A) 口腔</span><span class="opt">(B) 食道</span><span class="opt">(C) 小腸</span><span class="opt">(D) 大腸</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-30">
+<p class="stem"><span class="qn">30.</span> （多選）關於神經系統，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 中樞神經包括腦與脊髓</span><span class="opt">(B) 反射作用可不經大腦意識判斷而迅速完成</span><span class="opt">(C) 神經元可傳導電訊號</span><span class="opt">(D) 所有神經傳導都必須經過骨骼肌才能完成</span><span class="opt">(E) 感官接受器可將刺激轉換為神經訊息</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-31">
+<p class="stem"><span class="qn">31.</span> （單選）豌豆兩性狀獨立遺傳，基因型 AaBb 的個體自交，子代出現 aabb 的機率為多少？</p>
+<div class="opts-row"><span class="opt">(A) \(\dfrac{1}{16}\)</span><span class="opt">(B) \(\dfrac{1}{8}\)</span><span class="opt">(C) \(\dfrac{1}{4}\)</span><span class="opt">(D) \(\dfrac{9}{16}\)</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-32">
+<p class="stem"><span class="qn">32.</span> （單選）下列何者最能說明「初級消長」？</p>
+<div class="opts-row"><span class="opt">(A) 熔岩冷卻後的裸岩上，逐漸出現地衣、苔蘚到草本與木本植物</span><span class="opt">(B) 火災後森林土壤仍在，草本迅速重新長出</span><span class="opt">(C) 一隻動物從幼體長成成體</span><span class="opt">(D) 細胞進行有絲分裂</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-33">
+<p class="stem"><span class="qn">33.</span> （多選）關於生殖與遺傳，下列敘述哪些正確？</p>
+<div class="opts-col"><p>(A) 無性生殖產生的子代遺傳組成通常與親代相近</p><p>(B) 有性生殖可經由減數分裂與受精增加變異</p><p>(C) 突變若發生在生殖細胞，可能遺傳給後代</p><p>(D) 後天鍛鍊出的肌肉量會直接改寫生殖細胞中所有基因，並依拉馬克方式必然遺傳</p><p>(E) DNA 序列改變可能造成性狀改變</p></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-34">
+<p class="stem"><span class="qn">34.</span> （單選）人體呼氣時，膈肌與肋間肌舒張，胸腔容積變小，肺內壓上升，氣體排出。此過程主要屬於？</p>
+<div class="opts-row"><span class="opt">(A) 主動運輸葡萄糖</span><span class="opt">(B) 呼吸運動中的呼氣</span><span class="opt">(C) 血液凝固</span><span class="opt">(D) 尿液形成的過濾作用</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-35">
+<p class="stem"><span class="qn">35.</span> （單選）某保育區連續四年調查一種蛙類的族群數量：</p>
+<div class="calc-space natural"></div>
+</div>
+<table class="content"><tbody>
+<tr><th>年份</th><th>第1年</th><th>第2年</th><th>第3年</th><th>第4年</th></tr>
+<tr><td>估計個體數</td><td>820</td><td>760</td><td>510</td><td>340</td></tr>
+</tbody></table>
+<p>若棲地持續破碎化且未改善，下列推論何者最合理？</p>
+<div class="opts-row"><span class="opt">(A) 族群數量呈下降趨勢，保育上應優先保護棲地</span><span class="opt">(B) 族群數量持續上升，不必採取任何措施</span><span class="opt">(C) 數量變化與棲地無關</span><span class="opt">(D) 第4年數量最多</span></div>
+<div class="q qn-36">
+<p class="stem"><span class="qn">36.</span> （多選）關於生態系的穩定性，下列敘述哪些正確？</p>
+<div class="opts-row"><span class="opt">(A) 生物多樣性較高的生態系，通常較能緩衝環境變動</span><span class="opt">(B) 外來入侵種可能排擠原生種，降低多樣性</span><span class="opt">(C) 過度開發與污染可破壞棲地</span><span class="opt">(D) 生態系完全不受人類活動影響</span><span class="opt">(E) 保護關鍵物種與棲地有助於維持生態功能</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第貳部分、混合題（占 56 分）</h2>
+<h3 class="sec">第 37–40 題為題組（地球科學：恆星亮度與距離）</h3>
+<p>視星等愈小代表看起來愈亮。兩顆恆星資料如下（教學用簡化值）：</p>
+<table class="content"><tbody>
+<tr><th>恆星</th><th>視星等</th><th>距離（光年）</th><th>表面溫度</th></tr>
+<tr><td>甲</td><td>0.0</td><td>8.6</td><td>較低（偏橙）</td></tr>
+<tr><td>乙</td><td>1.5</td><td>320</td><td>較高（偏藍）</td></tr>
+</tbody></table>
+<div class="q qn-37">
+<p class="stem"><span class="qn">37.</span> （選擇 2 分）只比較看起來的亮度，何者較亮？</p>
+<div class="opts-row"><span class="opt">(A) 甲，因為視星等較小</span><span class="opt">(B) 乙，因為視星等較大</span><span class="opt">(C) 一樣亮</span><span class="opt">(D) 無法比較，因為視星等與亮度無關</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-38">
+<p class="stem"><span class="qn">38.</span> （選擇 4 分）乙看起來比甲暗，但距離遠很多。下列推論何者最合理？</p>
+<div class="opts-row"><span class="opt">(A) 乙的實際發光能力（光度）可能遠大於甲</span><span class="opt">(B) 距離愈遠看起來一定愈亮</span><span class="opt">(C) 視星等只由顏色決定，與距離、光度無關</span><span class="opt">(D) 甲一定比乙光度大很多，因為甲比較近</span><span class="opt">(E) 恆星亮度與距離、光度都無關</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-39">
+<p class="stem"><span class="qn">39.</span> （非選擇 3 分）請說明為何「看起來比較亮」不能直接代表「實際發光能力比較強」，並以甲、乙為例簡要說明。</p>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-40">
+<p class="stem"><span class="qn">40.</span> （選擇 2 分）若要比較兩星的表面溫度，顏色提供的線索是？</p>
+<div class="opts-row"><span class="opt">(A) 偏藍者通常表面溫度較高</span><span class="opt">(B) 偏紅者一定溫度最高</span><span class="opt">(C) 顏色與溫度無關</span><span class="opt">(D) 所有恆星表面溫度都相同</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h3 class="sec">第 41–43 題為題組（物理：力學能與斜拋基礎）</h3>
+<p>一球以 10 m/s 水平速度從 5.0 m 高的平台邊緣飛出。忽略空氣阻力，取 \(g=10\,\mathrm{m/s^2}\)，地面為位能零點。</p>
+<div class="q qn-41">
+<p class="stem"><span class="qn">41.</span> （選擇 2 分）球剛飛出時的動能與重力位能各為多少？（質量 \(m\)）</p>
+<div class="opts-row"><span class="opt">(A) 動能 \(50m\,\mathrm{J}\)，位能 \(50m\,\mathrm{J}\)</span><span class="opt">(B) 動能 \(5m\,\mathrm{J}\)，位能 \(50m\,\mathrm{J}\)</span><span class="opt">(C) 動能 \(50m\,\mathrm{J}\)，位能 \(5m\,\mathrm{J}\)</span><span class="opt">(D) 動能 \(10m\,\mathrm{J}\)，位能 \(10m\,\mathrm{J}\)</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-42">
+<p class="stem"><span class="qn">42.</span> （非選擇 3 分）請用力學能守恆求球落地時的速率，須寫出計算過程。</p>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-43">
+<p class="stem"><span class="qn">43.</span> （選擇 4 分）球在空中飛行期間，水平方向速度如何？（忽略空氣阻力）</p>
+<div class="opts-row"><span class="opt">(A) 保持 10 m/s 不變</span><span class="opt">(B) 立刻變為零</span><span class="opt">(C) 均勻增加到落地前的兩倍，因為重力有水平分量</span><span class="opt">(D) 先增後減</span><span class="opt">(E) 與鉛直速度永遠相同</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h3 class="sec">第 44–47 題為題組（化學：氣體與反應）</h3>
+<p>某反應在密閉容器中進行：\(\mathrm{CaCO_3}(s)+2\mathrm{HCl}(aq)\rightarrow\mathrm{CaCl_2}(aq)+\mathrm{H_2O}(l)+\mathrm{CO_2}(g)\)。</p>
+<p>學生固定鹽酸濃度與體積，改變碳酸鈣顆粒大小，記錄產生 100 mL 氣體所需時間：</p>
+<table class="content"><tbody>
+<tr><th>顆粒</th><th>粉末</th><th>小顆粒</th><th>大塊</th></tr>
+<tr><td>時間（s）</td><td>18</td><td>45</td><td>120</td></tr>
+</tbody></table>
+<div class="q qn-44">
+<p class="stem"><span class="qn">44.</span> （選擇 2 分）哪一組反應速率最快？</p>
+<div class="opts-row"><span class="opt">(A) 粉末</span><span class="opt">(B) 小顆粒</span><span class="opt">(C) 大塊</span><span class="opt">(D) 三組相同</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-45">
+<p class="stem"><span class="qn">45.</span> （選擇 2 分）粉末反應較快的主要原因是？</p>
+<div class="opts-row"><span class="opt">(A) 表面積較大，與酸接觸機會較多</span><span class="opt">(B) 粉末的化學式與大塊不同</span><span class="opt">(C) 粉末不會產生二氧化碳</span><span class="opt">(D) 表面積與反應速率無關</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-46">
+<p class="stem"><span class="qn">46.</span> （選擇 4 分）若改用較濃的鹽酸，其他條件相同，預期產生相同體積氣體的時間會？</p>
+<div class="opts-row"><span class="opt">(A) 變長，因為濃度愈高反應愈慢</span><span class="opt">(B) 變短，因為反應物濃度升高通常使速率加快</span><span class="opt">(C) 完全不變</span><span class="opt">(D) 變為零，因為反應不必時間</span><span class="opt">(E) 無法預測，濃度對速率沒有影響</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-47">
+<p class="stem"><span class="qn">47.</span> （非選擇 3 分）請寫出本實驗的自變因、應變變因，以及至少兩項應控制不變的變因。</p>
+<div class="calc-space natural"></div>
+</div>
+<h3 class="sec">第 48–50 題為題組（生物：光合作用與呼吸作用氣體交換）</h3>
+<p>某密閉透明箱中放置綠色植物，在光照與黑暗下測量箱內二氧化碳濃度變化：</p>
+<table class="content"><tbody>
+<tr><th>時間（h）</th><th>0</th><th>2</th><th>4</th><th>6（改為黑暗）</th><th>8</th><th>10</th></tr>
+<tr><td>\(\mathrm{CO_2}\)（ppm）</td><td>600</td><td>480</td><td>390</td><td>340</td><td>410</td><td>490</td></tr>
+</tbody></table>
+<div class="q qn-48">
+<p class="stem"><span class="qn">48.</span> （選擇 2 分）0 到 6 小時，箱內二氧化碳下降。最合理的解釋是？</p>
+<div class="opts-row"><span class="opt">(A) 光照下光合速率大於呼吸速率，淨吸收二氧化碳</span><span class="opt">(B) 植物只行呼吸作用，大量釋放二氧化碳</span><span class="opt">(C) 二氧化碳被土壤完全變成氧氣且與植物無關</span><span class="opt">(D) 黑暗中光合作用最強</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-49">
+<p class="stem"><span class="qn">49.</span> （選擇 2 分）6 小時後改為黑暗，二氧化碳上升。原因是？</p>
+<div class="opts-row"><span class="opt">(A) 黑暗中光合作用停止或大幅減弱，呼吸作用仍釋放二氧化碳</span><span class="opt">(B) 黑暗使植物立刻停止所有呼吸</span><span class="opt">(C) 二氧化碳會在黑暗中自發減少</span><span class="opt">(D) 表格數字上升代表濃度下降</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-50">
+<p class="stem"><span class="qn">50.</span> （非選擇 2 分）請比較 0–6 小時與 6–10 小時二氧化碳的淨變化方向，並各用一句話說明。</p>
+<div class="calc-space natural"></div>
+</div>
+<h3 class="sec">第 51–53 題為題組（跨科：核能與輻射安全基礎）</h3>
+<p>核能發電利用原子核分裂釋放的能量加熱水產生蒸汽，推動渦輪發電。核反應會產生放射性廢料，須妥善長期管理。游離輻射過量會傷害生物組織。</p>
+<div class="q qn-51">
+<p class="stem"><span class="qn">51.</span> （選擇 4 分）核能發電與燃煤發電相比，使用階段的一項差異是？</p>
+<div class="opts-row"><span class="opt">(A) 核能使用階段幾乎不排放二氧化碳，但會產生放射性廢料</span><span class="opt">(B) 核能會排放大量煤灰，燃煤則完全沒有廢棄物</span><span class="opt">(C) 兩者都完全不涉及能量轉換</span><span class="opt">(D) 核能發電不必遵守能量守恆</span><span class="opt">(E) 燃煤不產生二氧化碳</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-52">
+<p class="stem"><span class="qn">52.</span> （選擇 2 分）放射性物質的半生期是指？</p>
+<div class="opts-row"><span class="opt">(A) 全部原子核瞬間消失所需時間</span><span class="opt">(B) 放射性核種數量減為原來一半所需時間</span><span class="opt">(C) 物質溫度降低一半所需時間</span><span class="opt">(D) 電池電力用完一半所需時間</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-53">
+<p class="stem"><span class="qn">53.</span> （選擇 4 分）關於輻射防護的基本原則，下列何者正確？</p>
+<div class="opts-row"><span class="opt">(A) 距離射源愈近愈安全</span><span class="opt">(B) 縮短暴露時間、增加距離、適當屏蔽，可降低劑量</span><span class="opt">(C) 輻射劑量與時間無關，停留再久也沒差</span><span class="opt">(D) 任何劑量的游離輻射都對人體完全無害</span><span class="opt">(E) 屏蔽材料對輻射沒有任何影響</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h3 class="sec">第 54–56 題為題組（地球科學與生物：珊瑚礁）</h3>
+<p>珊瑚礁由珊瑚蟲分泌的碳酸鈣骨骼堆積而成，需要溫暖、清澈、光照充足的淺海。共生藻行光合作用提供珊瑚養分。海水暖化與酸化會造成珊瑚白化或骨骼形成困難。</p>
+<div class="q qn-54">
+<p class="stem"><span class="qn">54.</span> （選擇 2 分）珊瑚與共生藻的關係最接近？</p>
+<div class="opts-row"><span class="opt">(A) 互利共生</span><span class="opt">(B) 只有競爭，沒有任何利益交換</span><span class="opt">(C) 寄生且珊瑚一定立刻死亡</span><span class="opt">(D) 兩者沒有生理上的交互作用</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-55">
+<p class="stem"><span class="qn">55.</span> （非選擇 3 分）請說明海水酸化為何可能不利於珊瑚形成碳酸鈣骨骼，並提出一項可減緩此威脅的人類作為。</p>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-56">
+<p class="stem"><span class="qn">56.</span> （選擇 4 分）若海水濁度上升、光照減弱，最可能先影響？</p>
+<div class="opts-row"><span class="opt">(A) 共生藻光合作用，進而影響珊瑚能量來源</span><span class="opt">(B) 月球公轉週期</span><span class="opt">(C) 地球磁場方向立即反轉</span><span class="opt">(D) 真空中光速</span><span class="opt">(E) 地軸傾角在一天內改變 23.5°</span></div>
+<div class="calc-space natural"></div>
+</div>
+<p>（試題結束）</p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

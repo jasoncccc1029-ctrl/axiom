@@ -11,6 +11,7 @@ import secrets
 import time
 from typing import Any
 
+import httpx
 from fastapi import Depends, Header, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.orm import Session
@@ -55,6 +56,15 @@ class LoginRequest(BaseModel):
     @classmethod
     def _norm_email(cls, value: str) -> str:
         return value.strip().lower()
+
+
+class GoogleAuthRequest(BaseModel):
+    credential: str = Field(min_length=20, max_length=10_000)
+
+
+class AuthConfigOut(BaseModel):
+    google_enabled: bool
+    google_client_id: str = ""
 
 
 class AuthUserOut(BaseModel):
@@ -150,12 +160,19 @@ def register_user(db: Session, body: RegisterRequest) -> User:
     db.add(StudentProfile(user_id=user.id))
     db.commit()
     db.refresh(user)
+    from app.community.cohort import ensure_profile
+
+    ensure_profile(db, user)
     return user
 
 
 def authenticate_user(db: Session, body: LoginRequest) -> User:
     user = db.query(User).filter(User.email == body.email).one_or_none()
-    if user is None or not verify_password(body.password, user.password_hash):
+    if (
+        user is None
+        or not user.password_hash
+        or not verify_password(body.password, user.password_hash)
+    ):
         raise HTTPException(status_code=401, detail="電子郵件或密碼錯誤")
     return user
 
@@ -174,7 +191,11 @@ def user_from_authorization(
     if payload is None:
         return None
     user = db.get(User, payload["uid"])
-    if user is None or not user.password_hash:
+    if user is None:
+        return None
+    email = (user.email or "").lower()
+    # Guests must not authenticate via session token
+    if email.endswith("@axiom.public") or email.endswith("@axiom.local"):
         return None
     return user
 
@@ -195,3 +216,55 @@ def to_auth_response(user: User) -> AuthResponse:
         access_token=create_access_token(user.id, user.email),
         user=AuthUserOut(id=user.id, name=user.name, email=user.email),
     )
+
+
+def auth_public_config() -> AuthConfigOut:
+    client_id = (settings.google_client_id or "").strip()
+    return AuthConfigOut(google_enabled=bool(client_id), google_client_id=client_id)
+
+
+async def verify_google_id_token(credential: str) -> dict[str, Any]:
+    client_id = (settings.google_client_id or "").strip()
+    if not client_id:
+        raise HTTPException(status_code=503, detail="尚未設定 Google 登入（GOOGLE_CLIENT_ID）")
+    async with httpx.AsyncClient(timeout=15.0) as client:
+        response = await client.get(
+            "https://oauth2.googleapis.com/tokeninfo",
+            params={"id_token": credential},
+        )
+    if response.status_code != 200:
+        raise HTTPException(status_code=401, detail="Google 登入驗證失敗")
+    data = response.json()
+    aud = str(data.get("aud") or "")
+    if aud != client_id:
+        raise HTTPException(status_code=401, detail="Google 登入 audience 不符")
+    email = str(data.get("email") or "").strip().lower()
+    if not email or not _EMAIL_RE.match(email):
+        raise HTTPException(status_code=401, detail="Google 帳號未提供有效電子郵件")
+    verified = data.get("email_verified")
+    if verified is not True and str(verified).lower() not in {"true", "1"}:
+        raise HTTPException(status_code=401, detail="Google 電子郵件尚未驗證")
+    return data
+
+
+async def login_or_register_google(db: Session, credential: str) -> User:
+    info = await verify_google_id_token(credential)
+    email = str(info.get("email") or "").strip().lower()
+    name = (str(info.get("name") or "").strip() or email.split("@")[0])[:120]
+    user = db.query(User).filter(User.email == email).one_or_none()
+    if user is not None:
+        if not user.name:
+            user.name = name
+            db.commit()
+            db.refresh(user)
+        return user
+    user = User(name=name, email=email, password_hash=None)
+    db.add(user)
+    db.flush()
+    db.add(StudentProfile(user_id=user.id))
+    db.commit()
+    db.refresh(user)
+    from app.community.cohort import ensure_profile
+
+    ensure_profile(db, user)
+    return user

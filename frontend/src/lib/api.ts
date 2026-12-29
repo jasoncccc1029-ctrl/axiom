@@ -98,6 +98,65 @@ export async function authMe(): Promise<AuthUser> {
   return apiGet<AuthUser>("/api/auth/me");
 }
 
+export type AuthConfig = {
+  google_enabled: boolean;
+  google_client_id: string;
+};
+
+export async function authConfig(): Promise<AuthConfig> {
+  return apiGet<AuthConfig>("/api/auth/config");
+}
+
+export async function authGoogle(credential: string): Promise<AuthResponse> {
+  return apiPostJson<AuthResponse>("/api/auth/google", { credential });
+}
+
+export type BrainOptionDto = {
+  id: string;
+  label: string;
+  available: boolean;
+  detail: string;
+};
+
+export async function listBrains(): Promise<BrainOptionDto[]> {
+  return apiGet<BrainOptionDto[]>("/api/ai/brains");
+}
+
+export type ConversationSummary = {
+  id: number;
+  title: string;
+  updated_at: string | null;
+  created_at: string | null;
+  message_count: number;
+};
+
+export type ConversationMessage = {
+  id: number;
+  role: string;
+  content: string;
+  created_at: string | null;
+  trace_id: string | null;
+};
+
+export type ConversationDetail = {
+  id: number;
+  title: string;
+  updated_at: string | null;
+  messages: ConversationMessage[];
+};
+
+export async function listConversations(limit = 40): Promise<ConversationSummary[]> {
+  return apiGet<ConversationSummary[]>(`/api/conversations?limit=${limit}`);
+}
+
+export async function getConversation(id: number): Promise<ConversationDetail> {
+  return apiGet<ConversationDetail>(`/api/conversations/${id}`);
+}
+
+export async function deleteConversation(id: number): Promise<void> {
+  await apiDelete(`/api/conversations/${id}`);
+}
+
 export type AiUsageStatus = {
   enabled: boolean;
   user_id: number;
@@ -273,6 +332,16 @@ export async function apiDelete(path: string): Promise<void> {
 export async function apiPostJson<T>(path: string, body: unknown): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {
     method: "POST",
+    headers: accessHeaders({ "Content-Type": "application/json" }),
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new ApiError(await parseError(res), res.status);
+  return res.json() as Promise<T>;
+}
+
+export async function apiPatchJson<T>(path: string, body: unknown): Promise<T> {
+  const res = await fetch(`${API_BASE}${path}`, {
+    method: "PATCH",
     headers: accessHeaders({ "Content-Type": "application/json" }),
     body: JSON.stringify(body),
   });

@@ -167,12 +167,20 @@ class OllamaProvider(ModelProvider):
                 f"{request.context}"
             )
 
+        messages: list[dict[str, str]] = [{"role": "system", "content": system_prompt}]
+        raw_history = request.metadata.get("history") if request.metadata else None
+        if isinstance(raw_history, list):
+            for item in raw_history[-8:]:
+                if not isinstance(item, dict):
+                    continue
+                role = str(item.get("role") or "").strip().lower()
+                text = str(item.get("content") or "").strip()
+                if role in {"user", "assistant"} and text:
+                    messages.append({"role": role, "content": text[:600]})
+        messages.append({"role": "user", "content": request.message})
         payload = {
             "model": self.model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": request.message},
-            ],
+            "messages": messages,
             "stream": False,
             "keep_alive": self.keep_alive,
             "options": self._generation_options(purpose="chat"),

@@ -1,7 +1,11 @@
+"use client";
+
 import type { AgentRunResponse, LearningTrace as LearningTraceData } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { ToolTrace } from "./ToolTrace";
 import { LearningTraceView } from "./LearningTrace";
+import { RichMessage } from "./RichMessage";
+import { AxiomMark } from "@/components/brand/AxiomMark";
 
 export type ChatItem = {
   id: string;
@@ -10,6 +14,7 @@ export type ChatItem = {
   imageName?: string;
   imagePreviewUrl?: string;
   model?: string;
+  provider?: string;
   trace?: AgentRunResponse;
   outcomeRecorded?: boolean;
   fading?: boolean;
@@ -41,34 +46,30 @@ function OutcomeChip({
 
   if (turn.outcomeRecorded || autoRecorded) {
     return (
-      <p className="rounded-full bg-accent-50 px-3 py-1 text-xs text-accent-900">
+      <p className="text-xs text-accent-800 dark:text-accent-300">
         {turn.outcomeRecorded ? "已手動記錄" : "已自動記錄"}
         {delta ? ` · ${delta}` : ""}
       </p>
     );
   }
 
-  if (lt?.outcome_student_message && !allowMark) {
-    return (
-      <p className="rounded-full bg-ink-50 px-3 py-1 text-xs text-ink-600">
-        未寫入掌握度 · {lt.outcome_student_message}
-      </p>
-    );
+  const tip = (lt?.outcome_student_message || "").trim();
+  // Meta / 出題回合：後端會給空字串或溫和提示，不要再疊「未寫入掌握度」恐嚇文案
+  if (tip && !/標示正確或錯誤|標記對錯/.test(tip)) {
+    return <p className="text-xs text-ink-500">{tip}</p>;
   }
 
   if (!allowMark) {
-    return (
-      <p className="rounded-full bg-ink-50 px-3 py-1 text-xs text-ink-500">
-        需先從推薦或練習進入，才能記錄結果
-      </p>
-    );
+    return null;
+  }
+
+  if (tip) {
+    return <p className="text-xs text-amber-800 dark:text-amber-200">{tip}</p>;
   }
 
   if (turn.trace.session_id) {
     return (
-      <p className="rounded-full bg-amber-50 px-3 py-1 text-xs text-amber-900">
-        請標記對錯，Axiom 才會更新你的學習狀態
-      </p>
+      <p className="text-xs text-amber-800 dark:text-amber-200">請標記對錯，Axiom 才會更新你的學習狀態</p>
     );
   }
 
@@ -87,7 +88,7 @@ export function Chat({
   allowOutcomeMark?: boolean;
 }) {
   return (
-    <div className="space-y-5">
+    <div className="mx-auto w-full max-w-[48rem] space-y-6 md:space-y-8">
       {turns.map((turn) => {
         const needsMark =
           Boolean(onRecordOutcome) &&
@@ -102,71 +103,93 @@ export function Chat({
           <article
             key={turn.id}
             className={cn(
+              "flex gap-3 md:gap-4",
               turn.fading ? "animate-fadeOut pointer-events-none" : "animate-fadeUp",
-              isUser ? "ml-auto max-w-[min(100%,36rem)]" : "mr-auto w-full max-w-[min(100%,48rem)]"
+              isUser ? "justify-end" : "justify-start"
             )}
           >
-            <div
-              className={cn(
-                "rounded-2xl px-4 py-3.5 text-[15px] leading-[1.7]",
-                isUser
-                  ? "bg-ink-950 text-white shadow-soft"
-                  : "border border-ink-100/80 bg-white/90 text-ink-800 shadow-soft"
-              )}
-            >
-              <p className="whitespace-pre-wrap">{turn.content}</p>
-              {turn.imagePreviewUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={turn.imagePreviewUrl}
-                  alt=""
-                  className="mt-3 max-h-44 rounded-xl border border-white/15 object-contain"
-                />
-              ) : null}
-            </div>
-
-            {turn.trace ? (
-              <div className="mt-2.5 space-y-2.5 px-0.5">
-                <OutcomeChip turn={turn} allowMark={allowOutcomeMark} />
-
-                {needsMark ? (
-                  <div className="flex flex-wrap gap-2 pt-0.5">
-                    <button
-                      type="button"
-                      disabled={recordingId === turn.id}
-                      onClick={() => onRecordOutcome?.(turn, true)}
-                      className="rounded-full bg-ink-950 px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-ink-800 disabled:opacity-50"
-                    >
-                      對
-                    </button>
-                    <button
-                      type="button"
-                      disabled={recordingId === turn.id}
-                      onClick={() => onRecordOutcome?.(turn, false)}
-                      className="rounded-full border border-ink-200 bg-white px-3.5 py-1.5 text-xs font-medium text-ink-700 transition hover:border-ink-300 hover:bg-ink-50 disabled:opacity-50"
-                    >
-                      錯
-                    </button>
-                  </div>
-                ) : null}
-
-                <details className="group text-xs text-ink-500">
-                  <summary className="cursor-pointer list-none text-ink-400 transition hover:text-ink-700 [&::-webkit-details-marker]:hidden">
-                    <span className="underline decoration-ink-200 underline-offset-4 group-open:text-ink-700">
-                      詳情
-                    </span>
-                  </summary>
-                  <div className="mt-2 space-y-2">
-                    <ToolTrace trace={turn.trace} />
-                    {turn.trace.learning_trace ? (
-                      <LearningTraceView
-                        trace={turn.trace.learning_trace as LearningTraceData}
-                      />
-                    ) : null}
-                  </div>
-                </details>
+            {!isUser ? (
+              <div className="mt-1 shrink-0">
+                <AxiomMark size={28} />
               </div>
             ) : null}
+
+            <div
+              className={cn(
+                "min-w-0",
+                isUser ? "max-w-[85%] sm:max-w-[75%]" : "flex-1"
+              )}
+            >
+              <div
+                className={cn(
+                  "text-[15px] leading-7 text-ink-800 dark:text-ink-100",
+                  isUser
+                    ? "rounded-card rounded-br-[6px] bg-ink-950 px-4 py-3 text-white dark:bg-white dark:text-ink-950"
+                    : "w-full"
+                )}
+              >
+                {isUser ? (
+                  <p className="whitespace-pre-wrap text-left">{turn.content}</p>
+                ) : (
+                  <RichMessage content={turn.content} />
+                )}
+                {turn.imagePreviewUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={turn.imagePreviewUrl}
+                    alt=""
+                    className="mt-3 max-h-52 rounded-xl border border-white/20 object-contain"
+                  />
+                ) : null}
+              </div>
+
+              {!isUser && (turn.provider || turn.model) ? (
+                <p className="mt-1.5 text-[11px] text-ink-400">
+                  {[turn.provider, turn.model].filter(Boolean).join(" · ")}
+                </p>
+              ) : null}
+
+              {turn.trace ? (
+                <div className="mt-3 space-y-2">
+                  <OutcomeChip turn={turn} allowMark={allowOutcomeMark} />
+
+                  {needsMark ? (
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        disabled={recordingId === turn.id}
+                        onClick={() => onRecordOutcome?.(turn, true)}
+                        className="rounded-lg bg-ink-950 px-3 py-1.5 text-xs font-medium text-white hover:bg-ink-800 disabled:opacity-50 dark:bg-ink-100 dark:text-ink-950 dark:hover:bg-white"
+                      >
+                        對
+                      </button>
+                      <button
+                        type="button"
+                        disabled={recordingId === turn.id}
+                        onClick={() => onRecordOutcome?.(turn, false)}
+                        className="rounded-lg border border-ink-200 bg-white px-3 py-1.5 text-xs text-ink-700 hover:bg-ink-50 disabled:opacity-50 dark:border-ink-600 dark:bg-ink-900 dark:text-ink-200 dark:hover:bg-ink-800"
+                      >
+                        錯
+                      </button>
+                    </div>
+                  ) : null}
+
+                  <details className="text-xs text-ink-400">
+                    <summary className="cursor-pointer select-none hover:text-ink-600">
+                      技術詳情
+                    </summary>
+                    <div className="mt-2 space-y-2 text-left">
+                      <ToolTrace trace={turn.trace} />
+                      {turn.trace.learning_trace ? (
+                        <LearningTraceView
+                          trace={turn.trace.learning_trace as LearningTraceData}
+                        />
+                      ) : null}
+                    </div>
+                  </details>
+                </div>
+              ) : null}
+            </div>
           </article>
         );
       })}

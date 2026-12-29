@@ -38,6 +38,8 @@ class AgentRunRequest(BaseModel):
     conversation_id: int | None = None
     session_id: int | None = None
     record_attempt: bool | None = None
+    #: ollama | openai | gemini | auto (try configured brains for best available reply)
+    provider: str | None = Field(default="auto", max_length=40)
 
 
 class PlannedStep(BaseModel):

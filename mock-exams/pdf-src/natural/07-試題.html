@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>自然模擬考第7回試題</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.calc-space { display: block; width: 100%; }
+body.exam.math .q { margin: 0.45em 0 0.15em; }
+body.exam.math .calc-space.single { height: 22mm; }
+body.exam.math .calc-space.multi { height: 30mm; }
+body.exam.math .calc-space.fill { height: 18mm; }
+body.exam.math .calc-space.mixed { height: 10mm; }
+body.exam.math .formula-line { margin: 0.55em 0; line-height: 1.75; }
+body.exam.math .q.qn-5,
+body.exam.math .q.qn-9,
+body.exam.math .q.qn-11,
+body.exam.math .q.qn-17,
+body.exam.math h2.fillsec,
+body.exam.math h3.fillsec { page-break-before: always; }
+body.exam.natural .q { margin: 0.45em 0 0.15em; }
+body.exam.natural .calc-space { height: 18mm; }
+h1.formula, h2.formula, h3.formula { page-break-before: always; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body class="exam natural">
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考試題（自編練習）</h2>
+  <h3>自然考科</h3>
+  <p class="paper-no">第 7 回　試題</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：110 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    
+<p>選擇題計分方式：</p>
+<ul>
+<li>單選題：每題有 n 個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。</li>
+<li>多選題：每題有 n 個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯 k 個選項者，得該題 (n−2k)/n 的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。</li>
+</ul>
+
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">第壹部分、選擇題（占 72 分）</h1>
+<div class="hint">說明：第 1 至 36 題，含單選題與多選題，每題 2 分。</div>
+<h2 class="sec">地球科學（第 1–9 題）</h2>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> （單選題）</p>
+<p class="stem">地球磁場的主要來源，目前科學界最被接受的解釋為何？</p>
+<div class="opts-row"><span class="opt">(A) 地殼中永久磁鐵礦均勻排列，與地核運動無關</span><span class="opt">(B) 外地核液態鐵鎳的對流與地球自轉，形成類似發電機的效應</span><span class="opt">(C) 月球磁場直接感應到地球表面</span><span class="opt">(D) 大氣中氧氣分子自發磁化</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> （單選題）</p>
+<p class="stem">羅盤磁針北極所指的方向，最接近下列何者？</p>
+<div class="opts-row"><span class="opt">(A) 地理南極</span><span class="opt">(B) 地理北極附近的地磁極方向（磁北）</span><span class="opt">(C) 永遠指向日出方向</span><span class="opt">(D) 永遠指向月球</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> （單選題）</p>
+<p class="stem">太陽風與地球磁場交互作用，在高緯度夜空較容易看到下列何種現象？</p>
+<div class="opts-row"><span class="opt">(A) 極光</span><span class="opt">(B) 地震波折射</span><span class="opt">(C) 潮汐鎖定</span><span class="opt">(D) 臭氧洞立即閉合</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-4">
+<p class="stem"><span class="qn">4.</span> （多選題）</p>
+<p class="stem">下列有關地球磁場的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 地球磁場可偏轉部分帶電粒子，對地表生物有屏蔽作用</span><span class="opt">(B) 地磁極位置與地理極完全重合，且永不移動</span><span class="opt">(C) 磁暴可能干擾無線電通訊與電力系統</span><span class="opt">(D) 地球磁場使所有地震都只發生在赤道</span><span class="opt">(E) 太陽劇烈活動時，地球磁層可能受到擾動</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-5">
+<p class="stem"><span class="qn">5.</span> （單選題）</p>
+<p class="stem">閃電是大氣中強烈的放電現象。下列敘述何者最合理？</p>
+<div class="opts-col"><p>(A) 閃電與電荷分離、電位差無關</p><p>(B) 積雨雲中冰晶與水滴碰撞可造成電荷分離，當電位差夠大時可能擊穿空氣放電</p><p>(C) 閃電只能在真空中發生</p><p>(D) 閃電電流一定小於家用插座的電流，因此沒有危險</p></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-6">
+<p class="stem"><span class="qn">6.</span> （單選題）</p>
+<p class="stem">地球內部由外而內，下列順序何者正確？</p>
+<div class="opts-row"><span class="opt">(A) 地核、地函、地殼</span><span class="opt">(B) 地殼、地函、地核</span><span class="opt">(C) 地函、地殼、地核</span><span class="opt">(D) 地核、地殼、地函</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-7">
+<p class="stem"><span class="qn">7.</span> （多選題）</p>
+<p class="stem">下列哪些現象與太陽活動或日地關係較密切？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 太陽黑子數量的週期變化</span><span class="opt">(B) 極光出現頻率的變化</span><span class="opt">(C) 板塊每年移動數公分</span><span class="opt">(D) 磁暴</span><span class="opt">(E) 化石在沉積岩中的保存</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-8">
+<p class="stem"><span class="qn">8.</span> （單選題）</p>
+<p class="stem">關於地震波，下列敘述何者正確？</p>
+<div class="opts-col"><p>(A) P 波是縱波，可在固體與液體中傳播；S 波是橫波，不能在液體中傳播</p><p>(B) P 波與 S 波都不能通過地球內部</p><p>(C) S 波速度一定比 P 波快</p><p>(D) 地震波只能在真空中傳播</p></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-9">
+<p class="stem"><span class="qn">9.</span> （單選題）</p>
+<p class="stem">臺灣位於環太平洋地震帶，主要與下列何者有關？</p>
+<div class="opts-row"><span class="opt">(A) 臺灣位於板塊交界附近，地殼活動頻繁</span><span class="opt">(B) 臺灣沒有板塊運動，地震純屬隨機天氣現象</span><span class="opt">(C) 臺灣地殼完全由液態鐵組成</span><span class="opt">(D) 臺灣不受菲律賓海板塊與歐亞板塊交互作用影響</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">物理（第 10–18 題）</h2>
+<div class="q qn-10">
+<p class="stem"><span class="qn">10.</span> （單選題）</p>
+<p class="stem">兩點電荷之間的靜電力，若距離變為原來的 2 倍，電量不變，則靜電力大小變為原來的？</p>
+<div class="opts-row"><span class="opt">(A) 2 倍</span><span class="opt">(B) 4 倍</span><span class="opt">(C) $\dfrac{1}{2}$</span><span class="opt">(D) $\dfrac{1}{4}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-11">
+<p class="stem"><span class="qn">11.</span> （單選題）</p>
+<p class="stem">一電阻兩端電壓為 $6.0\,\mathrm{V}$，通過電流為 $0.50\,\mathrm{A}$。此電阻的電阻值為何？</p>
+<div class="opts-row"><span class="opt">(A) $0.083\,\Omega$</span><span class="opt">(B) $3.0\,\Omega$</span><span class="opt">(C) $6.5\,\Omega$</span><span class="opt">(D) $12\,\Omega$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-12">
+<p class="stem"><span class="qn">12.</span> （多選題）</p>
+<p class="stem">下列有關電流與電路的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 金屬導線中的電流，主要是自由電子的定向移動</span><span class="opt">(B) 通路時，電路中才有持續電流</span><span class="opt">(C) 短路時電阻很大，電流趨近於零，因此最安全</span><span class="opt">(D) 保險絲熔斷可切斷過大電流，具有保護作用</span><span class="opt">(E) 電壓是形成電流的必要條件之一；沒有電位差就沒有持續電流</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-13">
+<p class="stem"><span class="qn">13.</span> （單選題）</p>
+<p class="stem">兩個電阻 $R_1=3.0\,\Omega$、$R_2=6.0\,\Omega$ 串聯，總電阻為何？</p>
+<div class="opts-row"><span class="opt">(A) $2.0\,\Omega$</span><span class="opt">(B) $3.0\,\Omega$</span><span class="opt">(C) $4.5\,\Omega$</span><span class="opt">(D) $9.0\,\Omega$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-14">
+<p class="stem"><span class="qn">14.</span> （單選題）</p>
+<p class="stem">承上題，若改為並聯，總電阻為何？</p>
+<div class="opts-row"><span class="opt">(A) $2.0\,\Omega$</span><span class="opt">(B) $3.0\,\Omega$</span><span class="opt">(C) $4.5\,\Omega$</span><span class="opt">(D) $9.0\,\Omega$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-15">
+<p class="stem"><span class="qn">15.</span> （多選題）</p>
+<p class="stem">下列有關磁場的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 磁鐵周圍存在磁場</span><span class="opt">(B) 載流導線周圍可產生磁場</span><span class="opt">(C) 磁場對靜止電荷一定有磁力作用</span><span class="opt">(D) 同名磁極相斥，異名磁極相吸</span><span class="opt">(E) 磁場沒有方向，只有大小</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-16">
+<p class="stem"><span class="qn">16.</span> （單選題）</p>
+<p class="stem">家用電器標示 $110\,\mathrm{V}$、$550\,\mathrm{W}$。正常使用時，通過的電流約為？</p>
+<div class="opts-row"><span class="opt">(A) $0.20\,\mathrm{A}$</span><span class="opt">(B) $2.0\,\mathrm{A}$</span><span class="opt">(C) $5.0\,\mathrm{A}$</span><span class="opt">(D) $50\,\mathrm{A}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-17">
+<p class="stem"><span class="qn">17.</span> （單選題）</p>
+<p class="stem">將磁鐵快速插入線圈，線圈連接電流計。最可能觀察到什麼？</p>
+<div class="opts-row"><span class="opt">(A) 電流計指針偏轉，顯示感應電流</span><span class="opt">(B) 完全沒有反應，因為磁鐵不帶電</span><span class="opt">(C) 線圈立刻變成永久磁鐵且不再變化</span><span class="opt">(D) 電流計讀數永遠為零，電磁感應不存在</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-18">
+<p class="stem"><span class="qn">18.</span> （多選題）</p>
+<p class="stem">下列哪些裝置的運作與電磁感應或電流磁效應密切相關？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 發電機</span><span class="opt">(B) 傳統電磁鐵起重機</span><span class="opt">(C) 玻璃棒與絲綢摩擦起電的驗電</span><span class="opt">(D) 馬達（電動機）</span><span class="opt">(E) 以直尺測量長度</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">化學（第 19–27 題）</h2>
+<div class="q qn-19">
+<p class="stem"><span class="qn">19.</span> （單選題）</p>
+<p class="stem">鋅銅電池放電時，鋅片通常作為何種電極？</p>
+<div class="opts-row"><span class="opt">(A) 陽極（氧化反應發生處），鋅被氧化</span><span class="opt">(B) 陰極（還原反應發生處），鋅被還原</span><span class="opt">(C) 不參與反應的惰性電極</span><span class="opt">(D) 只作為鹽橋，不發生電子轉移</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-20">
+<p class="stem"><span class="qn">20.</span> （單選題）</p>
+<p class="stem">下列何者是電解質？</p>
+<div class="opts-row"><span class="opt">(A) 蔗糖水溶液</span><span class="opt">(B) 乙醇水溶液</span><span class="opt">(C) 氯化鈉水溶液</span><span class="opt">(D) 純水（導電性極弱，本題視為非電解質溶液）</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-21">
+<p class="stem"><span class="qn">21.</span> （多選題）</p>
+<p class="stem">下列有關電池的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-col"><p>(A) 化學電池可將化學能轉換為電能</p><p>(B) 電池放電時發生氧化還原反應</p><p>(C) 所有電池都能無限次放電且不需補充能量</p><p>(D) 二次電池可充電，充電時電能轉換為化學能儲存</p><p>(E) 電池正負極接反後，化學反應方向與電流方向的討論可以完全忽略電極定義</p></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-22">
+<p class="stem"><span class="qn">22.</span> （單選題）</p>
+<p class="stem">電解水時，陰極產生的氣體主要是？</p>
+<div class="opts-row"><span class="opt">(A) 氧氣</span><span class="opt">(B) 氫氣</span><span class="opt">(C) 氯氣</span><span class="opt">(D) 氮氣</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-23">
+<p class="stem"><span class="qn">23.</span> （單選題）</p>
+<p class="stem">銅離子 $\mathrm{Cu^{2+}}$ 得到電子變成銅原子，此過程屬於？</p>
+<div class="opts-row"><span class="opt">(A) 氧化</span><span class="opt">(B) 還原</span><span class="opt">(C) 中和</span><span class="opt">(D) 昇華</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-24">
+<p class="stem"><span class="qn">24.</span> （多選題）</p>
+<p class="stem">下列有關氧化還原的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 氧化與還原同時發生</span><span class="opt">(B) 失去電子的物質被氧化</span><span class="opt">(C) 得到電子的物質被氧化</span><span class="opt">(D) 氧化劑本身被還原</span><span class="opt">(E) 氧化數在氧化還原反應中可以完全不變</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-25">
+<p class="stem"><span class="qn">25.</span> （單選題）</p>
+<p class="stem">鉛蓄電池與鋰離子電池廣泛用於交通工具。它們共同屬於哪一類？</p>
+<div class="opts-row"><span class="opt">(A) 只能放電一次的一次電池</span><span class="opt">(B) 可充電的二次電池</span><span class="opt">(C) 燃料電池，必須持續通入氫氣才能稱為電池</span><span class="opt">(D) 太陽能板，直接把光轉成化學能且沒有電極</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-26">
+<p class="stem"><span class="qn">26.</span> （單選題）</p>
+<p class="stem">金屬活動性：鋅大於銅。將鋅片放入硫酸銅溶液，最可能觀察到？</p>
+<div class="opts-row"><span class="opt">(A) 沒有反應</span><span class="opt">(B) 鋅片逐漸溶解，表面可能析出紅色銅</span><span class="opt">(C) 銅離子不會得到電子</span><span class="opt">(D) 溶液一定變成強鹼且產生氯氣</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-27">
+<p class="stem"><span class="qn">27.</span> （多選題）</p>
+<p class="stem">下列哪些屬於生活中的氧化還原實例？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 鐵生鏽</span><span class="opt">(B) 食物腐敗過程中的部分氧化反應</span><span class="opt">(C) 食鹽溶於水（僅解離，無氧化數改變）</span><span class="opt">(D) 漂白水的漂白作用（涉及氧化還原）</span><span class="opt">(E) 冰熔化成水</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">生物（第 28–36 題）</h2>
+<div class="q qn-28">
+<p class="stem"><span class="qn">28.</span> （單選題）</p>
+<p class="stem">神經元傳遞訊息時，細胞膜內外離子分布改變可形成動作電位。這與下列何者最相關？</p>
+<div class="opts-row"><span class="opt">(A) 細胞膜對鈉、鉀等離子的通透性改變</span><span class="opt">(B) 細胞核分裂成兩個相同細胞核</span><span class="opt">(C) 葉綠體進行碳反應</span><span class="opt">(D) 木質部運輸蔗糖</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-29">
+<p class="stem"><span class="qn">29.</span> （單選題）</p>
+<p class="stem">突觸傳遞時，突觸前神經元釋放的化學物質主要是？</p>
+<div class="opts-row"><span class="opt">(A) 抗體</span><span class="opt">(B) 神經傳導物質</span><span class="opt">(C) 血紅素</span><span class="opt">(D) 澱粉</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-30">
+<p class="stem"><span class="qn">30.</span> （多選題）</p>
+<p class="stem">下列有關神經系統的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 神經元是神經系統的基本單位</span><span class="opt">(B) 反射弧可包含受器、感覺神經元、中樞、運動神經元與動器</span><span class="opt">(C) 所有神經訊息都必須先傳到大腦才能完成反射</span><span class="opt">(D) 髓鞘有助於某些神經衝動較快速傳導</span><span class="opt">(E) 神經元之間只能以血液直接相連，沒有突觸</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-31">
+<p class="stem"><span class="qn">31.</span> （單選題）</p>
+<p class="stem">心電圖可記錄心臟電活動。心臟節律的起源，最主要來自？</p>
+<div class="opts-row"><span class="opt">(A) 竇房結等傳導系統的自發性電活動</span><span class="opt">(B) 肝臟分泌膽汁的週期</span><span class="opt">(C) 肺泡表面張力素的分泌</span><span class="opt">(D) 腎小管再吸收葡萄糖</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-32">
+<p class="stem"><span class="qn">32.</span> （單選題）</p>
+<p class="stem">植物細胞與動物細胞都具有細胞膜。細胞膜的主要功能之一為何？</p>
+<div class="opts-row"><span class="opt">(A) 完全阻擋所有物質進出</span><span class="opt">(B) 控制物質進出，維持細胞內部環境相對穩定</span><span class="opt">(C) 進行光合作用的唯一場所</span><span class="opt">(D) 儲存遺傳物質的主要場所</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-33">
+<p class="stem"><span class="qn">33.</span> （多選題）</p>
+<p class="stem">下列哪些構造或過程與能量轉換有關？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 粒線體進行有氧呼吸，產生 ATP</span><span class="opt">(B) 葉綠體吸收光能，轉換為化學能</span><span class="opt">(C) 細胞壁是動物細胞產生 ATP 的主要胞器</span><span class="opt">(D) 肌肉收縮需要消耗 ATP</span><span class="opt">(E) ATP 與能量貨幣無關，只負責運輸氧氣</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-34">
+<p class="stem"><span class="qn">34.</span> （單選題）</p>
+<p class="stem">人體血液中運送氧氣的主要成分是？</p>
+<div class="opts-row"><span class="opt">(A) 血小板</span><span class="opt">(B) 紅血球中的血紅素</span><span class="opt">(C) 血漿中的纖維蛋白原</span><span class="opt">(D) 白血球的細胞核</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-35">
+<p class="stem"><span class="qn">35.</span> （單選題）</p>
+<p class="stem">接種疫苗的主要目的為何？</p>
+<div class="opts-row"><span class="opt">(A) 直接殺死體內所有細菌，且不引起免疫反應</span><span class="opt">(B) 誘發專一性免疫記憶，使日後遇到相同病原時能較快有效反應</span><span class="opt">(C) 取代全部白血球功能</span><span class="opt">(D) 使血糖立刻下降</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-36">
+<p class="stem"><span class="qn">36.</span> （多選題）</p>
+<p class="stem">下列有關酵素的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 酵素可降低反應活化能，加快反應速率</span><span class="opt">(B) 酵素具專一性</span><span class="opt">(C) 高溫可能使酵素變性而失去活性</span><span class="opt">(D) 酵素在反應後一定會被消耗殆盡，無法再使用</span><span class="opt">(E) 所有酵素的最適 pH 都相同</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h1 class="sec">第貳部分、混合題（占 56 分）</h1>
+<div class="hint">說明：本部分共 6 題組，請依各題配分作答。</div>
+<h2 class="sec">第 37–39 題　探究與實作：電阻與電流</h2>
+<p>學生以同一電源、同一安培計，分別測量三條長度與截面積相同、但材質不同的金屬線。電源電壓固定為 $3.0\,\mathrm{V}$。結果如下：</p>
+<table class="content"><tbody>
+<tr><th>金屬線</th><th>電流（A）</th></tr>
+<tr><td>甲</td><td>0.50</td></tr>
+<tr><td>乙</td><td>0.30</td></tr>
+<tr><td>丙</td><td>0.10</td></tr>
+</tbody></table>
+<div class="q qn-37">
+<p class="stem"><span class="qn">37.</span> （2 分）</p>
+<p class="stem">哪一條金屬線的電阻最大？</p>
+<div class="opts-row"><span class="opt">(A) 甲</span><span class="opt">(B) 乙</span><span class="opt">(C) 丙</span><span class="opt">(D) 三條一樣大</span><span class="opt">(E) 無法判斷，因為電阻與電流無關</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-38">
+<p class="stem"><span class="qn">38.</span> （3 分）</p>
+<p class="stem">金屬線丙的電阻值為何？</p>
+<div class="opts-row"><span class="opt">(A) $0.30\,\Omega$</span><span class="opt">(B) $3.0\,\Omega$</span><span class="opt">(C) $10\,\Omega$</span><span class="opt">(D) $30\,\Omega$</span><span class="opt">(E) $90\,\Omega$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-39">
+<p class="stem"><span class="qn">39.</span> （3 分，非選擇題）</p>
+<p class="stem">本實驗的操縱變因與應變變因各為何？請各寫一項。</p>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 40–42 題　家庭用電安全</h2>
+<p>某延長線同時插入電暖器（$1000\,\mathrm{W}$）與快煮壺（$1200\,\mathrm{W}$），兩者額定電壓皆為 $110\,\mathrm{V}$，且同時正常使用。</p>
+<div class="q qn-40">
+<p class="stem"><span class="qn">40.</span> （2 分）</p>
+<p class="stem">兩電器總功率為何？</p>
+<div class="opts-row"><span class="opt">(A) $200\,\mathrm{W}$</span><span class="opt">(B) $1100\,\mathrm{W}$</span><span class="opt">(C) $2200\,\mathrm{W}$</span><span class="opt">(D) $220\,\mathrm{W}$</span><span class="opt">(E) $1.1\times 10^5\,\mathrm{W}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-41">
+<p class="stem"><span class="qn">41.</span> （4 分）</p>
+<p class="stem">此時通過延長線的總電流約為？</p>
+<div class="opts-row"><span class="opt">(A) $2.0\,\mathrm{A}$</span><span class="opt">(B) $10\,\mathrm{A}$</span><span class="opt">(C) $20\,\mathrm{A}$</span><span class="opt">(D) $110\,\mathrm{A}$</span><span class="opt">(E) $2200\,\mathrm{A}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-42">
+<p class="stem"><span class="qn">42.</span> （2 分，非選擇題）</p>
+<p class="stem">若延長線額定電流只有 $15\,\mathrm{A}$，請說明為何上述使用方式有安全疑慮。（寫出計算比較即可）</p>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 43–46 題　磁鐵與線圈</h2>
+<p>如文字描述：線圈兩端接電流計。將棒形磁鐵 N 極朝向線圈並快速插入，電流計指針向右偏；迅速抽出時，指針向左偏。磁鐵靜止在線圈中時，指針回到零。</p>
+<div class="q qn-43">
+<p class="stem"><span class="qn">43.</span> （2 分）</p>
+<p class="stem">磁鐵靜止在線圈中時電流計讀數為零，最合理的解釋為何？</p>
+<div class="opts-row"><span class="opt">(A) 穿過線圈的磁通量沒有變化，沒有持續感應電流</span><span class="opt">(B) 磁鐵沒有磁場</span><span class="opt">(C) 電流計只能測量電壓，不能測量電流</span><span class="opt">(D) 線圈在磁場中一定永遠有最大電流</span><span class="opt">(E) 靜止磁鐵會使電子全部消失</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-44">
+<p class="stem"><span class="qn">44.</span> （3 分）</p>
+<p class="stem">插入與抽出時指針偏轉方向相反，主要說明？</p>
+<div class="opts-row"><span class="opt">(A) 感應電流方向與磁通量增加或減少有關</span><span class="opt">(B) 電流沒有方向</span><span class="opt">(C) 磁鐵插入後質量變成負值</span><span class="opt">(D) 電流計壞掉，與電磁感應無關</span><span class="opt">(E) 只有抽出時才有磁場</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-45">
+<p class="stem"><span class="qn">45.</span> （3 分）</p>
+<p class="stem">若改以更快速度插入同一磁鐵，其他條件相同，感應電流通常如何？</p>
+<div class="opts-row"><span class="opt">(A) 變大，因為磁通量變化率較大</span><span class="opt">(B) 變小，因為速度愈快磁場愈弱</span><span class="opt">(C) 一定為零</span><span class="opt">(D) 方向必定消失，只剩電壓沒有電流</span><span class="opt">(E) 與速度完全無關</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-46">
+<p class="stem"><span class="qn">46.</span> （3 分，非選擇題）</p>
+<p class="stem">寫出一項影響感應電動勢大小的因素（除了磁鐵移動快慢以外亦可）。</p>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 47–49 題　鋅銅電池</h2>
+<p>簡易鋅銅電池：鋅片插入硫酸鋅溶液，銅片插入硫酸銅溶液，兩溶液以鹽橋連接，外電路以導線連接兩金屬片。</p>
+<div class="q qn-47">
+<p class="stem"><span class="qn">47.</span> （2 分）</p>
+<p class="stem">外電路中，電子主要流動方向為何？</p>
+<div class="opts-row"><span class="opt">(A) 由鋅極經外電路流向銅極</span><span class="opt">(B) 由銅極經外電路流向鋅極</span><span class="opt">(C) 電子只在鹽橋中流動，外電路沒有電子</span><span class="opt">(D) 電子不會移動</span><span class="opt">(E) 電子由溶液直接跳到空氣中</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-48">
+<p class="stem"><span class="qn">48.</span> （4 分）</p>
+<p class="stem">銅極表面發生的主要反應為何？</p>
+<div class="opts-row"><span class="opt">(A) $\mathrm{Cu^{2+}}+2e^-\rightarrow\mathrm{Cu}$</span><span class="opt">(B) $\mathrm{Cu}\rightarrow\mathrm{Cu^{2+}}+2e^-$</span><span class="opt">(C) $\mathrm{Zn^{2+}}+2e^-\rightarrow\mathrm{Zn}$</span><span class="opt">(D) $\mathrm{Zn}\rightarrow\mathrm{Zn^{2+}}+2e^-$</span><span class="opt">(E) $2\mathrm{H_2O}\rightarrow 2\mathrm{H_2}+\mathrm{O_2}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-49">
+<p class="stem"><span class="qn">49.</span> （2 分，非選擇題）</p>
+<p class="stem">鹽橋的一項功能為何？</p>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 50–52 題　神經傳導與離子</h2>
+<p>神經元靜止時，膜內相對膜外為負電位。受到足夠刺激後，鈉離子通道打開，鈉離子流入，膜電位迅速上升。</p>
+<div class="q qn-50">
+<p class="stem"><span class="qn">50.</span> （2 分）</p>
+<p class="stem">鈉離子流入細胞，主要造成？</p>
+<div class="opts-row"><span class="opt">(A) 膜去極化</span><span class="opt">(B) 膜電位永遠維持靜止值</span><span class="opt">(C) 細胞立刻進行減數分裂</span><span class="opt">(D) DNA 複製停止</span><span class="opt">(E) 血紅素釋放氧氣</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-51">
+<p class="stem"><span class="qn">51.</span> （3 分）</p>
+<p class="stem">動作電位沿軸突傳導後，神經元要恢復靜止膜電位，下列何者合理？</p>
+<div class="opts-row"><span class="opt">(A) 鉀離子外流等過程參與再極化</span><span class="opt">(B) 鈉離子必須全部變成質子</span><span class="opt">(C) 細胞膜必須完全消失</span><span class="opt">(D) 不需要離子幫浦或通道的參與</span><span class="opt">(E) 恢復過程與離子移動無關</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-52">
+<p class="stem"><span class="qn">52.</span> （4 分）</p>
+<p class="stem">下列何者最能說明「神經傳導依賴細胞膜內外的離子濃度差」？</p>
+<div class="opts-row"><span class="opt">(A) 若離子無法跨膜移動，動作電位難以產生</span><span class="opt">(B) 神經傳導只靠骨骼支撐，與離子無關</span><span class="opt">(C) 離子濃度差只存在於植物，動物神經沒有膜電位</span><span class="opt">(D) 動作電位是細胞壁振動造成的聲波</span><span class="opt">(E) 神經衝動就是紅血球在血管中流動</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 53–56 題　太陽風暴與電力系統</h2>
+<p>太陽閃焰發生後，大量帶電粒子抵達地球附近，可能引發磁暴。電力公司監測到高壓輸電線出現異常感應電流。</p>
+<div class="q qn-53">
+<p class="stem"><span class="qn">53.</span> （2 分）</p>
+<p class="stem">磁暴期間地磁場劇烈擾動，較可能直接影響？</p>
+<div class="opts-row"><span class="opt">(A) 依賴磁場定向的羅盤與部分通訊、電力設施</span><span class="opt">(B) 地球公轉週期立刻改變為 10 天</span><span class="opt">(C) 月球永遠不再反射太陽光</span><span class="opt">(D) 地殼岩石全部變成磁鐵礦</span><span class="opt">(E) 海洋潮汐完全由太陽黑子取代月球引力</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-54">
+<p class="stem"><span class="qn">54.</span> （3 分）</p>
+<p class="stem">輸電線出現異常感應電流，較接近哪一物理概念？</p>
+<div class="opts-row"><span class="opt">(A) 變動磁場可在導體迴路中產生感應電動勢</span><span class="opt">(B) 靜止不變的磁場一定在任何導線產生最大直流電流</span><span class="opt">(C) 電流與磁場完全無關</span><span class="opt">(D) 只有絕緣體才會電磁感應</span><span class="opt">(E) 感應電流只發生在真空，金屬導線不會</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-55">
+<p class="stem"><span class="qn">55.</span> （3 分）</p>
+<p class="stem">下列防災或應變作為，何者較合理？</p>
+<div class="opts-row"><span class="opt">(A) 關注太空天氣警報，必要時調整電網操作</span><span class="opt">(B) 磁暴來臨時把所有電器同時短路以保護電網</span><span class="opt">(C) 只要看到極光就必須立刻關閉地球磁場</span><span class="opt">(D) 磁暴與科技系統無關，不必監測</span><span class="opt">(E) 停電時用濕手直接拉扯高壓線較安全</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-56">
+<p class="stem"><span class="qn">56.</span> （4 分，非選擇題）</p>
+<p class="stem">請用「磁場變化」與「感應電流」兩個關鍵詞，寫出 40 字以內的因果說明，解釋磁暴為何可能影響輸電系統。</p>
+<div class="calc-space natural"></div>
+</div>
+<p><strong>試題結束</strong></p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

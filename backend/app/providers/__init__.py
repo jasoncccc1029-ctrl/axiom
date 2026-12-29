@@ -19,6 +19,7 @@ from app.providers.exceptions import (
 )
 from app.providers.factory import get_provider
 from app.providers.gemini import GeminiProvider
+from app.providers.groq import GroqProvider
 from app.providers.ollama import OllamaProvider
 from app.providers.openai import OpenAIProvider
 from app.providers.types import (
@@ -34,6 +35,7 @@ __all__ = [
     "OllamaProvider",
     "OpenAIProvider",
     "GeminiProvider",
+    "GroqProvider",
     "CloudProvider",
     "get_provider",
     "ProviderId",

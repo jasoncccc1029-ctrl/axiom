@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>英文模擬考第6回試題</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.calc-space { display: block; width: 100%; }
+body.exam.math .q { margin: 0.45em 0 0.15em; }
+body.exam.math .calc-space.single { height: 22mm; }
+body.exam.math .calc-space.multi { height: 22mm; }
+body.exam.math .calc-space.fill { height: 18mm; }
+body.exam.math .calc-space.mixed { height: 10mm; }
+body.exam.math .formula-line { margin: 0.55em 0; line-height: 1.75; }
+body.exam.math .q.qn-5,
+body.exam.math .q.qn-9,
+body.exam.math .q.qn-11,
+body.exam.math .q.qn-17,
+body.exam.math h2.fillsec,
+body.exam.math h3.fillsec { page-break-before: always; }
+body.exam.natural .q { margin: 0.45em 0 0.15em; }
+body.exam.natural .calc-space { height: 18mm; }
+h1.formula, h2.formula, h3.formula { page-break-before: always; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body class="exam english">
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考試題（自編練習）</h2>
+  <h3>英文考科</h3>
+  <p class="paper-no">第 6 回　試題</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：100 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    
+<p>選擇題計分方式：</p>
+<ul>
+<li>單選題：每題有 n 個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。</li>
+<li>多選題：每題有 n 個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯 k 個選項者，得該題 (n−2k)/n 的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。</li>
+</ul>
+
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">第壹部分、選擇題（占 62 分）</h1>
+<h2 class="sec">一、詞彙題（占 10 分）</h2>
+<div class="hint">說明：第 1 題至第 10 題為單選題，每題 1 分。</div>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> The new vaccine proved highly ______: in the trial, more than 90 percent of those who received it did not catch the disease.</p>
+<div class="opts-col"><p>(A) fragile　　(B) optional　　(C) effective　　(D) temporary</p></div>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> After weeks of heavy rain, the river ______ its banks and flooded the nearby farms.</p>
+<div class="opts-col"><p>(A) overlooked　　(B) overcame　　(C) overtook　　(D) overflowed</p></div>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> The museum guide asked visitors not to ______ the ancient pottery, because even a light touch could leave a mark.</p>
+<div class="opts-col"><p>(A) harvest　　(B) handle　　(C) hinder　　(D) honor</p></div>
+</div>
+<div class="q qn-4">
+<p class="stem"><span class="qn">4.</span> Scientists remain ______ about the exact cause of the sudden drop in the bird population; more data are still needed.</p>
+<div class="opts-col"><p>(A) uncertain　　(B) certain　　(C) curious　　(D) grateful</p></div>
+</div>
+<div class="q qn-5">
+<p class="stem"><span class="qn">5.</span> The coastal town has a ______ climate, with mild winters and cool summers that attract many older visitors.</p>
+<div class="opts-col"><p>(A) fierce　　(B) violent　　(C) extreme　　(D) moderate</p></div>
+</div>
+<div class="q qn-6">
+<p class="stem"><span class="qn">6.</span> To reduce plastic waste, the café now ______ customers who bring their own cups with a small discount.</p>
+<div class="opts-col"><p>(A) reminds　　(B) refuses　　(C) rewards　　(D) repairs</p></div>
+</div>
+<div class="q qn-7">
+<p class="stem"><span class="qn">7.</span> The rescue team worked through the night, ______ that someone might still be trapped under the fallen building.</p>
+<div class="opts-col"><p>(A) hiding　　(B) hoping　　(C) hiring　　(D) heating</p></div>
+</div>
+<div class="q qn-8">
+<p class="stem"><span class="qn">8.</span> Because the two reports ______ each other, the committee could not decide which one to trust.</p>
+<div class="opts-col"><p>(A) support　　(B) complete　　(C) confirm　　(D) contradict</p></div>
+</div>
+<div class="q qn-9">
+<p class="stem"><span class="qn">9.</span> The young engineer showed great ______ when she redesigned the water filter using only cheap, local materials.</p>
+<div class="opts-col"><p>(A) ingenuity　　(B) ignorance　　(C) innocence　　(D) injury</p></div>
+</div>
+<div class="q qn-10">
+<p class="stem"><span class="qn">10.</span> Many farmers now ______ weather apps before planting, since a sudden frost can destroy an entire crop.</p>
+<div class="opts-col"><p>(A) confuse　　(B) consume　　(C) consult　　(D) conceal</p></div>
+</div>
+<h2 class="sec">二、綜合測驗（占 10 分）</h2>
+<div class="hint">說明：第 11 題至第 20 題為單選題，每題 1 分。</div>
+<h3 class="sec">第 11 至 15 題為題組</h3>
+<p>On a dark summer night, a field of fireflies can look like a sky full of tiny moving stars. The light is not produced by fire or heat. Instead, it comes from a chemical reaction inside the insect’s body. Scientists call this natural glow bioluminescence. Fireflies use the flashes mainly to ______11______ mates. Each species has its own pattern of light, so a female can recognize a male of the same kind even when many insects are shining at once.</p>
+<p>In recent years, however, firefly numbers have ______12______ in many parts of the world. Bright city lights make it harder for the insects to see one another’s signals. Pesticides and the loss of wetlands have also ______13______ the places where fireflies live and lay eggs. As a result, some species that were once common are now rarely seen.</p>
+<p>Conservation groups are trying to ______14______ this decline. They ask people to turn off outdoor lights during the mating season and to protect streams and grasslands. If these simple steps are taken, fireflies may once again ______15______ the summer night.</p>
+<div class="q qn-11">
+<p class="stem"><span class="qn">11.</span> (A) escape　　(B) attract　　(C) attack　　(D) avoid</p>
+</div>
+<div class="q qn-12">
+<p class="stem"><span class="qn">12.</span> (A) increased　　(B) improved　　(C) declined　　(D) doubled</p>
+</div>
+<div class="q qn-13">
+<p class="stem"><span class="qn">13.</span> (A) protected　　(B) expanded　　(C) decorated　　(D) damaged</p>
+</div>
+<div class="q qn-14">
+<p class="stem"><span class="qn">14.</span> (A) ignore　　(B) reverse　　(C) celebrate　　(D) hide</p>
+</div>
+<div class="q qn-15">
+<p class="stem"><span class="qn">15.</span> (A) darken　　(B) empty　　(C) cover　　(D) light up</p>
+</div>
+<h3 class="sec">第 16 至 20 題為題組</h3>
+<p>Sleep is not simply a time when the body rests. While we sleep, the brain remains active and ______16______ important information from the day. Studies show that students who sleep well after studying remember more than those who stay up late to review. In other words, a good night’s sleep can ______17______ learning.</p>
+<p>During deep sleep, the brain sorts memories and ______18______ the ones that seem useful. At the same time, it clears away waste products that build up while we are awake. If a person does not get enough sleep, these processes are ______19______. The person may feel tired, find it hard to concentrate, and forget facts that were learned the day before.</p>
+<p>Doctors therefore advise teenagers to keep a regular sleep schedule. Going to bed and waking up at similar times each day helps the body ______20______ a healthy rhythm. Even a short nap can help, but it cannot fully replace a full night of sleep.</p>
+<div class="q qn-16">
+<p class="stem"><span class="qn">16.</span> (A) forgets　　(B) processes　　(C) invents　　(D) hides</p>
+</div>
+<div class="q qn-17">
+<p class="stem"><span class="qn">17.</span> (A) prevent　　(B) delay　　(C) strengthen　　(D) interrupt</p>
+</div>
+<div class="q qn-18">
+<p class="stem"><span class="qn">18.</span> (A) stores　　(B) sells　　(C) steals　　(D) spends</p>
+</div>
+<div class="q qn-19">
+<p class="stem"><span class="qn">19.</span> (A) improved　　(B) interrupted　　(C) invited　　(D) increased</p>
+</div>
+<div class="q qn-20">
+<p class="stem"><span class="qn">20.</span> (A) break　　(B) lose　　(C) ignore　　(D) maintain</p>
+</div>
+<h2 class="sec">三、文意選填（占 10 分）</h2>
+<div class="hint">說明：第 21 題至第 30 題為單選題，每題 1 分。請從下列選項中選出最適當者。每個選項最多使用一次。</div>
+<h3 class="sec">第 21 至 30 題為題組</h3>
+<p>Coral reefs are often called the rainforests of the sea. Although they cover less than one percent of the ocean floor, they ______21______ about a quarter of all marine species. Tiny animals called coral polyps build the reefs by producing hard skeletons. Over thousands of years, these skeletons pile up and ______22______ huge underwater structures.</p>
+<p>Reefs are important not only to fish but also to people. They protect coastlines from strong waves and ______23______ food and jobs for millions of families. In addition, scientists study reef organisms in the hope of finding new medicines.</p>
+<p>Unfortunately, many reefs are now in ______24______. Rising ocean temperatures cause coral bleaching, a process in which corals lose the colorful algae that live inside them. Without these algae, corals cannot get enough energy and may ______25______. Pollution, overfishing, and careless tourism add to the ______26______.</p>
+<p>There is still hope, however. Some communities have created marine ______27______ where fishing is limited. Scientists are also growing heat-resistant corals in laboratories and returning them to damaged reefs. If people reduce carbon emissions and treat the ocean with more ______28______, reefs may recover. The future of these colorful ecosystems will ______29______ on choices made today. Protecting coral reefs is not a luxury; it is a ______30______ for the health of the planet.</p>
+<div class="opts-col"><p>(A) provide　　(B) form　　(C) danger　　(D) die　　(E) pressure</p><p>(F) reserves　　(G) care　　(H) depend　　(I) necessity　　(J) support</p></div>
+<h2 class="sec">四、篇章結構（占 8 分）</h2>
+<div class="hint">說明：第 31 題至第 34 題為單選題，每題 2 分。請從下列選項中選出最適當者填入空格。有一個選項不會用到。</div>
+<h3 class="sec">第 31 至 34 題為題組</h3>
+<p>Migration is one of the most remarkable behaviors in the animal world. It is a regular, seasonal journey that many species make in order to survive.</p>
+<p>____31____ For birds, the journey often begins when days grow shorter and food becomes scarce. They store extra fat, gather in flocks, and then set off, sometimes flying day and night.</p>
+<p>____32____ Some birds travel only a short distance to a nearby valley. Others, such as the Arctic tern, fly from one end of the Earth to the other and back again each year.</p>
+<p>____33____ Sea turtles hatch on sandy beaches and then swim into the open ocean. Years later, the females return to the same beaches to lay their eggs. Scientists believe they use the Earth’s magnetic field as a map.</p>
+<p>____34____ If coastlines are covered with buildings and bright lights, young turtles may crawl toward the land instead of the sea. Protecting nesting beaches is therefore essential if these ancient travelers are to continue their journeys.</p>
+<div class="opts-col"><p>(A) The distances involved can vary greatly from species to species.</p><p>(B) Human activity now threatens several of these routes.</p><p>(C) Not all animals migrate in the same way or for the same reasons.</p><p>(D) Fish also migrate, but they never leave the water.</p><p>(E) Before they leave, many migrants prepare their bodies for the long trip.</p></div>
+<h2 class="sec">五、閱讀測驗（占 24 分）</h2>
+<div class="hint">說明：第 35 題至第 46 題為單選題，每題 2 分。</div>
+<h3 class="sec">第 35 至 38 題為題組</h3>
+<p>Octopuses are often described as the most intelligent animals without a backbone. They can open jars, solve simple puzzles, and even escape from tanks that seem tightly closed. For a long time, scientists found this surprising, because an octopus has a very different nervous system from that of a mammal. Much of its nerve tissue is not in the brain. Instead, a large share of it is spread through the eight arms. Each arm can taste, touch, and make some decisions almost on its own.</p>
+<p>This unusual design helps the octopus hunt. An arm can slip into a crack in a rock, feel for a crab, and pull it out while the rest of the body stays hidden. The animal can also change the color and texture of its skin in less than a second. These changes are used both to hide from enemies and to send signals to other octopuses.</p>
+<p>Researchers have also noticed that octopuses appear curious. In laboratory tests, some individuals spend extra time exploring new objects even when no food is offered as a reward. A few have been seen carrying coconut shells and later using them as shelters. Such behavior suggests that the animals can plan ahead, at least in a simple way.</p>
+<p>Still, octopus intelligence should not be judged only by human standards. An octopus lives a short life, often just one to two years, and it usually lives alone. It does not need language or long-term social groups. Its cleverness is shaped by the problems it faces: finding food, avoiding predators, and surviving in a changing underwater world. Studying these animals reminds us that intelligence can take more than one form.</p>
+<div class="q qn-35">
+<p class="stem"><span class="qn">35.</span> What is the main idea of this passage?</p>
+<div class="opts-col"><p>(A) Octopuses are dangerous hunters that should be kept away from people.</p><p>(B) Octopus intelligence is real, but it works differently from human intelligence.</p><p>(C) Scientists have proved that octopuses are smarter than most mammals.</p><p>(D) Octopuses live long lives because they can plan ahead.</p></div>
+</div>
+<div class="q qn-36">
+<p class="stem"><span class="qn">36.</span> According to the passage, why can an octopus arm act with some independence?</p>
+<div class="opts-col"><p>(A) Each arm has a small eye that watches for food.</p><p>(B) The octopus trains each arm separately from birth.</p><p>(C) A large share of its nerve tissue is located in the arms.</p><p>(D) The arms are controlled by other octopuses nearby.</p></div>
+</div>
+<div class="q qn-37">
+<p class="stem"><span class="qn">37.</span> Why does the writer mention coconut shells?</p>
+<div class="opts-col"><p>(A) To show that octopuses eat fruit that falls into the sea.</p><p>(B) To prove that octopuses copy human tool use exactly.</p><p>(C) To give an example of behavior that may involve planning.</p><p>(D) To explain why octopuses prefer to live on beaches.</p></div>
+</div>
+<div class="q qn-38">
+<p class="stem"><span class="qn">38.</span> Which of the following can be inferred from the last paragraph?</p>
+<div class="opts-col"><p>(A) Animals that live alone cannot be intelligent.</p><p>(B) Human tests are the only fair way to measure animal intelligence.</p><p>(C) An animal’s intelligence is closely related to the challenges of its life.</p><p>(D) Octopuses will soon develop language if they live longer.</p></div>
+</div>
+<h3 class="sec">第 39 至 42 題為題組</h3>
+<p>In 1928, the Scottish scientist Alexander Fleming returned to his laboratory after a holiday and noticed something unusual. One of the dishes in which he had been growing bacteria had been left uncovered. Mold had grown on part of the dish, and around that mold the bacteria had disappeared. Many researchers might have thrown the dish away. Fleming, however, decided to study it more carefully.</p>
+<p>He found that the mold produced a substance that could kill several kinds of harmful bacteria. He named the substance penicillin, after the mold <em>Penicillium</em>. At first, the discovery attracted little public attention. Penicillin was difficult to produce in large amounts, and Fleming did not have the equipment to purify it fully. For more than ten years, the mold juice remained mainly a laboratory curiosity.</p>
+<p>The situation changed during World War II. Wound infections were killing many soldiers, and doctors urgently needed a better treatment. A team of scientists in Oxford, including Howard Florey and Ernst Chain, developed methods to extract and purify penicillin. Later, factories in Britain and the United States learned how to produce the drug on a large scale. By the end of the war, penicillin was saving thousands of lives.</p>
+<p>The success of penicillin opened the age of antibiotics, medicines that fight bacterial infections. Diseases that had once been deadly, such as certain kinds of pneumonia, became much easier to treat. Yet the story also contains a warning. When antibiotics are used too often or incorrectly, some bacteria survive and become resistant. Today, doctors urge patients to take these medicines only when they are truly needed, so that the drugs discovered in the twentieth century will still work in the future.</p>
+<div class="q qn-39">
+<p class="stem"><span class="qn">39.</span> What is this passage mainly about?</p>
+<div class="opts-col"><p>(A) Alexander Fleming’s holiday plans in 1928.</p><p>(B) How penicillin was discovered and later put to wide use.</p><p>(C) Why mold is dangerous in hospital laboratories.</p><p>(D) The daily life of soldiers during World War II.</p></div>
+</div>
+<div class="q qn-40">
+<p class="stem"><span class="qn">40.</span> Why did penicillin remain little known for more than ten years after Fleming’s discovery?</p>
+<div class="opts-col"><p>(A) Fleming refused to share his findings with other scientists.</p><p>(B) The mold could kill only one rare type of bacteria.</p><p>(C) It was hard to produce and purify in useful amounts.</p><p>(D) Doctors already had a better medicine for wound infections.</p></div>
+</div>
+<div class="q qn-41">
+<p class="stem"><span class="qn">41.</span> According to the passage, what role did World War II play in the history of penicillin?</p>
+<div class="opts-col"><p>(A) It created an urgent medical need that pushed scientists to develop the drug.</p><p>(B) It caused the mold to appear for the first time in Fleming’s laboratory.</p><p>(C) It stopped factories from producing any new medicines.</p><p>(D) It proved that antibiotics were unnecessary for soldiers.</p></div>
+</div>
+<div class="q qn-42">
+<p class="stem"><span class="qn">42.</span> What warning does the writer give in the last paragraph?</p>
+<div class="opts-col"><p>(A) Penicillin should never be used to treat pneumonia.</p><p>(B) Mold should be grown in every hospital laboratory.</p><p>(C) Antibiotics may lose their power if they are used carelessly.</p><p>(D) Patients should take antibiotics every day to stay healthy.</p></div>
+</div>
+<h3 class="sec">第 43 至 46 題為題組</h3>
+<p>Every living thing on Earth follows rhythms. Some of these rhythms last a year, such as the blooming of flowers in spring. Others last about a day. The daily cycle of sleeping and waking is one example. Scientists call this roughly 24-hour pattern a circadian rhythm. The word <em>circadian</em> comes from Latin and means “about a day.”</p>
+<p>The human circadian rhythm is controlled mainly by a tiny group of cells in the brain. These cells act like an internal clock. They receive information from the eyes about light and darkness, and they help set the timing of sleep, body temperature, and the release of certain hormones. In the morning, light tells the clock that a new day has begun. At night, darkness allows the clock to prepare the body for rest.</p>
+<p>Modern life can disturb this clock. Bright screens late at night may trick the brain into thinking that it is still daytime. Shift workers who sleep during the day and stay awake at night often feel tired even after many hours in bed. Long-distance flights create a similar problem, commonly known as jet lag. After crossing several time zones, a traveler’s internal clock is still set to the old schedule, while the new city is already on a different one.</p>
+<p>Researchers suggest a few simple habits to keep the clock steady. Getting outdoor light in the morning, keeping a regular bedtime, and reducing screen use before sleep can all help. These habits will not remove every cause of tiredness, but they can make the body’s daily rhythm easier to follow. In a world full of artificial light, protecting the internal clock has become an important part of staying healthy.</p>
+<div class="q qn-43">
+<p class="stem"><span class="qn">43.</span> What is the passage mainly about?</p>
+<div class="opts-col"><p>(A) Why flowers bloom only in spring.</p><p>(B) How the body’s daily clock works and how modern life can disturb it.</p><p>(C) The history of the Latin language.</p><p>(D) Why shift workers earn more money than other workers.</p></div>
+</div>
+<div class="q qn-44">
+<p class="stem"><span class="qn">44.</span> According to the passage, what helps set the human circadian rhythm?</p>
+<div class="opts-col"><p>(A) The amount of food a person eats at lunch.</p><p>(B) Information about light and darkness received through the eyes.</p><p>(C) The number of hours a person spends exercising.</p><p>(D) The temperature of the room where a person sleeps.</p></div>
+</div>
+<div class="q qn-45">
+<p class="stem"><span class="qn">45.</span> What does “jet lag” refer to in the third paragraph?</p>
+<div class="opts-col"><p>(A) A delay caused by bad weather at the airport.</p><p>(B) The tired feeling that comes from carrying heavy luggage.</p><p>(C) A mismatch between a traveler’s internal clock and local time.</p><p>(D) A rule that limits how far a plane may fly in one day.</p></div>
+</div>
+<div class="q qn-46">
+<p class="stem"><span class="qn">46.</span> Which of the following habits does the writer recommend?</p>
+<div class="opts-col"><p>(A) Using bright screens until the moment one falls asleep.</p><p>(B) Sleeping at a different time every day to train the brain.</p><p>(C) Getting outdoor light in the morning and keeping a regular bedtime.</p><p>(D) Avoiding all outdoor light so that the eyes can rest.</p></div>
+</div>
+<h1 class="sec">第貳部分、混合題（占 10 分）</h1>
+<div class="hint">說明：本部分共有 1 題組。每一子題配分標於題末。請依指示作答。</div>
+<h3 class="sec">第 47 至 50 題為題組</h3>
+<p>The Harbor Science Center will hold its annual Night Lab this Saturday from 6:00 p.m. to 9:30 p.m. The event is free for visitors under 18 and costs NT$80 for adults. Four activity stations will be open. Visitors may join any station, but each station has a limited number of seats, so early arrival is advised.</p>
+<p><strong>Station A — Glow Lab</strong></p>
+<p>Visitors mix safe fluorescent materials and observe how some substances shine under ultraviolet light. This station is designed for children aged 8 and above. Parents must stay with children under 12.</p>
+<p><strong>Station B — Sleep Clock</strong></p>
+<p>A researcher explains how light affects the human body clock. Visitors keep a simple sleep diary for one week after the event and may return the diary to receive a small science notebook. This station is open to visitors aged 12 and above.</p>
+<p><strong>Station C — Reef Tank</strong></p>
+<p>Staff members describe coral bleaching and show a living reef tank. Visitors may not touch the animals. The talk lasts 25 minutes and begins every hour on the hour.</p>
+<p><strong>Station D — Night Sky</strong></p>
+<p>If the weather is clear, telescopes will be set up on the roof. If it rains, the station moves indoors and shows recorded images of planets instead. This station is open to all ages.</p>
+<div class="q qn-47">
+<p class="stem"><span class="qn">47.</span> According to the notice, how much does a 16-year-old visitor need to pay to enter Night Lab?</p>
+<p class="stem">（簡答題，2 分）</p>
+<p class="stem">________________________________________________________________</p>
+</div>
+<div class="q qn-48">
+<p class="stem"><span class="qn">48.</span> A family wants to attend a station where children under 12 must stay with a parent, and where visitors work with glowing materials. Which station should they choose? Write the station letter.</p>
+<p class="stem">（選擇題，2 分）</p>
+<p class="stem">________________________________________________________________</p>
+<p class="stem">49–50. 下列句子摘記上文重點。請從上文找出<strong>兩個單詞</strong>，分別填入空格，並視句型需要做適當的字形變化。每格限填一個單詞。（填充題，6 分，每格 3 分）</p>
+<p class="stem">Night Lab includes a talk on coral 49. If the weather is not clear, the Night Sky station will show 50. images of planets indoors.</p>
+</div>
+<h1 class="sec">第參部分、非選擇題（占 28 分）</h1>
+<h2 class="sec">一、中譯英（占 8 分）</h2>
+<div class="hint">說明：請將以下中文句子譯成正確、通順、達意的英文。每題 4 分。</div>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> 科學家發現，充足的睡眠有助於大腦整理白天所學的知識。</p>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 如果我們繼續污染海洋，許多海洋生物將難以生存。</p>
+</div>
+<h2 class="sec">二、英文作文（占 20 分）</h2>
+<div class="hint">說明：請依提示寫一篇英文作文，文長至少 120 個單詞（words），並須分段。</div>
+<p>提示：科技改變了人們獲取健康與科學知識的方式。請以此為主題寫一篇英文作文，文分兩段。第一段說明科技如何幫助人們了解健康或科學資訊；第二段說明過度依賴科技可能帶來的問題，並提出你的建議。</p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

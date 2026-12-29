@@ -108,3 +108,20 @@ def test_empty_learning_state_omitted():
         learning_state={"notes": "empty"},
     )
     assert "[TRUSTED LEARNING STATE]" not in text
+
+
+def test_conversation_history_included():
+    builder = ContextBuilder()
+    text = builder.build(
+        tool_outputs={},
+        mode="tutor",
+        conversation_history=[
+            {"role": "user", "content": "幫我出題"},
+            {"role": "assistant", "content": "好的，這是一個關於斜率的題目：…"},
+            {"role": "user", "content": "這題的答案是 2"},
+        ],
+    )
+    assert "[TRUSTED CONVERSATION HISTORY]" in text
+    assert "學生: 幫我出題" in text
+    assert "Axiom: 好的，這是一個關於斜率的題目" in text
+    assert "CONVERSATION HISTORY is present" in text or "ongoing thread" in text

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>自然模擬考第2回答案</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考參考答案（自編練習）</h2>
+  <h3>自然考科</h3>
+  <p class="paper-no">第 2 回　參考答案</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：110 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    <p>本冊提供選擇題答案、非選擇題參考答案與評分說明，供練習後核對。考試時請勿翻閱。</p>
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">學測自然考科模擬考 第2回　解答</h1>
+<p>本卷為自編練習用模擬考，非大考中心官方試題。範圍：必修物理、化學、生物、地球科學（含探究與實作）。</p>
+<hr>
+<h2 class="sec">答案一覽</h2>
+<h3 class="sec">第壹部分（每題 2 分）</h3>
+<table class="content"><tbody>
+<tr><th>題號</th><th>答案</th><th>題號</th><th>答案</th><th>題號</th><th>答案</th><th>題號</th><th>答案</th></tr>
+<tr><td>1</td><td>A</td><td>10</td><td>B</td><td>19</td><td>B</td><td>28</td><td>C</td></tr>
+<tr><td>2</td><td>A</td><td>11</td><td>B</td><td>20</td><td>C</td><td>29</td><td>B</td></tr>
+<tr><td>3</td><td>ABDE</td><td>12</td><td>ABCE</td><td>21</td><td>ABCE</td><td>30</td><td>ABDE</td></tr>
+<tr><td>4</td><td>A</td><td>13</td><td>B</td><td>22</td><td>C</td><td>31</td><td>B</td></tr>
+<tr><td>5</td><td>B</td><td>14</td><td>B</td><td>23</td><td>C</td><td>32</td><td>B</td></tr>
+<tr><td>6</td><td>ABDE</td><td>15</td><td>ABDE</td><td>24</td><td>ABDE</td><td>33</td><td>ABDE</td></tr>
+<tr><td>7</td><td>C</td><td>16</td><td>C</td><td>25</td><td>A</td><td>34</td><td>C</td></tr>
+<tr><td>8</td><td>A</td><td>17</td><td>A</td><td>26</td><td>B</td><td>35</td><td>A</td></tr>
+<tr><td>9</td><td>ABCE</td><td>18</td><td>ABCE</td><td>27</td><td>ABCE</td><td>36</td><td>ABDE</td></tr>
+</tbody></table>
+<p>多選題計分：答錯 \(k\) 個選項得 \(\dfrac{5-2k}{5}\) 題分；未作答或負分以 0 分計。</p>
+<h3 class="sec">第貳部分</h3>
+<table class="content"><tbody>
+<tr><th>題號</th><th>配分</th><th>答案／題型</th></tr>
+<tr><td>37</td><td>2</td><td>B</td></tr>
+<tr><td>38</td><td>4</td><td>B</td></tr>
+<tr><td>39</td><td>3</td><td>非選擇（見詳解）</td></tr>
+<tr><td>40</td><td>2</td><td>B</td></tr>
+<tr><td>41</td><td>2</td><td>B</td></tr>
+<tr><td>42</td><td>3</td><td>非選擇：3.0 V，相符</td></tr>
+<tr><td>43</td><td>4</td><td>B</td></tr>
+<tr><td>44</td><td>2</td><td>C</td></tr>
+<tr><td>45</td><td>2</td><td>A</td></tr>
+<tr><td>46</td><td>4</td><td>B</td></tr>
+<tr><td>47</td><td>3</td><td>非選擇（見詳解）</td></tr>
+<tr><td>48</td><td>2</td><td>B</td></tr>
+<tr><td>49</td><td>2</td><td>A</td></tr>
+<tr><td>50</td><td>2</td><td>非選擇（見詳解）</td></tr>
+<tr><td>51</td><td>4</td><td>A</td></tr>
+<tr><td>52</td><td>2</td><td>B</td></tr>
+<tr><td>53</td><td>4</td><td>B</td></tr>
+<tr><td>54</td><td>2</td><td>C</td></tr>
+<tr><td>55</td><td>3</td><td>非選擇（見詳解）</td></tr>
+<tr><td>56</td><td>4</td><td>B</td></tr>
+</tbody></table>
+<hr>
+<h2 class="sec">第壹部分詳解</h2>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> A**</p>
+<p class="stem">規模描述地震本身釋放能量的大小，同一次地震原則上只有一個規模；震度描述某地搖晃程度，會因距離、地質與建築物而不同。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> A**</p>
+<p class="stem">地球內部由外而內為地殼、地函、地核。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">3.</span> ABDE**</p>
+<p class="stem">許多火山分布在板塊邊界，如隱沒帶與張裂帶，故 C 錯誤。大屯火山群與北部張裂／岩漿活動及板塊構造背景有關。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">4.</span> A**</p>
+<p class="stem">S 波不能在液體中傳播，觀測顯示 S 波無法通過外地核，支持外地核為液態；P 波仍可通過。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">5.</span> B**</p>
+<p class="stem">春分或秋分時太陽直射赤道。赤道正午太陽仰角約 90°，緯度 \(\phi\) 處約為 \(90^\circ-\phi\)。緯度愈高，仰角愈小。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">6.</span> ABDE**</p>
+<p class="stem">地下水可在含水層中緩慢流動，故 C 錯誤。超抽地下水是地層下陷的常見原因。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">7.</span> C**</p>
+<p class="stem">恆星表面溫度愈高，輻射峰值愈偏短波，外觀較偏藍；溫度較低則偏紅。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">8.</span> A**</p>
+<p class="stem">表中流速愈高，懸浮泥沙濃度愈高，推論流速較高時攜沙能力通常較強。此為相關趨勢，仍須注意其他變因。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">9.</span> ABCE**</p>
+<p class="stem">月球不自行發光，我們看見的是反射的太陽光，故 D 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">10.</span> B**</p>
+<p class="stem">\(a=\dfrac{\Delta v}{\Delta t}=\dfrac{10-4.0}{2.0}=3.0\,\mathrm{m/s^2}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">11.</span> B**</p>
+<p class="stem">\(p=mv=0.50\times 4.0=2.0\,\mathrm{kg\cdot m/s}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">12.</span> ABCE**</p>
+<p class="stem">熱量與物體質量、比熱、溫度變化都有關。溫度高的小物體所含內能未必比較大物體多，也不能說「所含熱量一定較多」，故 D 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">13.</span> B**</p>
+<p class="stem">\(\lambda=v/f=340/170=2.0\,\mathrm{m}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">14.</span> B**</p>
+<p class="stem">\(I=V/R=6.0/3.0=2.0\,\mathrm{A}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">15.</span> ABDE**</p>
+<p class="stem">等速率圓周運動速率不變，但速度方向改變，加速度不為零，故 C 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">16.</span> C**</p>
+<p class="stem">\(Q=mc\Delta T=200\times 4.2\times 10=8400\,\mathrm{J}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">17.</span> A**</p>
+<p class="stem">距離由 1 m 增至 8 m，相對音量由 80 降至 10，顯示距離愈遠測得音量通常愈小。音叉頻率不會因測量距離而改變。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">18.</span> ABCE**</p>
+<p class="stem">導體中有可自由移動的電子，故 D 錯誤。摩擦起電是電子轉移，電荷守恆。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">19.</span> B**</p>
+<p class="stem">蒸餾水是化合物。氧氣是元素；空氣與黃銅是混合物。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">20.</span> C**</p>
+<p class="stem">化學平衡是動態平衡：正、逆反應仍進行，速率相等，濃度不再改變。濃度不必相等，反應物也不必耗盡。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">21.</span> ABCE**</p>
+<p class="stem">催化劑可重複參與反應，反應前後質量與化學性質大致不變，並非一定被消耗，故 D 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">22.</span> C**</p>
+<p class="stem">鎂與氧反應生成氧化鎂，Mg 氧化數由 0 變為 +2，屬氧化還原。A、B 是酸鹼或沉澱反應，氧化數未變；食鹽溶解不是化學氧化還原。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">23.</span> C**</p>
+<p class="stem">\([\mathrm{H^+}]=K_w/[\mathrm{OH^-}]=(1.0\times 10^{-14})/(1.0\times 10^{-3})=1.0\times 10^{-11}\,\mathrm{M}\)，\(\mathrm{pH}=11\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">24.</span> ABDE**</p>
+<p class="stem">純水可微弱解離出 \(\mathrm{H^+}\) 與 \(\mathrm{OH^-}\)，並非完全沒有離子，故 C 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">25.</span> A**</p>
+<p class="stem">同溫同壓下，氣體體積與莫耳數成正比，\(0.50\times 22.4=11.2\,\mathrm{L}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">26.</span> B**</p>
+<p class="stem">探究單一變因時，應固定其他條件，只改變濃度，並重複測量以提高可信度。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">27.</span> ABCE**</p>
+<p class="stem">有機化合物以碳為骨架，故 D 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">28.</span> C**</p>
+<p class="stem">DNA 中 A 與 T 配對、G 與 C 配對。U 出現在 RNA。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">29.</span> B**</p>
+<p class="stem">木質部負責水分與礦物質的向上運輸；韌皮部主要運輸有機養分。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">30.</span> ABDE**</p>
+<p class="stem">膽汁可乳化脂肪，本身不含消化脂肪的大量脂肪酶；脂肪酶主要來自胰液。故 C 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">31.</span> B**</p>
+<p class="stem">父親產生 \(I^A\) 或 \(i\) 配子，母親產生 \(I^B\) 或 \(i\) 配子，各 1/2。子女為 \(ii\) 的機率為 \(\dfrac{1}{2}\times\dfrac{1}{2}=\dfrac{1}{4}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">32.</span> B**</p>
+<p class="stem">肺泡與微血管壁很薄，氧與二氧化碳在此交換。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">33.</span> ABDE**</p>
+<p class="stem">光合作用需光，主要在白天進行，故 C 錯誤。植物白天仍進行呼吸作用。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">34.</span> C**</p>
+<p class="stem">生產者能行光合作用或化能合成，把無機物轉成有機物。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">35.</span> A**</p>
+<p class="stem">表中運動強度愈高，平均心率愈高，符合運動時需增加供氧的生理反應。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">36.</span> ABDE**</p>
+<p class="stem">同一物種個體間存在差異，這是天擇作用的基礎，故 C 錯誤。</p>
+</div>
+<hr>
+<h2 class="sec">第貳部分詳解</h2>
+<div class="q">
+<p class="stem"><span class="qn">37.</span> B**</p>
+<p class="stem">甲站震央距最近、震度最大；丁站最遠、震度最小。同一次地震規模相同。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">38.</span> B**</p>
+<p class="stem">甲站 S 波 10:00:12 到達，P 波 10:00:08 到達，時間差 4 秒。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">39.</span> 非選擇（3 分）**</p>
+<p class="stem"><strong>參考答案：</strong></p>
+<p class="stem">震度描述某地的搖晃程度，會隨震央距、地質、地形與建築物而改變，所以各站震度可以不同。規模描述地震震源釋放能量的大小，是地震本身的性質，因此同一次地震通常公布同一個規模。</p>
+<p class="stem"><strong>評分要點：</strong></p>
+</div>
+<ul>
+<li>說明震度是「某地」的搖晃程度（1 分）</li>
+<li>指出震度受距離或場址條件影響（1 分）</li>
+<li>說明規模對應地震能量／震源本身，同一次地震規模相同（1 分）</li>
+</ul>
+<div class="q">
+<p class="stem"><span class="qn">40.</span> B**</p>
+<p class="stem">室內避震應保護頭頸、遠離易碎物，並避免搭電梯或靠近窗邊。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">41.</span> B**</p>
+<p class="stem">歐姆定律 \(I=V/R\)。電壓固定時，電流與電阻成反比。表中電阻加倍，電流約減半。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">42.</span> 非選擇（3 分）**</p>
+<p class="stem"><strong>參考答案：</strong></p>
+<p class="stem">\(V=IR=0.30\,\mathrm{A}\times 10\,\Omega=3.0\,\mathrm{V}\)。</p>
+<p class="stem">計算結果與電池電壓約 3.0 V 相符。</p>
+<p class="stem"><strong>評分要點：</strong></p>
+</div>
+<ul>
+<li>使用 \(V=IR\)（1 分）</li>
+<li>正確代入得 3.0 V（1 分）</li>
+<li>與題幹電池電壓比較並得出相符結論（1 分）</li>
+</ul>
+<div class="q">
+<p class="stem"><span class="qn">43.</span> B**</p>
+<p class="stem">串聯總電阻 \(R=10+15=25\,\Omega\)，\(I=V/R=3.0/25=0.12\,\mathrm{A}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">44.</span> C**</p>
+<p class="stem">40 min 與 50 min 的 [HI] 皆為 0.80 M，濃度不再改變，可視為已達平衡。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">45.</span> A**</p>
+<p class="stem">平均速率 \(=\dfrac{0.40-0}{10}=0.040\,\mathrm{M/min}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">46.</span> B**</p>
+<p class="stem">平衡時濃度不變，是因為正、逆反應速率相等，反應並未停止。催化劑可縮短達平衡時間，但不改變平衡常數。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">47.</span> 非選擇（3 分）**</p>
+<p class="stem"><strong>參考答案：</strong></p>
+<p class="stem">0–10 min：\(\dfrac{0.40-0}{10}=0.040\,\mathrm{M/min}\)</p>
+<p class="stem">20–30 min：\(\dfrac{0.76-0.64}{10}=0.012\,\mathrm{M/min}\)</p>
+<p class="stem">後期反應物 \(\mathrm{H_2}\)、\(\mathrm{I_2}\) 濃度下降，有效碰撞減少，正反應速率變慢；同時逆反應逐漸明顯，淨生成 HI 的速率因此較慢。</p>
+<p class="stem"><strong>評分要點：</strong></p>
+</div>
+<ul>
+<li>正確算出 0.040 M/min（1 分）</li>
+<li>正確算出 0.012 M/min（1 分）</li>
+<li>以濃度下降或接近平衡解釋速率變慢（1 分）</li>
+</ul>
+<div class="q">
+<p class="stem"><span class="qn">48.</span> B**</p>
+<p class="stem">37°C 時碘液呈黃褐、幾乎無藍色，剩餘澱粉最少，代表酵素活性最高。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">49.</span> A**</p>
+<p class="stem">高溫可使蛋白質酵素變性，活性大幅下降，澱粉幾乎未被分解，故碘液呈深藍。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">50.</span> 非選擇（2 分）**</p>
+<p class="stem"><strong>參考答案：</strong></p>
+<p class="stem">自變因：溫度。</p>
+<p class="stem">應變變因：碘液呈色（或剩餘澱粉量／酵素活性）。</p>
+<p class="stem"><strong>評分要點：</strong> 自變因 1 分；應變變因 1 分。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">51.</span> A**</p>
+<p class="stem">汗液由液態變為氣態需吸收汽化熱，熱量來自皮膚，因此體表溫度下降。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">52.</span> B**</p>
+<p class="stem">相對濕度高時，空氣中水氣接近飽和，汗液蒸發變慢，散熱效率下降。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">53.</span> B**</p>
+<p class="stem">液態水汽化需吸收汽化熱；水氣凝結則放出熱量。人體散熱仍遵守能量守恆。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">54.</span> C**</p>
+<p class="stem">農曆十五前後通常可見滿月。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">55.</span> 非選擇（3 分）**</p>
+<p class="stem"><strong>參考答案：</strong></p>
+<p class="stem">初一前後為新月，月球位於地球與太陽之間附近，被陽光照亮的一面大致背對地球；且月球與太陽同方向，白天與太陽一起在天空，夜晚已落下，因此夜晚幾乎看不見月亮。</p>
+<p class="stem"><strong>評分要點：</strong></p>
+</div>
+<ul>
+<li>指出新月時日、月、地相對位置（1 分）</li>
+<li>說明亮面背對地球或朝向太陽一側（1 分）</li>
+<li>說明夜晚不易見到月亮（1 分）</li>
+</ul>
+<div class="q">
+<p class="stem"><span class="qn">56.</span> B**</p>
+<p class="stem">北半球面向南方時，上弦月通常右半邊亮。滿月全亮，下弦月左半邊亮，新月幾乎看不見。</p>
+</div>
+<hr>
+<h2 class="sec">計算與事實核對摘要</h2>
+<ul>
+<li>第 10 題：\(a=3.0\,\mathrm{m/s^2}\)</li>
+<li>第 11 題：\(p=2.0\,\mathrm{kg\cdot m/s}\)</li>
+<li>第 13 題：\(\lambda=2.0\,\mathrm{m}\)</li>
+<li>第 14 題：\(I=2.0\,\mathrm{A}\)</li>
+<li>第 16 題：\(Q=8400\,\mathrm{J}\)</li>
+<li>第 23 題：\(\mathrm{pH}=11\)</li>
+<li>第 25 題：11.2 L</li>
+<li>第 31 題：\(1/4\)</li>
+<li>第 38 題：4 s</li>
+<li>第 42 題：3.0 V</li>
+<li>第 43 題：25 Ω、0.12 A</li>
+<li>第 45 題：0.040 M/min</li>
+<li>第 47 題：0.040 M/min 與 0.012 M/min</li>
+</ul>
+<p>（解答結束）</p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

@@ -20,6 +20,8 @@ MIGRATION_IDS = (
     "006_problem_repository",
     "007_user_auth",
     "008_ai_usage_quota",
+    "009_gsat_community",
+    "010_cohort_platform",
 )
 
 ALTER_COLUMNS: dict[str, dict[str, str]] = {
@@ -85,6 +87,33 @@ ALTER_COLUMNS: dict[str, dict[str, str]] = {
         "concept": "VARCHAR(160)",
         "strategy": "VARCHAR(60)",
         "difficulty_level": "INTEGER",
+    },
+    "reference_books": {
+        "palette": "VARCHAR(40) NOT NULL DEFAULT ''",
+        "audience": "VARCHAR(120) NOT NULL DEFAULT ''",
+    },
+    "community_posts": {
+        "book_id": "INTEGER",
+        "anonymous": "BOOLEAN NOT NULL DEFAULT 0",
+        "hashtags": "VARCHAR(200) NOT NULL DEFAULT ''",
+        "topic": "VARCHAR(40) NOT NULL DEFAULT ''",
+        "exam_year": "VARCHAR(8) NOT NULL DEFAULT ''",
+        "question_no": "VARCHAR(20) NOT NULL DEFAULT ''",
+        "exam_type": "VARCHAR(40) NOT NULL DEFAULT ''",
+        "score_json": "TEXT NOT NULL DEFAULT '{}'",
+        "hidden": "BOOLEAN NOT NULL DEFAULT 0",
+        "group_id": "INTEGER",
+    },
+    "community_comments": {
+        "parent_id": "INTEGER",
+        "anonymous": "BOOLEAN NOT NULL DEFAULT 0",
+        "hidden": "BOOLEAN NOT NULL DEFAULT 0",
+    },
+    "community_profiles": {
+        "match_opt_in": "BOOLEAN NOT NULL DEFAULT 0",
+        "match_subjects": "VARCHAR(160) NOT NULL DEFAULT ''",
+        "match_slots": "VARCHAR(160) NOT NULL DEFAULT ''",
+        "share_progress": "BOOLEAN NOT NULL DEFAULT 0",
     },
 }
 

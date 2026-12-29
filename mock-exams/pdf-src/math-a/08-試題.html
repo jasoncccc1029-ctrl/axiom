@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>數學A模擬考第8回試題</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.calc-space { display: block; width: 100%; }
+body.exam.math .q { margin: 0.45em 0 0.15em; }
+body.exam.math .calc-space.single { height: 22mm; }
+body.exam.math .calc-space.multi { height: 22mm; }
+body.exam.math .calc-space.fill { height: 18mm; }
+body.exam.math .calc-space.mixed { height: 10mm; }
+body.exam.math .formula-line { margin: 0.55em 0; line-height: 1.75; }
+body.exam.math .q.qn-5,
+body.exam.math .q.qn-9,
+body.exam.math .q.qn-11,
+body.exam.math .q.qn-17,
+body.exam.math h2.fillsec,
+body.exam.math h3.fillsec { page-break-before: always; }
+body.exam.natural .q { margin: 0.45em 0 0.15em; }
+body.exam.natural .calc-space { height: 18mm; }
+h1.formula, h2.formula, h3.formula { page-break-before: always; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body class="exam math">
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考試題（自編練習）</h2>
+  <h3>數學A考科</h3>
+  <p class="paper-no">第 8 回　試題</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：100 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    
+<p>選擇（填）題計分方式：</p>
+<ul>
+<li>單選題：每題有 n 個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。</li>
+<li>多選題：每題有 n 個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯 k 個選項者，得該題 (n−2k)/n 的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。</li>
+<li>選填題每題有 n 個空格，須全部答對才給分，答錯不倒扣。</li>
+</ul>
+<p>※試題中參考的附圖均為示意圖，試題後附有參考公式及數值。</p>
+<p>選填題考生必須依各題的格式填答。例如答案為 3/8 時，應分別填入對應空格。</p>
+
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h2 class="sec">第壹部分、選擇（填）題（占85分）</h2>
+<h3 class="sec">一、單選題（占30分）</h3>
+<div class="hint">說明：第 1 題至第 6 題，每題 5 分。每題有 5 個選項，其中只有一個是正確或最適當的選項。</div>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> 方程式 |x − 3| = 2x − 1 的實根為何？</p>
+<div class="opts-row"><span class="opt">(1) −2</span><span class="opt">(2) 1/2</span><span class="opt">(3) 4/3</span><span class="opt">(4) 2</span><span class="opt">(5) 3</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 設 f(x) = x³ + ax + b。已知 f(1) = 4 且 f(−1) = 0，則 f(2) 之值為何？</p>
+<div class="opts-row"><span class="opt">(1) 6</span><span class="opt">(2) 8</span><span class="opt">(3) 10</span><span class="opt">(4) 12</span><span class="opt">(5) 14</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> 等比數列 3、6、12、⋯ 的前 6 項和為何？</p>
+<div class="opts-row"><span class="opt">(1) 93</span><span class="opt">(2) 126</span><span class="opt">(3) 189</span><span class="opt">(4) 192</span><span class="opt">(5) 381</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-4">
+<p class="stem"><span class="qn">4.</span> tan 75° 之值為何？</p>
+<div class="opts-row"><span class="opt">(1) √3</span><span class="opt">(2) 2 − √3</span><span class="opt">(3) 1 + √3</span><span class="opt">(4) 2 + √3</span><span class="opt">(5) 3 + √3</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-5">
+<p class="stem"><span class="qn">5.</span> 設矩陣 A = [[2, 1], [1, 3]]。試問 A² 的第 1 列第 2 行元素為何？</p>
+<div class="opts-row"><span class="opt">(1) 2</span><span class="opt">(2) 4</span><span class="opt">(3) 5</span><span class="opt">(4) 6</span><span class="opt">(5) 10</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-6">
+<p class="stem"><span class="qn">6.</span> 已知 log 2 ≈ 0.3010。試問 2²⁰ 是幾位數？</p>
+<div class="opts-row"><span class="opt">(1) 5</span><span class="opt">(2) 6</span><span class="opt">(3) 7</span><span class="opt">(4) 8</span><span class="opt">(5) 20</span></div>
+<div class="calc-space single"></div>
+</div>
+<h3 class="sec">二、多選題（占30分）</h3>
+<div class="hint">說明：第 7 題至第 12 題，每題 5 分。每題有 5 個選項，其中至少有一個是正確的選項。各選項獨立判定，所有選項均答對者得 5 分；答錯 k 個選項者得 5 × (5 − 2k)/5 分（即錯 1 個得 3 分、錯 2 個得 1 分）；答錯 3 個以上或未作答者得 0 分。</div>
+<div class="q qn-7">
+<p class="stem"><span class="qn">7.</span> 設線性變換 T(x, y) = (x + 2y, 2x + y)。試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) T(1, 0) = (1, 2)</span><span class="opt">(2) T 所對應矩陣的行列式為 −3</span><span class="opt">(3) T 保持圖形面積不變</span><span class="opt">(4) T 為可逆線性變換</span><span class="opt">(5) T(1, 1) = (3, 3)</span></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-8">
+<p class="stem"><span class="qn">8.</span> 設矩陣 A = [[1, 2], [3, 4]]、B = [[0, 1], [1, 0]]。試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) AB = [[2, 1], [4, 3]]</span><span class="opt">(2) AB = BA</span><span class="opt">(3) det(AB) = 2</span><span class="opt">(4) B² 等於二階單位矩陣</span><span class="opt">(5) A 的反矩陣存在</span></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-9">
+<p class="stem"><span class="qn">9.</span> 考慮指數函數 y = 2ˣ。試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) 圖形通過點 (0, 1)</span><span class="opt">(2) 圖形通過點 (1, 2)</span><span class="opt">(3) 定義域為全體實數</span><span class="opt">(4) 值域為 y &gt; 0</span><span class="opt">(5) y = 2ˣ 為奇函數</span></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-10">
+<p class="stem"><span class="qn">10.</span> 平面向量 u = (2, 1)、v = (−1, 2)。試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) u · v = 0</span><span class="opt">(2) |u| = |v|</span><span class="opt">(3) u 與 v 互相垂直</span><span class="opt">(4) |u + v| = √5</span><span class="opt">(5) |u − v| = √10</span></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-11">
+<p class="stem"><span class="qn">11.</span> 關於三階行列式的性質，試選出正確的選項。</p>
+<div class="opts-col"><p>(1) 將兩列互換，行列式變號</p><p>(2) 將某一列乘以常數 k，行列式也乘以 k</p><p>(3) 若有兩列相同，則行列式為 0</p><p>(4) 對任意兩個三階方陣 A、B，恒有 det(AB) = (det A)(det B)</p><p>(5) 對任意兩個三階方陣 A、B，恒有 det(A + B) = det A + det B</p></div>
+<div class="calc-space multi"></div>
+</div>
+<div class="q qn-12">
+<p class="stem"><span class="qn">12.</span> 關於兩組數據的相關係數 r，試選出正確的選項。</p>
+<div class="opts-row"><span class="opt">(1) −1 ≤ r ≤ 1</span><span class="opt">(2) r = 0 表示兩組數據無線性相關</span><span class="opt">(3) 若將其中一組數據全部乘以 −1，則 r 變號</span><span class="opt">(4) 若將其中一組數據全部加上常數 5，則 r 不變</span><span class="opt">(5) r = 0.9 表示一組數據增加時，另一組數據傾向減少</span></div>
+<div class="calc-space multi"></div>
+</div>
+<h3 class="sec fillsec">三、選填題（占25分）</h3>
+<div class="hint">說明：第 13 題至第 17 題，每題 5 分。答案須依格式填寫；分數須化為最簡分數。</div>
+<div class="q qn-13">
+<p class="stem"><span class="qn">13.</span> 矩陣 A = [[3, 1], [5, 2]] 的反矩陣中，第 1 列第 1 行元素為 <span class="blank">13-1</span> 。</p>
+<div class="calc-space fill"></div>
+</div>
+<div class="q qn-14">
+<p class="stem"><span class="qn">14.</span> 設線性變換 T(x, y) = (2x − y, x + 3y)。若 T(2, 1) = (p, q)，則 p + q 之值為 <span class="blank">14-1</span> 。</p>
+<div class="calc-space fill"></div>
+</div>
+<div class="q qn-15">
+<p class="stem"><span class="qn">15.</span> 三階行列式</p>
+<pre>| 2  1  0 |
+| 1  2  1 |
+| 0  1  2 |</pre>
+<p class="stem">之值為 <span class="blank">15-1</span> 。</p>
+<div class="calc-space fill"></div>
+</div>
+<div class="q qn-16">
+<p class="stem"><span class="qn">16.</span> 袋中有 4 顆紅球與 6 顆白球。以不放回方式取出 2 球，令 X 為取出的紅球數。則期望值 E(X) 為 <br><table class="fillkeep"><tr><td><table class="fillfrac"><tr><td class="fillnum"><span class="blank">16-1</span></td></tr><tr><td class="fillden"><span class="blank">16-2</span></td></tr></table></td></tr></table>。（化為最簡分數）</p>
+<div class="calc-space fill"></div>
+</div>
+<div class="q qn-17">
+<p class="stem"><span class="qn">17.</span> log₃ 54 − log₃ 2 之值為 <span class="blank">17-1</span> 。</p>
+<div class="calc-space fill"></div>
+</div>
+<h2 class="sec">第貳部分、混合題或非選擇題（占15分）</h2>
+<div class="hint">說明：第 18 題至第 20 題為題組。第 18 題為單選題，3 分；第 19、20 題為非選擇題，須寫出計算或推理過程，配分標於題末。</div>
+<p>設線性變換 T 將點 (1, 0) 映至 (2, 1)，將點 (0, 1) 映至 (−1, 2)。令 T 所對應的矩陣為 A。</p>
+<div class="q qn-18">
+<p class="stem"><span class="qn">18.</span> 試問 |det A| 之值為何？（單選題，3 分）</p>
+<div class="opts-row"><span class="opt">(1) 1</span><span class="opt">(2) 2</span><span class="opt">(3) 3</span><span class="opt">(4) 5</span><span class="opt">(5) 6</span></div>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-19">
+<p class="stem"><span class="qn">19.</span> 試求 T(3, 1)。（非選擇題，4 分）</p>
+<div class="calc-space single"></div>
+</div>
+<div class="q qn-20">
+<p class="stem"><span class="qn">20.</span> 試求矩陣 A 的反矩陣，並求滿足 T(x, y) = (1, 3) 的點 (x, y)。（非選擇題，8 分）</p>
+<div class="calc-space single"></div>
+</div>
+<h2 class="sec formula">參考公式及可能用到的數值</h2>
+<p class="formula-line">1. 一元二次方程式 ax² + bx + c = 0 的公式解：x = [−b ± √(b² − 4ac)] / (2a)</p>
+<p class="formula-line">2. 等差、等比數列求和公式</p>
+<p class="formula-line">3. 正弦定理與餘弦定理</p>
+<p class="formula-line">4. 和差角公式與二倍角公式</p>
+<p>tan(α ± β) = (tan α ± tan β) / (1 ∓ tan α tan β)</p>
+<p class="formula-line">5. 正餘弦疊合：a sin x + b cos x = √(a² + b²) sin(x + φ)</p>
+<p class="formula-line">6. 對數運算、換底公式；若 log N 的首數為 n，則 N 為 n + 1 位數（N ≥ 1）</p>
+<p class="formula-line">7. 點到直線、點到平面的距離公式</p>
+<p class="formula-line">8. 向量內積與外積</p>
+<p class="formula-line">9. 二階矩陣 [[a, b], [c, d]] 的行列式為 ad − bc；若行列式不為 0，反矩陣為 (1/(ad − bc)) [[d, −b], [−c, a]]</p>
+<p class="formula-line">10. 線性變換把圖形面積放大 |det A| 倍</p>
+<p class="formula-line">11. 期望值 E(X) = Σ xᵢ P(X = xᵢ)</p>
+<p class="formula-line">12. 條件機率與貝氏定理</p>
+<p class="formula-line">13. 參考數值：√2 ≈ 1.414，√3 ≈ 1.732，√5 ≈ 2.236，π ≈ 3.14</p>
+<p>log 2 ≈ 0.3010，log 3 ≈ 0.4771，log 5 ≈ 0.6990，log 7 ≈ 0.8451</p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

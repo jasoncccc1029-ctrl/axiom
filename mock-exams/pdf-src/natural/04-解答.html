@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>自然模擬考第4回答案</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考參考答案（自編練習）</h2>
+  <h3>自然考科</h3>
+  <p class="paper-no">第 4 回　參考答案</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：110 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    <p>本冊提供選擇題答案、非選擇題參考答案與評分說明，供練習後核對。考試時請勿翻閱。</p>
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">學測自然考科模擬考 第4回　解答</h1>
+<p>本卷為自編練習用模擬考，非大考中心官方試題。範圍：必修物理、化學、生物、地球科學（含探究與實作）。</p>
+<hr>
+<h2 class="sec">答案一覽</h2>
+<h3 class="sec">第壹部分（每題 2 分）</h3>
+<table class="content"><tbody>
+<tr><th>題號</th><th>答案</th><th>題號</th><th>答案</th><th>題號</th><th>答案</th><th>題號</th><th>答案</th></tr>
+<tr><td>1</td><td>B</td><td>10</td><td>C</td><td>19</td><td>B</td><td>28</td><td>A</td></tr>
+<tr><td>2</td><td>A</td><td>11</td><td>C</td><td>20</td><td>D</td><td>29</td><td>B</td></tr>
+<tr><td>3</td><td>ABCE</td><td>12</td><td>ABCE</td><td>21</td><td>ABCE</td><td>30</td><td>ABCE</td></tr>
+<tr><td>4</td><td>A</td><td>13</td><td>A</td><td>22</td><td>A</td><td>31</td><td>C</td></tr>
+<tr><td>5</td><td>B</td><td>14</td><td>B</td><td>23</td><td>B</td><td>32</td><td>C</td></tr>
+<tr><td>6</td><td>ABCE</td><td>15</td><td>ABCD</td><td>24</td><td>ABCE</td><td>33</td><td>ABCE</td></tr>
+<tr><td>7</td><td>B</td><td>16</td><td>C</td><td>25</td><td>A</td><td>34</td><td>C</td></tr>
+<tr><td>8</td><td>A</td><td>17</td><td>A</td><td>26</td><td>A</td><td>35</td><td>A</td></tr>
+<tr><td>9</td><td>ABCE</td><td>18</td><td>ABCE</td><td>27</td><td>ABCE</td><td>36</td><td>ABCE</td></tr>
+</tbody></table>
+<p>多選題計分：答錯 \(k\) 個選項得 \(\dfrac{5-2k}{5}\) 題分；未作答或負分以 0 分計。</p>
+<h3 class="sec">第貳部分</h3>
+<table class="content"><tbody>
+<tr><th>題號</th><th>配分</th><th>答案／題型</th></tr>
+<tr><td>37</td><td>2</td><td>B</td></tr>
+<tr><td>38</td><td>4</td><td>B</td></tr>
+<tr><td>39</td><td>3</td><td>非選擇（見詳解）</td></tr>
+<tr><td>40</td><td>2</td><td>B</td></tr>
+<tr><td>41</td><td>2</td><td>A</td></tr>
+<tr><td>42</td><td>3</td><td>非選擇：0.40 N</td></tr>
+<tr><td>43</td><td>4</td><td>C</td></tr>
+<tr><td>44</td><td>2</td><td>B</td></tr>
+<tr><td>45</td><td>2</td><td>A</td></tr>
+<tr><td>46</td><td>4</td><td>B</td></tr>
+<tr><td>47</td><td>3</td><td>非選擇：25.0 mL</td></tr>
+<tr><td>48</td><td>2</td><td>A</td></tr>
+<tr><td>49</td><td>2</td><td>A</td></tr>
+<tr><td>50</td><td>2</td><td>非選擇（見詳解）</td></tr>
+<tr><td>51</td><td>4</td><td>A</td></tr>
+<tr><td>52</td><td>2</td><td>C</td></tr>
+<tr><td>53</td><td>4</td><td>A</td></tr>
+<tr><td>54</td><td>2</td><td>A</td></tr>
+<tr><td>55</td><td>3</td><td>非選擇（見詳解）</td></tr>
+<tr><td>56</td><td>4</td><td>C</td></tr>
+</tbody></table>
+<hr>
+<h2 class="sec">第壹部分詳解</h2>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> B**</p>
+<p class="stem">地軸傾斜使一年中太陽直射緯度與晝夜長短改變，造成四季。日地距離變化不是四季主因。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> A**</p>
+<p class="stem">等壓線密集代表氣壓梯度大，風速通常較強。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">3.</span> ABCE**</p>
+<p class="stem">海水密度受溫度與鹽度影響：溫度較低或鹽度較高時密度通常較大。故 D 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">4.</span> A**</p>
+<p class="stem">河流流出山口、坡度變緩，流速下降，泥沙堆積形成沖積扇。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">5.</span> B**</p>
+<p class="stem">對流層氣溫大致隨高度增加而下降。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">6.</span> ABCE**</p>
+<p class="stem">板塊邊界是地震頻繁的地帶，故 D 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">7.</span> B**</p>
+<p class="stem">北半球北極星接近天球北極，仰角約等於當地緯度，可用於辨認北方。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">8.</span> A**</p>
+<p class="stem">正午向陽坡 34°C、背陽坡 26°C，向陽坡較熱，與日照差異相符。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">9.</span> ABCE**</p>
+<p class="stem">臭氧層可吸收大量紫外線，故 D 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">10.</span> C**</p>
+<p class="stem">\(s=\dfrac{1}{2}gt^2=\dfrac{1}{2}\times 10\times 2.0^2=20\,\mathrm{m}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">11.</span> C**</p>
+<p class="stem">靜止於水平地面，正向力與重力平衡：\(N=mg=5.0\times 10=50\,\mathrm{N}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">12.</span> ABCE**</p>
+<p class="stem">作用力與反作用力作用在不同物體上，不會在同一物體上互相抵消，故 D 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">13.</span> A**</p>
+<p class="stem">簡諧運動通過平衡點時位移為零，速率最大，回復力與加速度量值最小。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">14.</span> B**</p>
+<p class="stem">平面鏡成正立虛像，像距等於物距，大小與物相同。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">15.</span> ABCD**</p>
+<p class="stem">電功率與電壓、電流有關，故 E 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">16.</span> C**</p>
+<p class="stem">題幹已說明力與電流成正比，電流加倍則磁力變為 2 倍。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">17.</span> A**</p>
+<p class="stem">張力由 1 增至 9，波速由 20 m/s 增至 60 m/s。張力變 4 倍時波速變 2 倍，符合 \(v\propto\sqrt{T}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">18.</span> ABCE**</p>
+<p class="stem">色散顯示白光由多種色光組成，故 D 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">19.</span> B**</p>
+<p class="stem">原子序等於質子數。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">20.</span> D**</p>
+<p class="stem">食鹽水是混合物。純金、蒸餾水、二氧化碳可視為純物質。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">21.</span> ABCE**</p>
+<p class="stem">多數共價分子化合物不能導電，故 D 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">22.</span> A**</p>
+<p class="stem">\(n=CV=0.40\,\mathrm{mol/L}\times 0.250\,\mathrm{L}=0.10\,\mathrm{mol}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">23.</span> B**</p>
+<p class="stem">鹽酸與氫氧化鈉反應生成鹽與水，屬酸鹼中和。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">24.</span> ABCE**</p>
+<p class="stem">氧化數改變正是氧化還原的特徵，故 D 錯誤。\(\mathrm{Fe_2O_3}\) 中氧共 −6，兩鐵共 +6，各為 +3。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">25.</span> A**</p>
+<p class="stem">平均速率 \(=0.20/10=0.020\,\mathrm{mol/min}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">26.</span> A**</p>
+<p class="stem">溫度由 20°C 升至 80°C，溶解度由 32 增至 169 g/100 g 水。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">27.</span> ABCE**</p>
+<p class="stem">天然物質也可能有毒，不可任意排放，故 D 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">28.</span> A**</p>
+<p class="stem">原核細胞沒有核膜包圍的細胞核，DNA 位於擬核區域。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">29.</span> B**</p>
+<p class="stem">氣孔開閉影響蒸散與二氧化碳進入葉片。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">30.</span> ABCE**</p>
+<p class="stem">沒有酵素時，許多代謝反應在體溫下極慢，故 D 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">31.</span> C**</p>
+<p class="stem">減數分裂使染色體數目減半，人類配子有 23 條染色體。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">32.</span> C**</p>
+<p class="stem">抗體與特定抗原結合屬專一性防禦。皮膚、胃酸、吞噬作用屬非專一性防禦。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">33.</span> ABCE**</p>
+<p class="stem">植物能感受光與重力並產生向性，故 D 錯誤。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">34.</span> C**</p>
+<p class="stem">藻類行光合作用，屬生產者。小魚為初級消費者。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">35.</span> A**</p>
+<p class="stem">二氧化碳濃度升高，上浮時間變短，代表光合速率上升。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">36.</span> ABCE**</p>
+<p class="stem">RNA 參與轉錄與轉譯，與蛋白質合成密切相關，故 D 錯誤。</p>
+</div>
+<hr>
+<h2 class="sec">第貳部分詳解</h2>
+<div class="q">
+<p class="stem"><span class="qn">37.</span> B**</p>
+<p class="stem">中心氣壓 980 hPa、等壓線密集、伴隨鋒面與強風，符合颱風或強烈熱帶低壓特徵。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">38.</span> B**</p>
+<p class="stem">北半球低氣壓近地面氣流受科氏力影響，呈逆時針向內輻合。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">39.</span> 非選擇（3 分）**</p>
+<p class="stem"><strong>參考答案：</strong></p>
+<p class="stem">近中心等壓線密集，代表單位距離的氣壓差大，氣壓梯度力較強，因此近中心附近風速通常較大。</p>
+<p class="stem"><strong>評分要點：</strong></p>
+</div>
+<ul>
+<li>指出等壓線密集代表氣壓梯度大（1 分）</li>
+<li>連結氣壓梯度力與風速（1 分）</li>
+<li>結論為近中心風速較強（1 分）</li>
+</ul>
+<div class="q">
+<p class="stem"><span class="qn">40.</span> B**</p>
+<p class="stem">颱風接近時應遵守警報，遠離海邊、山區與溪流等危險區域。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">41.</span> A**</p>
+<p class="stem">質量由 0.40 kg 增至 0.80 kg，加速度由 1.00 降至 0.50 m/s²，質量愈大加速度愈小。且 \(ma\) 皆約 0.40 N，符合合力固定。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">42.</span> 非選擇（3 分）**</p>
+<p class="stem"><strong>參考答案：</strong></p>
+<p class="stem">\(F=ma=0.50\times 0.80=0.40\,\mathrm{N}\)。</p>
+<p class="stem">理想化條件例如：忽略空氣阻力，使計算所得合力可視為淨力。題幹已說明摩擦力經過校正。</p>
+<p class="stem"><strong>評分要點：</strong></p>
+</div>
+<ul>
+<li>使用 \(F=ma\)（1 分）</li>
+<li>正確得 0.40 N（1 分）</li>
+<li>寫出一項合理理想化條件（1 分）</li>
+</ul>
+<div class="q">
+<p class="stem"><span class="qn">43.</span> C**</p>
+<p class="stem">合力約 0.40 N，質量 0.40 kg 時 \(a=0.40/0.40=1.00\,\mathrm{m/s^2}\)，與表中數據一致。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">44.</span> B**</p>
+<p class="stem">\(C_1V_1=C_2V_2\)，\(2.00\times V_1=0.50\times 100\)，\(V_1=25.0\,\mathrm{mL}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">45.</span> A**</p>
+<p class="stem">稀釋只增加溶劑，溶質物質的量不變。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">46.</span> B**</p>
+<p class="stem">正確作法是把濃酸緩緩加入水中，再定容至所需體積並混合均勻。濃酸稀釋放熱，不可把水倒入濃酸。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">47.</span> 非選擇（3 分）**</p>
+<p class="stem"><strong>參考答案：</strong></p>
+<p class="stem">\(2.00\times V_1=0.50\times 100\)，\(V_1=25.0\,\mathrm{mL}\)。</p>
+<p class="stem">濃硫酸或濃鹽酸稀釋時會放熱；若把水倒入酸中，局部劇烈放熱可能使酸液濺出。酸入水可使熱量分散在較多水中，較安全。</p>
+<p class="stem"><strong>評分要點：</strong></p>
+</div>
+<ul>
+<li>正確列出稀釋關係（1 分）</li>
+<li>求得 25.0 mL（1 分）</li>
+<li>以放熱或濺液說明酸入水（1 分）</li>
+</ul>
+<div class="q">
+<p class="stem"><span class="qn">48.</span> A**</p>
+<p class="stem">30 分鐘時血糖升至 145 mg/dL，胰島素由 10 升至 45，明顯上升。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">49.</span> A**</p>
+<p class="stem">胰島素促進細胞攝取葡萄糖，並促進肝糖合成，使血糖下降。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">50.</span> 非選擇（2 分）**</p>
+<p class="stem"><strong>參考答案：</strong></p>
+<p class="stem">血糖先升高後，經胰島素調節又回到接近 90 mg/dL，顯示身體能把血糖維持在相對穩定範圍，此即恆定性。</p>
+<p class="stem"><strong>評分要點：</strong></p>
+</div>
+<ul>
+<li>指出血糖回到接近原值（1 分）</li>
+<li>連結調節機制或恆定性概念（1 分）</li>
+</ul>
+<div class="q">
+<p class="stem"><span class="qn">51.</span> A**</p>
+<p class="stem">水的比熱大，吸收或放出相同熱量時溫度變化較小，可緩和沿海氣溫日變化。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">52.</span> C**</p>
+<p class="stem">\(Q=mc\Delta T=500\times 4.2\times 2.0=4200\,\mathrm{J}\)。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">53.</span> A**</p>
+<p class="stem">比熱定義為單位質量物質溫度升高 1°C 所需熱量。比熱愈大，相同加熱下溫度變化愈小。熱自發由高溫流向低溫。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">54.</span> A**</p>
+<p class="stem">頁岩含海洋生物化石，最可能形成於古代海洋沉積環境。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">55.</span> 非選擇（3 分）**</p>
+<p class="stem"><strong>參考答案：</strong></p>
+<p class="stem">未受劇烈倒轉時，下層較老，故最下層礫岩最老。不整合代表沉積中斷，可能曾發生抬升、侵蝕或長時間無沉積，造成地質時間缺失。</p>
+<p class="stem"><strong>評分要點：</strong></p>
+</div>
+<ul>
+<li>指出礫岩最老（1 分）</li>
+<li>使用疊置或上下層關係（1 分）</li>
+<li>說明不整合代表時間缺失或侵蝕中斷（1 分）</li>
+</ul>
+<div class="q">
+<p class="stem"><span class="qn">56.</span> C**</p>
+<p class="stem">玄武岩是岩漿噴出地表後快速冷卻形成的噴出火成岩，晶體通常細小。</p>
+</div>
+<hr>
+<h2 class="sec">計算與事實核對摘要</h2>
+<ul>
+<li>第 10 題：20 m</li>
+<li>第 11 題：50 N</li>
+<li>第 22 題：0.10 mol</li>
+<li>第 24 題：\(\mathrm{Fe_2O_3}\) 中 Fe 為 +3</li>
+<li>第 25 題：0.020 mol/min</li>
+<li>第 41 題：\(0.40\times 1.00=0.50\times 0.80=0.80\times 0.50=0.40\,\mathrm{N}\)</li>
+<li>第 42 題：0.40 N</li>
+<li>第 43 題：1.00 m/s²</li>
+<li>第 44、47 題：25.0 mL</li>
+<li>第 52 題：4200 J</li>
+<li>第 17 題：張力 4 倍、波速 2 倍，符合 \(\sqrt{T}\)</li>
+</ul>
+<p>（解答結束）</p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>自然模擬考第9回試題</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.calc-space { display: block; width: 100%; }
+body.exam.math .q { margin: 0.45em 0 0.15em; }
+body.exam.math .calc-space.single { height: 22mm; }
+body.exam.math .calc-space.multi { height: 30mm; }
+body.exam.math .calc-space.fill { height: 18mm; }
+body.exam.math .calc-space.mixed { height: 10mm; }
+body.exam.math .formula-line { margin: 0.55em 0; line-height: 1.75; }
+body.exam.math .q.qn-5,
+body.exam.math .q.qn-9,
+body.exam.math .q.qn-11,
+body.exam.math .q.qn-17,
+body.exam.math h2.fillsec,
+body.exam.math h3.fillsec { page-break-before: always; }
+body.exam.natural .q { margin: 0.45em 0 0.15em; }
+body.exam.natural .calc-space { height: 18mm; }
+h1.formula, h2.formula, h3.formula { page-break-before: always; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body class="exam natural">
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考試題（自編練習）</h2>
+  <h3>自然考科</h3>
+  <p class="paper-no">第 9 回　試題</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：110 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    
+<p>選擇題計分方式：</p>
+<ul>
+<li>單選題：每題有 n 個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。</li>
+<li>多選題：每題有 n 個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯 k 個選項者，得該題 (n−2k)/n 的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。</li>
+</ul>
+
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">第壹部分、選擇題（占 72 分）</h1>
+<div class="hint">說明：第 1 至 36 題，含單選題與多選題，每題 2 分。</div>
+<h2 class="sec">地球科學（第 1–9 題）</h2>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> （單選題）</p>
+<p class="stem">生態系的能量最終主要來自？</p>
+<div class="opts-row"><span class="opt">(A) 地球內部放射性熱能，且與太陽無關</span><span class="opt">(B) 太陽輻射能，經生產者光合作用進入生態系</span><span class="opt">(C) 月球反射光，且夜間光合作用最強</span><span class="opt">(D) 潮汐摩擦，且只供應深海熱泉以外的所有生態系</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> （單選題）</p>
+<p class="stem">下列何者最能說明「氣候影響生態系分布」？</p>
+<div class="opts-col"><p>(A) 溫度與降水差異，使不同緯度出現苔原、森林、沙漠等不同生態系</p><p>(B) 氣候與生物分布完全無關</p><p>(C) 所有緯度的植被類型都相同</p><p>(D) 沙漠只出現在年雨量極高的赤道</p></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> （單選題）</p>
+<p class="stem">聖嬰現象可能改變某些海域的水溫與湧升流。這對當地漁業與海洋生態的影響，最合理的理解是？</p>
+<div class="opts-row"><span class="opt">(A) 物理環境改變可透過食物網影響生物族群</span><span class="opt">(B) 海洋生物完全不受水溫影響</span><span class="opt">(C) 湧升流改變只影響岩石，不影響浮游生物</span><span class="opt">(D) 聖嬰只改變陸地氣溫，與海洋無關</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-4">
+<p class="stem"><span class="qn">4.</span> （多選題）</p>
+<p class="stem">下列哪些屬於地球系統中，生物圈與其他圈層的交互作用？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 植物吸收二氧化碳，影響大氣組成</span><span class="opt">(B) 植物根部促進岩石風化，影響土壤形成</span><span class="opt">(C) 地球公轉造成四季，且與生物活動完全無關</span><span class="opt">(D) 海洋浮游植物行光合作用，影響碳循環</span><span class="opt">(E) 地核發電機效應產生磁場，且此過程由樹木年輪直接驅動</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-5">
+<p class="stem"><span class="qn">5.</span> （單選題）</p>
+<p class="stem">溫室效應增強使全球平均氣溫上升，對生態系較可能的影響是？</p>
+<div class="opts-row"><span class="opt">(A) 部分物種分布範圍可能往高緯或高海拔移動</span><span class="opt">(B) 所有物種都立刻演化出相同外形</span><span class="opt">(C) 生態系完全不受溫度影響</span><span class="opt">(D) 氣溫上升會使光合作用永遠停止</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-6">
+<p class="stem"><span class="qn">6.</span> （單選題）</p>
+<p class="stem">碳循環中，下列何者可將大氣二氧化碳轉入生物體？</p>
+<div class="opts-row"><span class="opt">(A) 光合作用</span><span class="opt">(B) 呼吸作用</span><span class="opt">(C) 燃燒</span><span class="opt">(D) 分解作用把有機物變成二氧化碳</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-7">
+<p class="stem"><span class="qn">7.</span> （多選題）</p>
+<p class="stem">下列有關水循環與生態的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 蒸發與蒸散可把水送回大氣</span><span class="opt">(B) 降水提供陸域生態系所需的淡水</span><span class="opt">(C) 水循環與太陽能無關</span><span class="opt">(D) 植物蒸散是水循環的一環</span><span class="opt">(E) 水循環只發生在海洋，陸地沒有降水</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-8">
+<p class="stem"><span class="qn">8.</span> （單選題）</p>
+<p class="stem">臺灣山高水深、氣候垂直變化明顯，因此可見？</p>
+<div class="opts-row"><span class="opt">(A) 從低海拔到高海拔出現不同植被帶</span><span class="opt">(B) 全島只有一種植被，與海拔無關</span><span class="opt">(C) 高山終年與平地溫度相同</span><span class="opt">(D) 植被分布只受經度影響，不受海拔影響</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-9">
+<p class="stem"><span class="qn">9.</span> （單選題）</p>
+<p class="stem">外來種入侵有時造成原生種減少。從生態觀點，較合理的原因是？</p>
+<div class="opts-row"><span class="opt">(A) 外來種可能競爭資源、捕食原生種或改變棲地</span><span class="opt">(B) 外來種一定對生態系有益，不會造成影響</span><span class="opt">(C) 原生種會自動變成外來種，因此數量不變</span><span class="opt">(D) 入侵只影響岩石風化速率，不影響生物</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">物理（第 10–18 題）</h2>
+<div class="q qn-10">
+<p class="stem"><span class="qn">10.</span> （單選題）</p>
+<p class="stem">植物行光合作用需要光。光屬於下列何種波？</p>
+<div class="opts-row"><span class="opt">(A) 力學波，必須有空氣才能傳播</span><span class="opt">(B) 電磁波，可在真空中傳播</span><span class="opt">(C) 只能在水中傳播的縱波</span><span class="opt">(D) 地震 S 波</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-11">
+<p class="stem"><span class="qn">11.</span> （單選題）</p>
+<p class="stem">綠葉看起來呈綠色，主要因為葉片？</p>
+<div class="opts-row"><span class="opt">(A) 大量吸收綠光，反射其他色光</span><span class="opt">(B) 反射或透射較多綠光，吸收較多紅光與藍紫光</span><span class="opt">(C) 不與任何色光作用</span><span class="opt">(D) 只吸收綠光並把綠光全部轉成熱，所以看起來是黑色</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-12">
+<p class="stem"><span class="qn">12.</span> （多選題）</p>
+<p class="stem">下列有關光的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 光在真空中速率約 $3.0\times 10^8\,\mathrm{m/s}$</span><span class="opt">(B) 光由空氣進入玻璃時，速率通常變小</span><span class="opt">(C) 光的反射遵守入射角等於反射角</span><span class="opt">(D) 光不能傳遞能量</span><span class="opt">(E) 可見光頻率範圍與無線電波完全相同</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-13">
+<p class="stem"><span class="qn">13.</span> （單選題）</p>
+<p class="stem">某可見光頻率為 $6.0\times 10^{14}\,\mathrm{Hz}$，在真空中波長約為？</p>
+<div class="opts-row"><span class="opt">(A) $2.0\times 10^{-7}\,\mathrm{m}$</span><span class="opt">(B) $5.0\times 10^{-7}\,\mathrm{m}$</span><span class="opt">(C) $5.0\times 10^{-6}\,\mathrm{m}$</span><span class="opt">(D) $2.0\times 10^{6}\,\mathrm{m}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-14">
+<p class="stem"><span class="qn">14.</span> （單選題）</p>
+<p class="stem">溫室中白天溫度較高，與玻璃或塑膠膜允許太陽光進入、並阻礙部分紅外線散失有關。此現象主要涉及？</p>
+<div class="opts-row"><span class="opt">(A) 輻射能量的吸收與再輻射</span><span class="opt">(B) 只有熱傳導，與輻射無關</span><span class="opt">(C) 核分裂</span><span class="opt">(D) 聲波共振</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-15">
+<p class="stem"><span class="qn">15.</span> （多選題）</p>
+<p class="stem">下列有關能量的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 光合作用把光能轉換為化學能</span><span class="opt">(B) 能量轉換過程中，總能量守恆</span><span class="opt">(C) 生物體可以創造能量，不需外界輸入</span><span class="opt">(D) 呼吸作用可將有機物中的化學能轉換，供生命活動利用</span><span class="opt">(E) 能量單位可以是焦耳</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-16">
+<p class="stem"><span class="qn">16.</span> （單選題）</p>
+<p class="stem">一隻鳥質量 $0.20\,\mathrm{kg}$，以 $5.0\,\mathrm{m/s}$ 水平飛行。其動能為何？</p>
+<div class="opts-row"><span class="opt">(A) $0.50\,\mathrm{J}$</span><span class="opt">(B) $1.0\,\mathrm{J}$</span><span class="opt">(C) $2.5\,\mathrm{J}$</span><span class="opt">(D) $5.0\,\mathrm{J}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-17">
+<p class="stem"><span class="qn">17.</span> （單選題）</p>
+<p class="stem">聲音在空氣中傳播。下列敘述何者正確？</p>
+<div class="opts-row"><span class="opt">(A) 聲音是力學波，需要介質</span><span class="opt">(B) 聲音可在真空中傳播</span><span class="opt">(C) 聲音是電磁波</span><span class="opt">(D) 聲速在空氣中約 $3.0\times 10^8\,\mathrm{m/s}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-18">
+<p class="stem"><span class="qn">18.</span> （多選題）</p>
+<p class="stem">調查野生動物時常用紅外線自動相機。下列敘述哪些合理？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 動物體溫可發出紅外線，相機可據此偵測</span><span class="opt">(B) 紅外線屬於電磁波</span><span class="opt">(C) 紅外線頻率高於可見光中的紫光</span><span class="opt">(D) 紅外線可在空氣中傳播</span><span class="opt">(E) 紅外線就是聲波，所以相機其實是麥克風</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">化學（第 19–27 題）</h2>
+<div class="q qn-19">
+<p class="stem"><span class="qn">19.</span> （單選題）</p>
+<p class="stem">DNA 與 RNA 都屬於？</p>
+<div class="opts-row"><span class="opt">(A) 核酸</span><span class="opt">(B) 脂質</span><span class="opt">(C) 多醣</span><span class="opt">(D) 無機鹽</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-20">
+<p class="stem"><span class="qn">20.</span> （單選題）</p>
+<p class="stem">蛋白質的基本組成單位是？</p>
+<div class="opts-row"><span class="opt">(A) 胺基酸</span><span class="opt">(B) 核苷酸</span><span class="opt">(C) 葡萄糖</span><span class="opt">(D) 脂肪酸</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-21">
+<p class="stem"><span class="qn">21.</span> （多選題）</p>
+<p class="stem">下列有關醣類的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 葡萄糖是單醣</span><span class="opt">(B) 澱粉是植物常見的儲存多醣</span><span class="opt">(C) 纖維素是植物細胞壁的重要成分</span><span class="opt">(D) 所有醣類都是蛋白質</span><span class="opt">(E) 蔗糖不是醣類，而是脂質</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-22">
+<p class="stem"><span class="qn">22.</span> （單選題）</p>
+<p class="stem">光合作用的簡化反應式為 $6\mathrm{CO_2}+6\mathrm{H_2O}\rightarrow\mathrm{C_6H_{12}O_6}+6\mathrm{O_2}$。此反應需要？</p>
+<div class="opts-row"><span class="opt">(A) 光能與葉綠素等條件配合</span><span class="opt">(B) 完全黑暗且不需任何色素</span><span class="opt">(C) 只在動物粒線體進行</span><span class="opt">(D) 不需要水</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-23">
+<p class="stem"><span class="qn">23.</span> （單選題）</p>
+<p class="stem">有機物燃燒通常需要氧氣，產物常包含二氧化碳與水。這說明有機物多含？</p>
+<div class="opts-row"><span class="opt">(A) 碳與氫</span><span class="opt">(B) 只有氦</span><span class="opt">(C) 只有金屬鈉</span><span class="opt">(D) 只有氯且不含碳</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-24">
+<p class="stem"><span class="qn">24.</span> （多選題）</p>
+<p class="stem">下列哪些屬於生物體常見的有機化合物？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 葡萄糖</span><span class="opt">(B) 蛋白質</span><span class="opt">(C) 氯化鈉</span><span class="opt">(D) DNA</span><span class="opt">(E) 水</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-25">
+<p class="stem"><span class="qn">25.</span> （單選題）</p>
+<p class="stem">酵素催化反應時，下列敘述何者正確？</p>
+<div class="opts-row"><span class="opt">(A) 酵素可降低活化能，加快反應</span><span class="opt">(B) 酵素使反應平衡常數一定變成無限大</span><span class="opt">(C) 酵素本身一定是醣類，不是蛋白質</span><span class="opt">(D) 酵素在反應中被永久消耗，不能再使用</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-26">
+<p class="stem"><span class="qn">26.</span> （單選題）</p>
+<p class="stem">脂質不溶於水，可溶於部分有機溶劑。下列何者屬於脂質？</p>
+<div class="opts-row"><span class="opt">(A) 脂肪</span><span class="opt">(B) 葡萄糖</span><span class="opt">(C) 食鹽</span><span class="opt">(D) 胺基酸</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-27">
+<p class="stem"><span class="qn">27.</span> （多選題）</p>
+<p class="stem">下列有關碳原子的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 碳可形成四個共價鍵</span><span class="opt">(B) 碳可互相連接形成鏈狀或環狀結構</span><span class="opt">(C) 有機化合物以碳為骨架</span><span class="opt">(D) 碳原子序為 8</span><span class="opt">(E) 二氧化碳不是含碳化合物</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">生物（第 28–36 題）</h2>
+<div class="q qn-28">
+<p class="stem"><span class="qn">28.</span> （單選題）</p>
+<p class="stem">孟德爾以豌豆進行雜交實驗。若高莖對矮莖為顯性，純品系高莖與純品系矮莖雜交，子一代外表型為何？</p>
+<div class="opts-row"><span class="opt">(A) 全部高莖</span><span class="opt">(B) 全部矮莖</span><span class="opt">(C) 一半高莖、一半矮莖</span><span class="opt">(D) 全部中莖</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-29">
+<p class="stem"><span class="qn">29.</span> （單選題）</p>
+<p class="stem">承上題，子一代自花授粉，子二代高莖：矮莖的理論比例最接近？</p>
+<div class="opts-row"><span class="opt">(A) 1：1</span><span class="opt">(B) 3：1</span><span class="opt">(C) 1：3</span><span class="opt">(D) 9：3：3：1</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-30">
+<p class="stem"><span class="qn">30.</span> （多選題）</p>
+<p class="stem">下列有關 DNA 的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) DNA 是多數生物的遺傳物質</span><span class="opt">(B) DNA 由核苷酸組成</span><span class="opt">(C) 雙股 DNA 中，A 與 T 配對、G 與 C 配對</span><span class="opt">(D) DNA 只存在植物，動物沒有 DNA</span><span class="opt">(E) DNA 的糖是核糖，RNA 的糖是去氧核糖</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-31">
+<p class="stem"><span class="qn">31.</span> （單選題）</p>
+<p class="stem">減數分裂的重要結果之一是？</p>
+<div class="opts-row"><span class="opt">(A) 產生染色體數目減半的配子</span><span class="opt">(B) 使體細胞染色體數目加倍</span><span class="opt">(C) 只發生在細菌，真核生物沒有減數分裂</span><span class="opt">(D) 產生兩個染色體數目與母細胞相同的皮膚細胞</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-32">
+<p class="stem"><span class="qn">32.</span> （單選題）</p>
+<p class="stem">同一物種不同個體間的差異，根本來源之一是？</p>
+<div class="opts-col"><p>(A) 遺傳物質的變異</p><p>(B) 所有個體 DNA 序列完全相同，差異只來自影子</p><p>(C) 染色體數目在同一物種中可以任意改變而仍屬同一物種，且與遺傳無關</p><p>(D) 變異不能遺傳，因此與演化無關</p></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-33">
+<p class="stem"><span class="qn">33.</span> （多選題）</p>
+<p class="stem">下列有關族群與群集的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-row"><span class="opt">(A) 族群是同一時間、同一地區的同種生物個體</span><span class="opt">(B) 群集包含同一地區的多個族群</span><span class="opt">(C) 掠食、競爭、共生都是種間交互作用</span><span class="opt">(D) 族群密度與出生、死亡、遷入、遷出無關</span><span class="opt">(E) 群集中的物種彼此沒有交互作用</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-34">
+<p class="stem"><span class="qn">34.</span> （單選題）</p>
+<p class="stem">在食物鏈「草 → 兔 → 狐」中，兔屬於？</p>
+<div class="opts-row"><span class="opt">(A) 生產者</span><span class="opt">(B) 初級消費者</span><span class="opt">(C) 次級消費者</span><span class="opt">(D) 分解者</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-35">
+<p class="stem"><span class="qn">35.</span> （單選題）</p>
+<p class="stem">生物多樣性通常包含？</p>
+<div class="opts-row"><span class="opt">(A) 遺傳多樣性、物種多樣性與生態系多樣性</span><span class="opt">(B) 只有岩石種類的多樣性</span><span class="opt">(C) 只有氣候類型，與生物無關</span><span class="opt">(D) 只有人工建築物的多樣性</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-36">
+<p class="stem"><span class="qn">36.</span> （多選題）</p>
+<p class="stem">下列有關天擇的敘述，哪些正確？（應選 2 項或以上）</p>
+<div class="opts-col"><p>(A) 天擇作用於可遺傳的變異</p><p>(B) 適應環境的個體較可能留下較多後代</p><p>(C) 天擇使族群的遺傳組成可能隨時間改變</p><p>(D) 天擇直接改變單一無法遺傳的後天外傷，並使之遺傳</p><p>(E) 天擇不需要過度繁殖或生存競爭的概念即可完全描述，且與繁殖差異無關</p></div>
+<div class="calc-space natural"></div>
+</div>
+<h1 class="sec">第貳部分、混合題（占 56 分）</h1>
+<div class="hint">說明：本部分共 6 題組，請依各題配分作答。</div>
+<h2 class="sec">第 37–39 題　探究與實作：樣區法估計族群</h2>
+<p>學生在草地以 $1\,\mathrm{m}\times 1\,\mathrm{m}$ 樣框調查某種野花，結果如下：</p>
+<table class="content"><tbody>
+<tr><th>樣框</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><td>株數</td><td>4</td><td>6</td><td>5</td><td>3</td><td>7</td></tr>
+</tbody></table>
+<p>調查區總面積為 $200\,\mathrm{m^2}$。</p>
+<div class="q qn-37">
+<p class="stem"><span class="qn">37.</span> （2 分）</p>
+<p class="stem">五個樣框的平均密度為何？</p>
+<div class="opts-row"><span class="opt">(A) $3$ 株$/\mathrm{m^2}$</span><span class="opt">(B) $5$ 株$/\mathrm{m^2}$</span><span class="opt">(C) $7$ 株$/\mathrm{m^2}$</span><span class="opt">(D) $25$ 株$/\mathrm{m^2}$</span><span class="opt">(E) $200$ 株$/\mathrm{m^2}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-38">
+<p class="stem"><span class="qn">38.</span> （3 分）</p>
+<p class="stem">若平均密度可代表全區，野花總株數估計值為何？</p>
+<div class="opts-row"><span class="opt">(A) 25</span><span class="opt">(B) 200</span><span class="opt">(C) 500</span><span class="opt">(D) 1000</span><span class="opt">(E) 2000</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-39">
+<p class="stem"><span class="qn">39.</span> （3 分，非選擇題）</p>
+<p class="stem">寫出樣區法的一項限制或注意事項。</p>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 40–42 題　單基因遺傳</h2>
+<p>某植物花色由一對等位基因控制，紅花（R）對白花（r）為顯性。一株紅花與一株白花雜交，子代紅花與白花各約一半。</p>
+<div class="q qn-40">
+<p class="stem"><span class="qn">40.</span> （2 分）</p>
+<p class="stem">親代紅花的基因型最可能是？</p>
+<div class="opts-row"><span class="opt">(A) RR</span><span class="opt">(B) Rr</span><span class="opt">(C) rr</span><span class="opt">(D) RR 或 rr</span><span class="opt">(E) 無法形成配子</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-41">
+<p class="stem"><span class="qn">41.</span> （4 分）</p>
+<p class="stem">若親代紅花為 Rr，其產生的配子類型與比例為何？</p>
+<div class="opts-row"><span class="opt">(A) 全部 R</span><span class="opt">(B) 全部 r</span><span class="opt">(C) R 與 r 各約 $\dfrac{1}{2}$</span><span class="opt">(D) 全部 Rr</span><span class="opt">(E) RR 與 rr 各半</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-42">
+<p class="stem"><span class="qn">42.</span> （2 分，非選擇題）</p>
+<p class="stem">寫出上述雜交（Rr × rr）子代的基因型比例。</p>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 43–46 題　食物網與能量</h2>
+<p>某池塘食物網簡化如下：</p>
+<p>浮游植物 → 浮游動物 → 小魚 → 大魚</p>
+<p>浮游植物 → 螺 → 小魚</p>
+<p>能量傳遞效率以 10% 估算。若浮游植物固定的能量為 $10000\,\mathrm{kJ}$，且只考慮「浮游植物 → 浮游動物 → 小魚 → 大魚」這條鏈。</p>
+<div class="q qn-43">
+<p class="stem"><span class="qn">43.</span> （2 分）</p>
+<p class="stem">浮游動物可獲得的能量約為？</p>
+<div class="opts-row"><span class="opt">(A) $10\,\mathrm{kJ}$</span><span class="opt">(B) $100\,\mathrm{kJ}$</span><span class="opt">(C) $1000\,\mathrm{kJ}$</span><span class="opt">(D) $10000\,\mathrm{kJ}$</span><span class="opt">(E) $100000\,\mathrm{kJ}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-44">
+<p class="stem"><span class="qn">44.</span> （3 分）</p>
+<p class="stem">大魚可獲得的能量約為？</p>
+<div class="opts-row"><span class="opt">(A) $1\,\mathrm{kJ}$</span><span class="opt">(B) $10\,\mathrm{kJ}$</span><span class="opt">(C) $100\,\mathrm{kJ}$</span><span class="opt">(D) $1000\,\mathrm{kJ}$</span><span class="opt">(E) $10000\,\mathrm{kJ}$</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-45">
+<p class="stem"><span class="qn">45.</span> （3 分）</p>
+<p class="stem">若池塘優養化使浮游植物暴增後大量死亡，分解作用旺盛，最可能先出現？</p>
+<div class="opts-row"><span class="opt">(A) 溶氧下降，魚類可能缺氧</span><span class="opt">(B) 溶氧立刻升到飽和以上且永不下降</span><span class="opt">(C) 大魚數量一定立刻增加到無限</span><span class="opt">(D) 浮游植物停止呼吸，水中氧氣不再被消耗</span><span class="opt">(E) 能量傳遞效率變成 100%</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-46">
+<p class="stem"><span class="qn">46.</span> （3 分，非選擇題）</p>
+<p class="stem">寫出分解者在此池塘生態系中的一項功能。</p>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 47–49 題　DNA 與蛋白質</h2>
+<p>某段 DNA 模板股序列為：3&#x27;-TAC GGA TTT-5&#x27;</p>
+<p>轉錄時，RNA 與模板股互補，且 RNA 以 U 取代 T。</p>
+<div class="q qn-47">
+<p class="stem"><span class="qn">47.</span> （2 分）</p>
+<p class="stem">此模板股轉錄出的 mRNA 序列為何？</p>
+<div class="opts-row"><span class="opt">(A) 5&#x27;-AUG CCU AAA-3&#x27;</span><span class="opt">(B) 5&#x27;-TAC GGA TTT-3&#x27;</span><span class="opt">(C) 5&#x27;-ATG CCT AAA-3&#x27;</span><span class="opt">(D) 5&#x27;-UAC GGA UUU-3&#x27;</span><span class="opt">(E) 5&#x27;-AUG CCU AAA-5&#x27;</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-48">
+<p class="stem"><span class="qn">48.</span> （4 分）</p>
+<p class="stem">若 AUG 為起始密碼並對應甲硫胺酸，此 mRNA 含幾個密碼子？</p>
+<div class="opts-row"><span class="opt">(A) 1</span><span class="opt">(B) 2</span><span class="opt">(C) 3</span><span class="opt">(D) 9</span><span class="opt">(E) 27</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-49">
+<p class="stem"><span class="qn">49.</span> （2 分，非選擇題）</p>
+<p class="stem">寫出 DNA 雙股中與「A」配對的鹼基名稱或代號。</p>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 50–52 題　族群成長</h2>
+<p>某封閉島嶼引入 20 隻鹿，前幾年數量快速增加，後來增加趨緩，約在 400 隻附近波動。</p>
+<div class="q qn-50">
+<p class="stem"><span class="qn">50.</span> （2 分）</p>
+<p class="stem">後期數量趨緩，最合理的原因是？</p>
+<div class="opts-row"><span class="opt">(A) 資源有限，環境阻力增加</span><span class="opt">(B) 鹿不再需要食物</span><span class="opt">(C) 出生率永遠大於死亡率且差距持續擴大</span><span class="opt">(D) 島嶼面積無限增大</span><span class="opt">(E) 族群成長與資源無關</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-51">
+<p class="stem"><span class="qn">51.</span> （3 分）</p>
+<p class="stem">400 隻最接近下列哪一概念？</p>
+<div class="opts-row"><span class="opt">(A) 環境負荷量</span><span class="opt">(B) 基因突變率</span><span class="opt">(C) 染色體數目</span><span class="opt">(D) 光合作用速率的單位</span><span class="opt">(E) 潮差</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-52">
+<p class="stem"><span class="qn">52.</span> （4 分）</p>
+<p class="stem">下列何者最可能使鹿的環境負荷量下降？</p>
+<div class="opts-row"><span class="opt">(A) 乾旱使植物生產量大幅減少</span><span class="opt">(B) 食物突然無限增加且疾病消失</span><span class="opt">(C) 棲地面積擴大且水質改善</span><span class="opt">(D) 天敵全部消失且資源增加</span><span class="opt">(E) 出生所需資源變得更容易取得</span></div>
+<div class="calc-space natural"></div>
+</div>
+<h2 class="sec">第 53–56 題　氣候暖化與物種分布</h2>
+<p>研究紀錄顯示，某山區蝴蝶在過去 30 年，平均分布海拔上升約 $80\,\mathrm{m}$。同期該山區夏季平均氣溫上升。</p>
+<div class="q qn-53">
+<p class="stem"><span class="qn">53.</span> （2 分）</p>
+<p class="stem">此現象較合理的解釋是？</p>
+<div class="opts-row"><span class="opt">(A) 暖化使適合生存的溫度帶往高海拔移動</span><span class="opt">(B) 蝴蝶分布與溫度無關，海拔上升純屬隨機且與氣候無關</span><span class="opt">(C) 氣溫上升使高山比平地更熱，蝴蝶因此向下移動</span><span class="opt">(D) 蝴蝶不會移動，所以海拔不可能改變</span><span class="opt">(E) 暖化只影響海洋，不影響陸域昆蟲</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-54">
+<p class="stem"><span class="qn">54.</span> （3 分）</p>
+<p class="stem">若高海拔棲地有限，持續暖化最可能造成？</p>
+<div class="opts-row"><span class="opt">(A) 適合棲地縮小，族群面臨較大風險</span><span class="opt">(B) 棲地無限擴大</span><span class="opt">(C) 蝴蝶立刻變成植物</span><span class="opt">(D) 生態系不需要棲地</span><span class="opt">(E) 海拔上升後氧氣濃度變成零</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-55">
+<p class="stem"><span class="qn">55.</span> （3 分）</p>
+<p class="stem">下列保育策略何者較合理？</p>
+<div class="opts-row"><span class="opt">(A) 保護海拔梯度上的棲地連結，並減緩暖化壓力</span><span class="opt">(B) 把所有蝴蝶移到完全沒有植物的水泥地</span><span class="opt">(C) 停止監測，因為分布不會再變</span><span class="opt">(D) 引入大量外來掠食者以提高多樣性</span><span class="opt">(E) 砍除全部蜜源植物以減少蝴蝶移動</span></div>
+<div class="calc-space natural"></div>
+</div>
+<div class="q qn-56">
+<p class="stem"><span class="qn">56.</span> （4 分，非選擇題）</p>
+<p class="stem">請用「溫度」與「分布」兩個關鍵詞，寫出 40 字以內的說明，解釋為何暖化可能改變物種分布。</p>
+<div class="calc-space natural"></div>
+</div>
+<p><strong>試題結束</strong></p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

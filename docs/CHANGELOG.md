@@ -1,5 +1,64 @@
 # Axiom Changelog
 
+## 新圖示與 Axiom community — 2026-12-29
+
+### Goal
+Axiom 改用新的金屬 A 圖示；原本的「同屆」改名為 Axiom community。
+
+### Changes
+- 介面標誌、瀏覽器分頁圖示與 Apple 圖示改用新的黑色圓角金屬 A
+- 導覽、登入回跳、社群頁標題與說明，把「同屆」改成 Axiom community
+- 路徑仍是 `/tongjie`
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 尚未 commit，也尚未推上 GitHub
+
+---
+
+## 書榜改依蝦皮已售排序 — 2026-12-29
+
+### Goal
+書榜預設改依蝦皮已售數量排，每本書都能連到蝦皮購買。
+
+### Changes
+- `/tongjie/books` 預設「熱銷」，依蝦皮已售由高到低排；「推薦」仍可切回星等
+- 書榜列表、前三名與書籍頁加上「蝦皮購買」，連到蝦皮搜尋該書
+- 探索頁「書榜前幾名」改跟已售排序
+- 已售數字仍是先前賣家頁紀錄，只作參考
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie/books`
+- 尚未 commit，也尚未推上 GitHub
+
+---
+
+## 同屆介面與正式站 — 2026-12-28
+
+### Goal
+把 `/tongjie` 收成比較像 Threads 的閱讀版面，並修正示範標示、書封、捲動與頁首遮擋。
+
+### Changes
+- 同屆改為窄圖示左欄、中欄動態、預設收起右欄；發文改為加號
+- 首頁頁首收成一列；動態加寬到 880px；貼文資訊收斂
+- 書榜只留星等，拿掉「高義／高義大叔」字樣
+- 示範同學標「示意」，避免看起來像真人
+- 補上缺漏書封
+- 往下捲時隱藏頁首，往回捲再出現
+- 同屆捲軸隱藏，仍可上下滑
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app/tongjie`
+- 上述改動尚未 commit，也尚未推上 GitHub
+
+---
+
+## 同屆社群 — 2026-11-21
+
+### Goal
+在 Axiom 裡加上 116 學測同屆站 `/tongjie`。
+
+### Changes
+- 獨立路徑 `/tongjie`；舊 `/community` 轉到對應同屆頁
+- 書榜、範文、考卷、成績與登入回跳
+- 詳見 `docs/TONGJIE_REPORT.md`
+
+---
+
 ## Major personalization pass — 2026-10-11 (continued)
 
 ### Goal

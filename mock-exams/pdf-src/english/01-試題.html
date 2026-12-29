@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>英文模擬考第1回試題</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.calc-space { display: block; width: 100%; }
+body.exam.math .q { margin: 0.45em 0 0.15em; }
+body.exam.math .calc-space.single { height: 22mm; }
+body.exam.math .calc-space.multi { height: 22mm; }
+body.exam.math .calc-space.fill { height: 18mm; }
+body.exam.math .calc-space.mixed { height: 10mm; }
+body.exam.math .formula-line { margin: 0.55em 0; line-height: 1.75; }
+body.exam.math .q.qn-5,
+body.exam.math .q.qn-9,
+body.exam.math .q.qn-11,
+body.exam.math .q.qn-17,
+body.exam.math h2.fillsec,
+body.exam.math h3.fillsec { page-break-before: always; }
+body.exam.natural .q { margin: 0.45em 0 0.15em; }
+body.exam.natural .calc-space { height: 18mm; }
+h1.formula, h2.formula, h3.formula { page-break-before: always; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body class="exam english">
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考試題（自編練習）</h2>
+  <h3>英文考科</h3>
+  <p class="paper-no">第 1 回　試題</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：100 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    
+<p>選擇題計分方式：</p>
+<ul>
+<li>單選題：每題有 n 個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。</li>
+<li>多選題：每題有 n 個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯 k 個選項者，得該題 (n−2k)/n 的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。</li>
+</ul>
+
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h2 class="sec">第壹部分：選擇題（占 62 分）</h2>
+<h3 class="sec">一、詞彙題（占 10 分）</h3>
+<div class="hint">說明：第1題至第10題，每題有4個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得1分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> After three days of heavy rain, the river began to ______ the nearby fields, and farmers had to move their animals to higher ground.</p>
+<div class="opts-col"><p>(A) protect　(B) flood　(C) decorate　(D) measure</p></div>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> The new library is ______ to everyone, including people who use wheelchairs.</p>
+<div class="opts-col"><p>(A) accessible　(B) ancient　(C) expensive　(D) private</p></div>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> Mia felt ______ when she realized she had left her homework at home on the day it was due.</p>
+<div class="opts-col"><p>(A) proud　(B) relaxed　(C) anxious　(D) grateful</p></div>
+</div>
+<div class="q qn-4">
+<p class="stem"><span class="qn">4.</span> The coach asked the players to ______ more water during practice because the weather was extremely hot.</p>
+<div class="opts-col"><p>(A) waste　(B) consume　(C) freeze　(D) hide</p></div>
+</div>
+<div class="q qn-5">
+<p class="stem"><span class="qn">5.</span> Although the two phones look similar, their prices are quite ______. One costs twice as much as the other.</p>
+<div class="opts-col"><p>(A) equal　(B) familiar　(C) different　(D) average</p></div>
+</div>
+<div class="q qn-6">
+<p class="stem"><span class="qn">6.</span> The city plans to ______ the old factory into a museum so that visitors can learn about local history.</p>
+<div class="opts-col"><p>(A) destroy　(B) convert　(C) ignore　(D) bury</p></div>
+</div>
+<div class="q qn-7">
+<p class="stem"><span class="qn">7.</span> Please ______ your voice in the hospital. Many patients are trying to rest.</p>
+<div class="opts-col"><p>(A) raise　(B) record　(C) lower　(D) repeat</p></div>
+</div>
+<div class="q qn-8">
+<p class="stem"><span class="qn">8.</span> The scientist’s explanation was so ______ that even young students could understand it.</p>
+<div class="opts-col"><p>(A) confusing　(B) violent　(C) rare　(D) clear</p></div>
+</div>
+<div class="q qn-9">
+<p class="stem"><span class="qn">9.</span> After the typhoon, volunteers worked together to ______ the fallen trees from the road.</p>
+<div class="opts-col"><p>(A) plant　(B) remove　(C) paint　(D) climb</p></div>
+</div>
+<div class="q qn-10">
+<p class="stem"><span class="qn">10.</span> It is important to ______ a regular sleep schedule if you want to stay healthy during exam season.</p>
+<div class="opts-col"><p>(A) break　(B) lose　(C) maintain　(D) forget</p></div>
+</div>
+<h3 class="sec">二、綜合測驗（占 10 分）</h3>
+<div class="hint">說明：第11題至第20題，每題一個空格，請依文意選出最適當的一個選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得1分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 11 至 15 題為題組</h3>
+<p>Many high schools now ask students to bring a reusable water bottle instead of buying drinks in plastic cups. The change may seem small, but it can make a real __11__. A single student who buys one bottled drink every school day may throw away nearly two hundred containers in a year. When hundreds of students do the same thing, the amount of waste grows quickly.</p>
+<p>Some students worry that they will forget their bottles or that the bottles will be too heavy. Teachers therefore suggest a simple routine: fill the bottle at night and put it next to the school bag. Students can also choose a bottle that is light and easy to clean. In this way, the new habit becomes easier to __12__.</p>
+<p>The school can help as well. Water fountains should be checked often so that students can refill their bottles safely. Clubs may design posters that remind everyone __13__ the goal of reducing waste. When students see the same message in classrooms and hallways, they are more likely to take the rule seriously.</p>
+<p>Of course, a reusable bottle cannot solve every environmental problem. It is, however, a practical first step that almost anyone can take. By choosing to carry a bottle, students learn that daily actions __14__. They also discover that protecting the environment does not always require expensive tools or special skills. Sometimes it simply requires a small change that people are willing to __15__ each day.</p>
+<div class="q qn-11">
+<p class="stem"><span class="qn">11.</span> (A) noise　(B) difference　(C) mistake　(D) joke</p>
+</div>
+<div class="q qn-12">
+<p class="stem"><span class="qn">12.</span> (A) forget　(B) break　(C) follow　(D) hide</p>
+</div>
+<div class="q qn-13">
+<p class="stem"><span class="qn">13.</span> (A) of　(B) at　(C) for　(D) with</p>
+</div>
+<div class="q qn-14">
+<p class="stem"><span class="qn">14.</span> (A) matter　(B) disappear　(C) sleep　(D) freeze</p>
+</div>
+<div class="q qn-15">
+<p class="stem"><span class="qn">15.</span> (A) avoid　(B) repeat　(C) sell　(D) cancel</p>
+</div>
+<h3 class="sec">第 16 至 20 題為題組</h3>
+<p>Night markets are a familiar part of life in many Taiwanese cities. Visitors come for snacks, games, and a lively atmosphere. Yet behind the bright lights, vendors face long hours and rising costs. In recent years, some markets have begun to change in order to __16__ both customers and local residents.</p>
+<p>One common change is better waste control. After a busy weekend, streets can be covered with cups, bags, and leftover food. Several markets now ask vendors to use fewer disposable containers and to sort trash before closing. Cleaning teams then work faster, and nearby neighborhoods stay quieter and cleaner. These efforts show that a popular market can still be a good __17__.</p>
+<p>Another change is the growing use of digital payment. Many young customers prefer to pay with a phone, and some tourists do not carry enough cash. Vendors who accept more than one payment method can serve people more quickly. Shorter lines also make the market more comfortable on crowded nights.</p>
+<p>Not every vendor welcomes these changes. Older sellers sometimes find new rules difficult, and digital tools may seem confusing at first. Market managers have therefore offered short training sessions and printed simple guides. With a little support, most vendors can __18__ to the new system.</p>
+<p>The future of night markets will depend on balance. Markets need to keep the energy that visitors love, but they also need to respect the people who live nearby. If vendors, customers, and city offices continue to work together, night markets can remain places where food, culture, and community __19__. The goal is not to freeze the past, but to help a traditional space __20__ in a modern city.</p>
+<div class="q qn-16">
+<p class="stem"><span class="qn">16.</span> (A) disappoint　(B) benefit　(C) punish　(D) replace</p>
+</div>
+<div class="q qn-17">
+<p class="stem"><span class="qn">17.</span> (A) neighbor　(B) stranger　(C) enemy　(D) tourist</p>
+</div>
+<div class="q qn-18">
+<p class="stem"><span class="qn">18.</span> (A) object　(B) adapt　(C) return　(D) point</p>
+</div>
+<div class="q qn-19">
+<p class="stem"><span class="qn">19.</span> (A) meet　(B) fight　(C) sleep　(D) disappear</p>
+</div>
+<div class="q qn-20">
+<p class="stem"><span class="qn">20.</span> (A) survive　(B) sink　(C) vanish　(D) pause</p>
+</div>
+<h3 class="sec">三、文意選填（占 10 分）</h3>
+<div class="hint">說明：第21題至第30題，每題一個空格，請依文意在文章後所提供的 (A) 到 (J) 選項中分別選出最適當者，並將其英文字母代號畫記在答案卡之「選擇題答案區」。各題答對者，得1分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 21 至 30 題為題組</h3>
+<p>Public bikes have become a common sight in many cities. People can take a bike from one station and return it at another, which makes short trips faster and more flexible. For students, a public bike can be a useful way to travel between a train station and a campus without waiting for a bus.</p>
+<p>A successful bike-sharing system depends on more than the bikes themselves. Stations must be placed near homes, schools, and workplaces so that users can find a bike when they need one. The system also needs a simple app that shows how many bikes are __21__ at each station. If the app is hard to use, many people will give up and choose another form of transport.</p>
+<p>Safety is another important issue. Riders should wear bright clothes at night and follow traffic rules. Cities can help by building bike lanes that keep riders __22__ from car traffic. When riders feel protected, they are more willing to use the system regularly.</p>
+<p>Maintenance cannot be ignored. Bikes that are broken or dirty will quickly lose users. Workers need to check tires, brakes, and locks on a regular __23__. Damaged bikes should be removed quickly so that they do not take up space at a station.</p>
+<p>There are also challenges. During rush hour, some popular stations may have no bikes left, while other stations may be completely full. Operators try to solve this problem by moving bikes with trucks, but the work takes time and money. Bad weather can also __24__ the number of riders. On rainy days, many people prefer a bus or a car.</p>
+<p>Even with these difficulties, public bikes offer clear advantages. They produce no exhaust, take up little space, and give people a chance to exercise. For short distances, they can be faster than walking and cheaper than taking a taxi. In this sense, bike sharing is not only a transport service but also a __25__ choice for a crowded city.</p>
+<p>To keep the system healthy, users have a role to play. They should return bikes on time and report problems when they notice them. A little care from each rider can make the whole network more __26__. When bikes are treated well, they last longer and serve more people.</p>
+<p>Some cities have added electric bikes to the system. These bikes help riders travel farther or climb hills with less effort. However, electric bikes are more expensive to buy and repair. City planners must therefore decide whether the extra cost brings enough __27__.</p>
+<p>Looking ahead, public bikes will probably remain part of urban life. As more people try to reduce car use, a reliable bike system can fill an important __28__. It will not replace trains or buses, but it can connect those larger systems to the places where people actually live and study. With careful planning, public bikes can become a practical __29__ of daily travel rather than a short-lived fashion. The most successful cities will be those that treat bike sharing as a long-term service and continue to __30__ it as the city grows.</p>
+<div class="opts-col"><p>(A) available　(B) separate　(C) basis　(D) reduce　(E) healthy</p><p>(F) reliable　(G) benefit　(H) gap　(I) feature　(J) improve</p></div>
+<h3 class="sec">四、篇章結構（占 8 分）</h3>
+<div class="hint">說明：第31題至第34題，每題一個空格。請依文意在文章後所提供的 (A) 到 (E) 選項中分別選出最適當者，填入空格中，使篇章結構清晰有條理，並將其英文字母代號畫記在答案卡之「選擇題答案區」。各題答對者，得2分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 31 至 34 題為題組</h3>
+<p>Many students join a club because they hope to make friends or learn a new skill. After a few weeks, however, some of them stop attending. The problem is not always a lack of interest. Often, students simply do not know how to take part in a group in a useful way.</p>
+<p>___31___ Before the first meeting, it helps to read the club’s purpose and schedule. Students who arrive with a basic understanding can follow discussions more easily and feel less nervous.</p>
+<p>___32___ Listening carefully is just as important as speaking. When members pay attention to one another, they can build on each other’s ideas instead of repeating the same points.</p>
+<p>___33___ A club usually needs people to prepare materials, contact members, or clean the room after an activity. Students who offer help, even in small ways, become trusted members more quickly.</p>
+<p>___34___ If a meeting time changes or a task becomes too heavy, members should say so politely and early. Clear communication prevents small problems from growing into frustration.</p>
+<div class="opts-col"><p>(A) Third, students should be willing to share responsibility.</p><p>(B) Finally, students should speak up when something is unclear.</p><p>(C) First, students should prepare before they attend.</p><p>(D) Buying an expensive uniform does not make a person a better club member.</p><p>(E) Second, students should practice good listening during meetings.</p></div>
+<h3 class="sec">五、閱讀測驗（占 24 分）</h3>
+<div class="hint">說明：第35題至第46題，每題請分別根據各篇文章之文意選出最適當的一個選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得2分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 35 至 38 題為題組</h3>
+<p>When Lin Mei entered high school, she noticed that many classmates threw away almost half of their lunch. Rice, vegetables, and fruit often went into the trash because students took more food than they could eat. Lin Mei decided to start a small project called “Take What You Need.” She was not a club leader, and she had no budget. She simply asked the cafeteria workers whether students could choose smaller portions.</p>
+<p>At first, some workers were unsure. They worried that students would complain or that the lunch line would move more slowly. Lin Mei suggested a two-week trial. During the trial, students could still take a full portion, but a sign near the rice pot reminded them that they could ask for less. Teachers also mentioned the project in class and explained how leftover food becomes waste that the school must pay to remove.</p>
+<p>The results were encouraging. In the first week, the cafeteria collected about twenty percent less leftover rice than usual. By the second week, more students were choosing smaller portions without being asked. A few students even began bringing reusable containers for fruit they could not finish, so that they could eat it later.</p>
+<p>The project was not perfect. On days when a popular dish was served, some students still took too much because they were afraid the food would run out. Lin Mei talked with the cafeteria staff, and they agreed to prepare a little extra of popular dishes so that students would feel less pressure to take a large first portion.</p>
+<p>By the end of the semester, the school decided to continue the project. Lin Mei says the most important lesson was not about rice or signs. “People change their habits when the new choice is easy,” she said. “If we make the better choice simple, more students will try it.” Her story shows that a careful idea, tested on a small scale, can lead to a lasting change in a school community.</p>
+<div class="q qn-35">
+<p class="stem"><span class="qn">35.</span> What problem did Lin Mei notice at her school?</p>
+<div class="opts-col"><p>(A) Students did not have enough time to eat lunch.</p><p>(B) The cafeteria served food that students disliked.</p><p>(C) Students often threw away food they did not finish.</p><p>(D) Teachers refused to eat in the cafeteria.</p></div>
+</div>
+<div class="q qn-36">
+<p class="stem"><span class="qn">36.</span> Why did the cafeteria workers feel unsure at first?</p>
+<div class="opts-col"><p>(A) They thought the project would cost too much money.</p><p>(B) They worried about complaints and a slower lunch line.</p><p>(C) They believed students would stop eating lunch at school.</p><p>(D) They had already tried a similar project and failed.</p></div>
+</div>
+<div class="q qn-37">
+<p class="stem"><span class="qn">37.</span> What did the staff do when popular dishes were served?</p>
+<div class="opts-col"><p>(A) They stopped serving those dishes.</p><p>(B) They asked students to skip lunch.</p><p>(C) They prepared a little extra food.</p><p>(D) They closed the cafeteria earlier.</p></div>
+</div>
+<div class="q qn-38">
+<p class="stem"><span class="qn">38.</span> What is Lin Mei’s main point at the end of the passage?</p>
+<div class="opts-col"><p>(A) School projects need a large budget to succeed.</p><p>(B) Students should never take a full portion of food.</p><p>(C) Habit change is more likely when the better choice is easy.</p><p>(D) Teachers should punish students who waste food.</p></div>
+</div>
+<h3 class="sec">第 39 至 42 題為題組</h3>
+<p>Many people today think of glass as a product of modern factories. In fact, humans have made glass for thousands of years. Early glass was often used for beads and small decorations, not for windows. The material was valuable because it was difficult to produce and beautiful to look at.</p>
+<p>Making glass requires very high heat. Craft workers melt sand together with other materials until the mixture becomes a thick liquid. When the liquid cools, it hardens into glass. In ancient workshops, controlling the fire was a major challenge. If the heat was too low, the sand would not melt completely. If the heat was too high, the glass could become full of bubbles or lose its shape.</p>
+<p>One important discovery was glassblowing. Instead of shaping glass only by pouring it into a mold, workers learned to blow air through a hollow tube into a soft ball of glass. This method allowed them to create bottles, cups, and other hollow objects more quickly. Glassblowing spread across different regions and made glass products available to more people, though fine pieces remained expensive.</p>
+<p>Today, glass is so common that we rarely think about its history. Windows, phone screens, and laboratory tools all depend on it. Scientists continue to develop new kinds of glass that are stronger, lighter, or better at blocking heat. Even so, the basic idea has not changed: sand, heat, and careful control can turn an ordinary material into something clear and useful.</p>
+<p>The story of glass also reminds us that technology often grows step by step. A decoration for the rich can later become a daily necessity. A difficult craft can become an industry. When we look through a window, we are looking through a material shaped by centuries of experiment, failure, and skill.</p>
+<div class="q qn-39">
+<p class="stem"><span class="qn">39.</span> What were early glass objects mainly used for?</p>
+<div class="opts-row"><span class="opt">(A) Building large windows</span><span class="opt">(B) Making beads and decorations</span><span class="opt">(C) Cooking food</span><span class="opt">(D) Writing official records</span></div>
+</div>
+<div class="q qn-40">
+<p class="stem"><span class="qn">40.</span> According to the passage, what happens when glass is made?</p>
+<div class="opts-col"><p>(A) Sand is frozen until it becomes hard.</p><p>(B) Sand is mixed with water and dried in the sun.</p><p>(C) Sand and other materials are melted with high heat.</p><p>(D) Sand is pressed into shape without heating.</p></div>
+</div>
+<div class="q qn-41">
+<p class="stem"><span class="qn">41.</span> Why was glassblowing important?</p>
+<div class="opts-col"><p>(A) It made it easier to produce hollow glass objects.</p><p>(B) It allowed workers to make glass without fire.</p><p>(C) It turned glass into a cheaper metal.</p><p>(D) It stopped people from using molds forever.</p></div>
+</div>
+<div class="q qn-42">
+<p class="stem"><span class="qn">42.</span> What is the writer’s main purpose in the last paragraph?</p>
+<div class="opts-col"><p>(A) To explain how to repair a broken window</p><p>(B) To show that glass is no longer useful today</p><p>(C) To argue that ancient glass was better than modern glass</p><p>(D) To connect the history of glass with the gradual growth of technology</p></div>
+</div>
+<h3 class="sec">第 43 至 46 題為題組</h3>
+<p>In many families, the evening meal is more than a time to eat. It is a chance for people to sit together, share news, and notice how everyone’s day has gone. Researchers who study family life have found that regular shared meals are linked to better communication between parents and teenagers. The meal itself does not need to be fancy. What matters is that people are present and willing to talk.</p>
+<p>Modern schedules, however, make shared meals harder to keep. After-school classes, part-time jobs, and long working hours can pull family members in different directions. Some teenagers eat quickly in their rooms while watching videos. Parents may arrive home late and eat alone. Over time, the habit of eating together can disappear without anyone making a clear decision to end it.</p>
+<p>Experts do not suggest that every family must eat together every night. That goal may be impossible for some households. Instead, they recommend choosing a few regular times each week and protecting those times. Turning off phones during the meal can also help. When screens are put away, people are more likely to listen and respond.</p>
+<p>Shared meals can support teenagers in quieter ways as well. A parent may notice that a child is unusually tired or quiet and ask a gentle question. A younger brother may learn table manners by watching others. These small moments are easy to miss, but they form part of daily care.</p>
+<p>Of course, a shared meal cannot solve every family problem. Arguments can still happen at the table. Still, a regular meal gives family members a predictable time to reconnect. In a busy week, that simple routine can be a steady source of attention and belonging.</p>
+<div class="q qn-43">
+<p class="stem"><span class="qn">43.</span> According to the passage, what is most important about a shared family meal?</p>
+<div class="opts-col"><p>(A) The food must be expensive and carefully prepared.</p><p>(B) People should be present and willing to talk.</p><p>(C) Teenagers should cook the meal by themselves.</p><p>(D) The meal must last for more than one hour.</p></div>
+</div>
+<div class="q qn-44">
+<p class="stem"><span class="qn">44.</span> Why do shared meals become harder to keep?</p>
+<div class="opts-col"><p>(A) Families no longer enjoy eating at home.</p><p>(B) Schools have banned students from eating dinner.</p><p>(C) Busy schedules pull family members in different directions.</p><p>(D) Researchers have advised families to eat separately.</p></div>
+</div>
+<div class="q qn-45">
+<p class="stem"><span class="qn">45.</span> What do experts recommend?</p>
+<div class="opts-col"><p>(A) Families should eat together every night without exception.</p><p>(B) Teenagers should eat in their rooms to avoid arguments.</p><p>(C) Families should protect a few regular meal times each week.</p><p>(D) Parents should check phones during the meal to save time.</p></div>
+</div>
+<div class="q qn-46">
+<p class="stem"><span class="qn">46.</span> Which statement best expresses the writer’s view?</p>
+<div class="opts-col"><p>(A) Shared meals are old-fashioned and unnecessary.</p><p>(B) Shared meals can still offer connection even if they cannot solve every problem.</p><p>(C) Shared meals always prevent family arguments.</p><p>(D) Shared meals are useful only for young children.</p></div>
+</div>
+<h2 class="sec">第貳部分：混合題（占 10 分）</h2>
+<div class="hint">說明：本部分共有4題，請依各題指示作答。答案必須寫在「答案卷」上，並於題號欄標明題號。</div>
+<h3 class="sec">第 47 至 50 題為題組</h3>
+<p>A school library recorded the number of books borrowed in four categories during one month. The table below shows the results.</p>
+<table class="content"><tbody>
+<tr><th>Category</th><th>Number of books borrowed</th></tr>
+<tr><td>Fiction</td><td>420</td></tr>
+<tr><td>Science</td><td>260</td></tr>
+<tr><td>History</td><td>180</td></tr>
+<tr><td>Language learning</td><td>140</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>1,000</strong></td></tr>
+</tbody></table>
+<p>The librarian also wrote a short note: “Fiction remains the most popular category, but science borrowing rose after the school held a science fair. History books were borrowed mainly by second-year students who were preparing for a class project. Language-learning books were borrowed less often, perhaps because many students now use online tools. Next month, the library will display language books near the entrance to see whether borrowing increases.”</p>
+<div class="q qn-47">
+<p class="stem"><span class="qn">47.</span> （選擇）Which category had the second-highest number of borrowed books?（2分）</p>
+<div class="opts-col"><p>(A) Fiction　(B) Science　(C) History　(D) Language learning</p></div>
+</div>
+<div class="q qn-48">
+<p class="stem"><span class="qn">48.</span> （填空）According to the table, fiction and science together accounted for ______ percent of all borrowed books.（2分）</p>
+</div>
+<div class="q qn-49">
+<p class="stem"><span class="qn">49.</span> （簡答）According to the librarian’s note, why were history books borrowed mainly by second-year students? Write <strong>one</strong> reason in English.（3分）</p>
+</div>
+<div class="q qn-50">
+<p class="stem"><span class="qn">50.</span> （簡答）The librarian plans to display language books near the entrance next month. In <strong>one</strong> English sentence, explain the purpose of this plan.（3分）</p>
+</div>
+<h2 class="sec">第參部分：非選擇題（占 28 分）</h2>
+<div class="hint">說明：本部分共有二大題，請依各題指示作答。答案必須寫在「答案卷」上，並於題號欄標明題號。</div>
+<h3 class="sec">一、中譯英（占 8 分）</h3>
+<div class="hint">說明：1.請將以下中文句子譯成正確、通順、達意的英文，並將答案寫在「答案卷」上。</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 請依序作答，並標明子題號。每題4分，共8分。</p>
+</div>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> 如果我們每天花十分鐘整理書包，早上就不容易忘記帶作業。</p>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 這座公園不僅提供孩子遊戲的空間，也讓附近居民有地方散步和休息。</p>
+</div>
+<h3 class="sec">二、英文作文（占 20 分）</h3>
+<p>說明︰1.依提示寫一篇英文作文。</p>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 文長至少120個單詞（words）。</p>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> 請將作文寫在「答案卷」上。</p>
+<p class="stem">提示：學校正在規劃下學期的社團時間。請根據以下兩項寫作任務，寫一篇至少兩段的英文作文。</p>
+<p class="stem">第一段：說明你認為一個好的社團應該具備哪些特質，並舉例支持你的看法。</p>
+<p class="stem">第二段：說明你希望參加或推薦同學參加哪一類社團，以及這個社團能為學生帶來什麼幫助。</p>
+</div>
+<p><strong>試題結束</strong></p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

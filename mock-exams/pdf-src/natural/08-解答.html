@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>自然模擬考第8回答案</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考參考答案（自編練習）</h2>
+  <h3>自然考科</h3>
+  <p class="paper-no">第 8 回　參考答案</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：110 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    <p>本冊提供選擇題答案、非選擇題參考答案與評分說明，供練習後核對。考試時請勿翻閱。</p>
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">學測自然考科模擬考 第8回　解答</h1>
+<p>本卷為自編練習用模擬考，非大考中心官方試題。範圍：必修物理、化學、生物、地球科學（含探究與實作）。</p>
+<hr>
+<h2 class="sec">答案總表</h2>
+<h3 class="sec">第壹部分（每題 2 分）</h3>
+<table class="content"><tbody>
+<tr><th>題號</th><th>答案</th><th>題號</th><th>答案</th><th>題號</th><th>答案</th><th>題號</th><th>答案</th></tr>
+<tr><td>1</td><td>B</td><td>10</td><td>B</td><td>19</td><td>A</td><td>28</td><td>A</td></tr>
+<tr><td>2</td><td>A</td><td>11</td><td>B</td><td>20</td><td>A</td><td>29</td><td>A</td></tr>
+<tr><td>3</td><td>A</td><td>12</td><td>ABD</td><td>21</td><td>ABC</td><td>30</td><td>ABC</td></tr>
+<tr><td>4</td><td>ABD</td><td>13</td><td>C</td><td>22</td><td>B</td><td>31</td><td>A</td></tr>
+<tr><td>5</td><td>A</td><td>14</td><td>D</td><td>23</td><td>B</td><td>32</td><td>A</td></tr>
+<tr><td>6</td><td>D</td><td>15</td><td>ABCE</td><td>24</td><td>ABD</td><td>33</td><td>ABC</td></tr>
+<tr><td>7</td><td>ABCE</td><td>16</td><td>E</td><td>25</td><td>B</td><td>34</td><td>A</td></tr>
+<tr><td>8</td><td>A</td><td>17</td><td>D</td><td>26</td><td>B</td><td>35</td><td>A</td></tr>
+<tr><td>9</td><td>A</td><td>18</td><td>ABD</td><td>27</td><td>ABDE</td><td>36</td><td>ABCE</td></tr>
+</tbody></table>
+<p>多選題計分：答錯 $k$ 個選項得 $\dfrac{5-2k}{5}\times 2$ 分；低於零分以零分計。</p>
+<h3 class="sec">第貳部分</h3>
+<table class="content"><tbody>
+<tr><th>題號</th><th>配分</th><th>答案</th></tr>
+<tr><td>37</td><td>2</td><td>A</td></tr>
+<tr><td>38</td><td>3</td><td>C</td></tr>
+<tr><td>39</td><td>3</td><td>$\mathrm{CH_3COOH}+\mathrm{NaOH}\rightarrow\mathrm{CH_3COONa}+\mathrm{H_2O}$</td></tr>
+<tr><td>40</td><td>2</td><td>C</td></tr>
+<tr><td>41</td><td>4</td><td>A</td></tr>
+<tr><td>42</td><td>2</td><td>見詳解</td></tr>
+<tr><td>43</td><td>2</td><td>A</td></tr>
+<tr><td>44</td><td>3</td><td>B</td></tr>
+<tr><td>45</td><td>3</td><td>A</td></tr>
+<tr><td>46</td><td>3</td><td>$\mathrm{H^+}+\mathrm{OH^-}\rightarrow\mathrm{H_2O}$</td></tr>
+<tr><td>47</td><td>2</td><td>C</td></tr>
+<tr><td>48</td><td>4</td><td>A</td></tr>
+<tr><td>49</td><td>2</td><td>見詳解</td></tr>
+<tr><td>50</td><td>2</td><td>A</td></tr>
+<tr><td>51</td><td>3</td><td>A</td></tr>
+<tr><td>52</td><td>4</td><td>A</td></tr>
+<tr><td>53</td><td>2</td><td>A</td></tr>
+<tr><td>54</td><td>3</td><td>C</td></tr>
+<tr><td>55</td><td>3</td><td>A</td></tr>
+<tr><td>56</td><td>4</td><td>$\mathrm{Mg(OH)_2}+2\mathrm{HCl}\rightarrow\mathrm{MgCl_2}+2\mathrm{H_2O}$</td></tr>
+</tbody></table>
+<p>第貳部分非選擇題合計 14 分（第 39、42、46、49、56 題）。</p>
+<hr>
+<h2 class="sec">第壹部分詳解</h2>
+<h3 class="sec">地球科學</h3>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> B**</p>
+<p class="stem">酸雨主要與二氧化硫、氮氧化物形成硫酸、硝酸有關。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> A**</p>
+<p class="stem">未受污染雨水因溶解二氧化碳形成碳酸，pH 約 5.6，略呈酸性。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">3.</span> A**</p>
+<p class="stem">含碳酸的水可溶解石灰岩中的碳酸鈣，形成喀斯特地形。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">4.</span> ABD**</p>
+<p class="stem">洞穴溶蝕、鐵礦氧化與長石水解都屬化學風化或水溶液作用。隕石坑是撞擊；晝夜交替是地球自轉。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">5.</span> A**</p>
+<p class="stem">火山二氧化硫可形成硫酸鹽氣膠或酸性降水，並可能短暫影響氣候。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">6.</span> D**</p>
+<p class="stem">表面海水呈弱鹼性，pH 約 8.1。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">7.</span> ABCE**</p>
+<p class="stem">大氣以氮、氧為主；二氧化碳是重要溫室氣體；臭氧層吸收部分紫外線；對流層是天氣主要發生層。氣壓隨高度增加而降低。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">8.</span> A**</p>
+<p class="stem">海洋吸收更多二氧化碳後，海水 pH 傾向下降。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">9.</span> A**</p>
+<p class="stem">冬季東北季風帶來水氣，迎風坡受地形抬升，北部與東北部降水較多。</p>
+</div>
+<h3 class="sec">物理</h3>
+<div class="q">
+<p class="stem"><span class="qn">10.</span> B**</p>
+<p class="stem">環境溫度上升，表示反應放熱，系統把熱量傳給周圍。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">11.</span> B**</p>
+<p class="stem">$Q=mc\Delta T=0.20\times(4.0\times 10^3)\times 5.0=4.0\times 10^3\,\mathrm{J}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">12.</span> ABD**</p>
+<p class="stem">能量可轉換且守恆；動能與質量、速率有關；電池將化學能轉為電能。重力位能與高度有關；熱量與溫度不是同一物理量。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">13.</span> C**</p>
+<p class="stem">$\Delta K=\dfrac{1}{2}\times 2.0\times(5.0^2-3.0^2)=16\,\mathrm{J}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">14.</span> D**</p>
+<p class="stem">$\Delta U=mgh=1.0\times 10\times 2.0=20\,\mathrm{J}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">15.</span> ABCE**</p>
+<p class="stem">熱由高溫流向低溫；溫度描述冷熱；熱平衡時溫度相同；熱量單位可用焦耳。質量相同且吸熱相同時，比熱愈大溫度上升愈少。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">16.</span> E**</p>
+<p class="stem">$E=Pt=100\times 50=5000\,\mathrm{J}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">17.</span> D**</p>
+<p class="stem">太陽能屬再生能源；煤、石油、天然氣是化石燃料。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">18.</span> ABD**</p>
+<p class="stem">功率是單位時間的功或能量，單位為瓦特；力與位移同向時作正功。功率愈大，作相同功所需時間愈短。</p>
+</div>
+<h3 class="sec">化學</h3>
+<div class="q">
+<p class="stem"><span class="qn">19.</span> A**</p>
+<p class="stem">阿瑞尼斯酸在水中產生 $\mathrm{H^+}$（或 $\mathrm{H_3O^+}$）。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">20.</span> A**</p>
+<p class="stem">$\mathrm{pH}=3$ 時 $[\mathrm{H^+}]=1.0\times 10^{-3}\,\mathrm{M}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">21.</span> ABC**</p>
+<p class="stem">$25^\circ\mathrm{C}$ 酸性溶液 pH$&lt;7$；鹼性溶液 $[\mathrm{OH^-}]&gt;[\mathrm{H^+}]$；中和生成鹽與水。pH 愈小酸性愈強；鹽類水溶液不一定中性。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">22.</span> B**</p>
+<p class="stem">$n(\mathrm{HCl})=0.10\times 0.0200=0.0020\,\mathrm{mol}$，需同濃度 $\mathrm{NaOH}$ $20.0\,\mathrm{mL}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">23.</span> B**</p>
+<p class="stem">石蕊在酸性中呈紅色，鹼性中呈藍色。酚酞在酸中無色。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">24.</span> ABD**</p>
+<p class="stem">氫氧燃燒、鋅置換銅、鈉與氯化合都有氧化數改變。中和與氯化銀沉澱沒有氧化數改變。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">25.</span> B**</p>
+<p class="stem">過氧化氫分解時，氧的氧化數有升有降，屬自身氧化還原。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">26.</span> B**</p>
+<p class="stem">稀釋濃硫酸應把酸慢慢注入水中並攪拌散熱，避免局部沸騰濺出。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">27.</span> ABDE**</p>
+<p class="stem">單質氧化數為 0；氧通常為 $-2$；鹼金屬離子常為 $+1$；氧化數降低代表被還原。氧化數升高代表被氧化。</p>
+</div>
+<h3 class="sec">生物</h3>
+<div class="q">
+<p class="stem"><span class="qn">28.</span> A**</p>
+<p class="stem">胃腺分泌鹽酸，使胃液呈強酸性。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">29.</span> A**</p>
+<p class="stem">胰液與膽汁可中和酸性食糜，提供小腸消化所需環境。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">30.</span> ABC**</p>
+<p class="stem">胃蛋白酶在酸性中作用較佳；酵素有最適 pH；過酸或過鹼可能降低活性。不同酵素最適 pH 不同；pH 會影響蛋白質構造。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">31.</span> A**</p>
+<p class="stem">呼吸系統排出二氧化碳，腎臟調節氫離子與碳酸氫根，共同維持血液 pH。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">32.</span> A**</p>
+<p class="stem">有氧呼吸中氧是最終電子接受者，被還原生成水。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">33.</span> ABC**</p>
+<p class="stem">光合作用與呼吸作用都涉及能量轉換與氧化還原。光合作用在葉綠體；呼吸作用需要酵素。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">34.</span> A**</p>
+<p class="stem">氣孔調節氣體交換與蒸散。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">35.</span> A**</p>
+<p class="stem">乳酸發酵可在缺氧時產生少量 ATP。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">36.</span> ABCE**</p>
+<p class="stem">體溫、血糖、血液 pH 與滲透壓都受恆定調節。體溫不能任意升到 $50^\circ\mathrm{C}$。</p>
+</div>
+<hr>
+<h2 class="sec">第貳部分詳解</h2>
+<h3 class="sec">第 37–39 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">37.</span> A**</p>
+<p class="stem">$n(\mathrm{NaOH})=0.10\times 0.0120=1.2\times 10^{-3}\,\mathrm{mol}$。醋酸為一元酸，終點時醋酸莫耳數相同。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">38.</span> C**</p>
+<p class="stem">稀釋液濃度 $=\dfrac{1.2\times 10^{-3}}{0.0100}=0.12\,\mathrm{M}$。原食醋稀釋 10 倍，故原濃度 $=1.2\,\mathrm{M}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">39.</span> （3 分）</p>
+<p class="stem">$\mathrm{CH_3COOH}+\mathrm{NaOH}\rightarrow\mathrm{CH_3COONa}+\mathrm{H_2O}$</p>
+<p class="stem">給分：反應物正確 1 分；產物正確 1 分；係數平衡 1 分。</p>
+</div>
+<h3 class="sec">第 40–42 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">40.</span> C**</p>
+<p class="stem">pH 4.2 屬酸性，且低於一般只含碳酸的雨水（約 5.6）。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">41.</span> A**</p>
+<p class="stem">酸與碳酸鈣反應，使大理石溶解或表面崩解。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">42.</span> （2 分）</p>
+<p class="stem">參考答案：硫酸（$\mathrm{H_2SO_4}$）或亞硫酸（$\mathrm{H_2SO_3}$）。寫出其中一種即可。</p>
+</div>
+<h3 class="sec">第 43–46 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">43.</span> A**</p>
+<p class="stem">溫度上升表示反應放熱。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">44.</span> B**</p>
+<p class="stem">$\Delta T=28.4-25.0=3.4^\circ\mathrm{C}$</p>
+<p class="stem">$Q=mc\Delta T=0.100\times(4.2\times 10^3)\times 3.4=1.428\times 10^3\,\mathrm{J}\approx 1.4\times 10^3\,\mathrm{J}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">45.</span> A**</p>
+<p class="stem">濃度較高時，完全中和的酸、鹼較多，放熱較多，溫度上升通常較大。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">46.</span> （3 分）</p>
+<p class="stem">$\mathrm{H^+}+\mathrm{OH^-}\rightarrow\mathrm{H_2O}$</p>
+<p class="stem">給分：左邊離子正確 1 分；右邊產物正確 1 分；電荷與原子平衡 1 分。寫成 $\mathrm{H_3O^+}+\mathrm{OH^-}\rightarrow 2\mathrm{H_2O}$ 亦給分。</p>
+</div>
+<h3 class="sec">第 47–49 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">47.</span> C**</p>
+<p class="stem">表中 pH 6 時相對活性最高（95）。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">48.</span> A**</p>
+<p class="stem">pH 2、4、8、10 的活性都低於 pH 6，顯示過酸或過鹼使活性下降。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">49.</span> （2 分）</p>
+<p class="stem">參考答案（任一合理改進即可）：在 pH 5–7 之間增加測量點；重複實驗取平均；控制溫度與酵素濃度；使用更精密的 pH 計。</p>
+</div>
+<h3 class="sec">第 50–52 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">50.</span> A**</p>
+<p class="stem">葡萄糖的碳最終主要變成二氧化碳。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">51.</span> A**</p>
+<p class="stem">有氧呼吸中葡萄糖被氧化。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">52.</span> A**</p>
+<p class="stem">葡萄糖被氧化，氧被還原。</p>
+</div>
+<h3 class="sec">第 53–56 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">53.</span> A**</p>
+<p class="stem">氫氧化鎂與胃酸中和。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">54.</span> C**</p>
+<p class="stem">$\mathrm{Mg(OH)_2}+2\mathrm{HCl}\rightarrow\mathrm{MgCl_2}+2\mathrm{H_2O}$，故 $1\,\mathrm{mol}$ $\mathrm{Mg(OH)_2}$ 可中和 $2\,\mathrm{mol}$ $\mathrm{HCl}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">55.</span> A**</p>
+<p class="stem">過量制酸劑可能使胃中 pH 過度上升，影響消化。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">56.</span> （4 分）</p>
+<p class="stem">$\mathrm{Mg(OH)_2}+2\mathrm{HCl}\rightarrow\mathrm{MgCl_2}+2\mathrm{H_2O}$</p>
+<p class="stem">給分：反應物正確 1 分；產物正確 2 分；係數平衡 1 分。</p>
+</div>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

@@ -1,6 +1,7 @@
 """API routers."""
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.ai_quota import (
@@ -9,12 +10,23 @@ from app.ai_quota import (
     make_ai_quota_dep,
     record_ai_usage,
 )
+from app.providers.factory import (
+    BrainOption,
+    auto_provider_order,
+    get_provider,
+    list_brain_options,
+    normalize_provider_id,
+)
 from app.auth import (
+    AuthConfigOut,
     AuthResponse,
     AuthUserOut,
+    GoogleAuthRequest,
     LoginRequest,
     RegisterRequest,
+    auth_public_config,
     authenticate_user,
+    login_or_register_google,
     register_user,
     require_auth_user,
     to_auth_response,
@@ -75,6 +87,7 @@ from app.application.student_model import (
 )
 from app.database import get_db
 from app.dependencies import (
+    build_agent_service,
     provide_agent_service,
     provide_adaptive_tutor,
     provide_adaptive_question_engine,
@@ -116,12 +129,14 @@ from app.schemas import (
 from app.services import materials as material_service
 from app.services.ollama_health import check_ollama_health
 from app.services.progress import get_progress
+from app.community.router import router as community_router
 from app.services.vision import VisionService
 from app.vision.exceptions import InvalidImageError, VisionError
 from app.vision.base import VisionProvider
 import time
 
 router = APIRouter()
+router.include_router(community_router)
 
 
 @router.get("/health", response_model=HealthResponse)
@@ -141,6 +156,19 @@ def api_auth_login(body: LoginRequest, db: Session = Depends(get_db)) -> AuthRes
     return to_auth_response(user)
 
 
+@router.get("/api/auth/config", response_model=AuthConfigOut)
+def api_auth_config() -> AuthConfigOut:
+    return auth_public_config()
+
+
+@router.post("/api/auth/google", response_model=AuthResponse)
+async def api_auth_google(
+    body: GoogleAuthRequest, db: Session = Depends(get_db)
+) -> AuthResponse:
+    user = await login_or_register_google(db, body.credential)
+    return to_auth_response(user)
+
+
 @router.get("/api/auth/me", response_model=AuthUserOut)
 def api_auth_me(user: User = Depends(require_auth_user)) -> AuthUserOut:
     return AuthUserOut(id=user.id, name=user.name, email=user.email)
@@ -152,6 +180,137 @@ def api_ai_usage(
     user_id: int = Depends(provide_user_id),
 ) -> AiUsageStatus:
     return get_usage_status(db, user_id)
+
+
+@router.get("/api/ai/brains", response_model=list[BrainOption])
+def api_ai_brains() -> list[BrainOption]:
+    return list_brain_options()
+
+
+class ConversationSummary(BaseModel):
+    id: int
+    title: str
+    updated_at: str | None = None
+    created_at: str | None = None
+    message_count: int = 0
+
+
+class ConversationMessageOut(BaseModel):
+    id: int
+    role: str
+    content: str
+    created_at: str | None = None
+    trace_id: str | None = None
+
+
+class ConversationDetail(BaseModel):
+    id: int
+    title: str
+    updated_at: str | None = None
+    messages: list[ConversationMessageOut]
+
+
+@router.get("/api/conversations", response_model=list[ConversationSummary])
+def api_conversations_list(
+    db: Session = Depends(get_db),
+    user_id: int = Depends(provide_user_id),
+    limit: int = 40,
+) -> list[ConversationSummary]:
+    from app.models import Conversation, Message
+
+    rows = (
+        db.query(Conversation)
+        .filter(Conversation.user_id == user_id)
+        .order_by(Conversation.updated_at.desc(), Conversation.id.desc())
+        .limit(max(1, min(limit, 100)))
+        .all()
+    )
+    out: list[ConversationSummary] = []
+    for row in rows:
+        count = (
+            db.query(Message).filter(Message.conversation_id == row.id).count()
+        )
+        title = (row.title or "").strip() or f"對話 #{row.id}"
+        out.append(
+            ConversationSummary(
+                id=row.id,
+                title=title[:120],
+                updated_at=row.updated_at.isoformat() if row.updated_at else None,
+                created_at=row.created_at.isoformat() if row.created_at else None,
+                message_count=int(count),
+            )
+        )
+    return out
+
+
+@router.get("/api/conversations/{conversation_id}", response_model=ConversationDetail)
+def api_conversations_get(
+    conversation_id: int,
+    db: Session = Depends(get_db),
+    user_id: int = Depends(provide_user_id),
+) -> ConversationDetail:
+    from app.models import Conversation, Message
+
+    row = db.get(Conversation, conversation_id)
+    if row is None or row.user_id != user_id:
+        raise HTTPException(status_code=404, detail="找不到這段對話")
+    messages = (
+        db.query(Message)
+        .filter(Message.conversation_id == row.id)
+        .order_by(Message.id.asc())
+        .all()
+    )
+    return ConversationDetail(
+        id=row.id,
+        title=(row.title or "").strip() or f"對話 #{row.id}",
+        updated_at=row.updated_at.isoformat() if row.updated_at else None,
+        messages=[
+            ConversationMessageOut(
+                id=m.id,
+                role=m.role,
+                content=m.content,
+                created_at=m.created_at.isoformat() if m.created_at else None,
+                trace_id=m.trace_id,
+            )
+            for m in messages
+        ],
+    )
+
+
+@router.delete("/api/conversations/{conversation_id}")
+def api_conversations_delete(
+    conversation_id: int,
+    db: Session = Depends(get_db),
+    user_id: int = Depends(provide_user_id),
+) -> dict[str, bool]:
+    from app.models import (
+        AgentTrace,
+        Attempt,
+        Conversation,
+        LearningSession,
+        Message,
+    )
+
+    row = db.get(Conversation, conversation_id)
+    if row is None or row.user_id != user_id:
+        raise HTTPException(status_code=404, detail="找不到這段對話")
+    cid = row.id
+    # Unlink learning rows that reference this conversation (keep mastery history).
+    db.query(Attempt).filter(Attempt.conversation_id == cid).update(
+        {Attempt.conversation_id: None}, synchronize_session=False
+    )
+    db.query(AgentTrace).filter(AgentTrace.conversation_id == cid).update(
+        {AgentTrace.conversation_id: None}, synchronize_session=False
+    )
+    db.query(LearningSession).filter(LearningSession.conversation_id == cid).update(
+        {LearningSession.conversation_id: None}, synchronize_session=False
+    )
+    db.query(Message).filter(Message.conversation_id == cid).delete(
+        synchronize_session=False
+    )
+    db.delete(row)
+    db.commit()
+    return {"ok": True}
 
 
 @router.get("/api/system/health", response_model=SystemHealthResponse)
@@ -308,19 +467,73 @@ async def api_vision_health() -> VisionHealthResponse:
 @router.post("/api/agent/run", response_model=AgentRunResponse)
 async def api_agent_run(
     payload: AgentRunRequest,
-    service: AgentService = Depends(provide_agent_service),
+    request: Request,
+    db: Session = Depends(get_db),
+    user_id: int = Depends(provide_user_id),
     quota: tuple[Session, int, str] = Depends(make_ai_quota_dep("tutor")),
 ) -> AgentRunResponse:
-    db, user_id, purpose = quota
-    try:
-        result = await service.run(payload)
-    except (ProviderError, AxiomError) as exc:
+    _db, _uid, purpose = quota
+    choice = normalize_provider_id(payload.provider)
+    # Explicit Gemini/OpenAI still get a soft fallback on transient busy errors.
+    candidates = auto_provider_order() if choice == "auto" else [choice]
+    if choice != "auto":
+        for pid in auto_provider_order():
+            if pid != choice and pid not in candidates:
+                candidates.append(pid)
+    container = request.app.state.container
+    last_exc: Exception | None = None
+    _transient_codes = {
+        "gemini_rate_limited",
+        "gemini_unavailable",
+        "gemini_timeout",
+        "gemini_model_missing",
+        "gemini_request_error",
+        "deepseek_rate_limited",
+        "deepseek_unavailable",
+        "deepseek_timeout",
+        "deepseek_insufficient_balance",
+        "deepseek_request_error",
+        "openai_rate_limited",
+        "openai_unavailable",
+        "openai_timeout",
+        "provider_timeout",
+        "provider_unavailable",
+        "provider_not_configured",
+        "ollama_unavailable",
+        "ollama_timeout",
+        "ollama_model_missing",
+    }
+    # Cloud hosts rarely have Ollama; skip it unless explicitly chosen.
+    if choice == "auto":
+        candidates = [pid for pid in candidates if pid != "ollama"] or candidates
+    errors: list[str] = []
+    for provider_id in candidates:
+        try:
+            provider = get_provider(
+                client=container.http_client, provider_id=provider_id
+            )
+            service = build_agent_service(
+                request, db, user_id, model_provider=provider
+            )
+            result = await service.run(payload)
+            record_ai_usage(db, user_id, purpose)
+            return result
+        except (ProviderError, AxiomError) as exc:
+            last_exc = exc
+            code = getattr(exc, "code", "") or ""
+            msg = getattr(exc, "message", None) or str(exc)
+            errors.append(f"{provider_id}: {msg}")
+            # Locked brain: only continue on transient busy/timeout; auto always continues.
+            if choice != "auto" and code not in _transient_codes:
+                break
+            continue
+    if errors:
+        detail = "目前沒有可用的 AI。" + " | ".join(errors[:4])
         raise HTTPException(
-            status_code=getattr(exc, "status_code", 503),
-            detail=getattr(exc, "message", str(exc)),
-        ) from exc
-    record_ai_usage(db, user_id, purpose)
-    return result
+            status_code=getattr(last_exc, "status_code", 503) if last_exc else 503,
+            detail=detail,
+        ) from last_exc
+    raise HTTPException(status_code=503, detail="沒有可用的 AI 服務")
 
 
 @router.get("/api/agent/{trace_id}", response_model=AgentTraceResponse)
@@ -400,9 +613,6 @@ def api_learning_session_end(
 
 
 # --- v1.3 Learning Efficacy Pilot (evaluation data isolated from mastery writes) ---
-
-
-from pydantic import BaseModel
 
 
 class EvaluationPhaseRequest(BaseModel):
@@ -789,5 +999,8 @@ async def api_solve(
 
 
 @router.get("/api/progress", response_model=ProgressResponse)
-def api_progress(db: Session = Depends(get_db)) -> ProgressResponse:
-    return get_progress(db)
+def api_progress(
+    db: Session = Depends(get_db),
+    user_id: int = Depends(provide_user_id),
+) -> ProgressResponse:
+    return get_progress(db, user_id)

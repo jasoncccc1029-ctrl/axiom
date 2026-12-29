@@ -24,9 +24,9 @@ function pct(value: number | null | undefined): string {
 
 function MetricRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-b border-ink-100 py-3 last:border-0">
-      <p className="text-sm text-ink-600">{label}</p>
-      <p className="font-display text-xl text-ink-950">{value}</p>
+    <div className="flex items-baseline justify-between gap-4 border-b border-ink-100 py-3 last:border-0 dark:border-ink-800">
+      <p className="text-sm text-ink-600 dark:text-ink-300">{label}</p>
+      <p className="text-xl font-semibold tabular-nums tracking-tight text-ink-950 dark:text-ink-50">{value}</p>
     </div>
   );
 }
@@ -173,7 +173,7 @@ export default function EvaluationPage() {
 
   return (
     <div>
-      <PageHeader title="試驗" />
+      <PageHeader title="試驗" subtitle="前後測與學習臂，用來驗證教學是否有效。" />
 
       {error ? <ErrorState message={error} onRetry={() => setError(null)} /> : null}
 
@@ -183,7 +183,7 @@ export default function EvaluationPage() {
             <label className="text-sm">
               <span className="mb-1 block text-xs text-ink-400">科目</span>
               <select
-                className="w-full rounded-lg border border-ink-200 px-3 py-2"
+                className="field"
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
               >
@@ -197,16 +197,16 @@ export default function EvaluationPage() {
             <label className="text-sm">
               <span className="mb-1 block text-xs text-ink-400">主題</span>
               <input
-                className="w-full rounded-lg border border-ink-200 px-3 py-2"
+                className="field"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
                 placeholder="例如：對數、三角函數"
               />
             </label>
             <label className="text-sm">
-              <span className="sr-only">組別</span>
+              <span className="mb-1 block text-xs text-ink-400">組別</span>
               <select
-                className="w-full rounded-lg border border-ink-200 px-3 py-2"
+                className="field"
                 value={groupArm}
                 onChange={(e) => setGroupArm(e.target.value as "axiom" | "control")}
               >
@@ -219,7 +219,7 @@ export default function EvaluationPage() {
             type="button"
             disabled={busy}
             onClick={() => void startEvaluation()}
-            className="rounded-lg bg-ink-950 px-4 py-2 text-sm text-white disabled:opacity-50"
+            className="btn-primary disabled:opacity-50"
           >
             開始
           </button>
@@ -234,7 +234,7 @@ export default function EvaluationPage() {
               <input
                 type="number"
                 min={1}
-                className="mt-1 w-full rounded-lg border border-ink-200 px-3 py-2 text-ink-900"
+                className="field mt-1"
                 value={preTotal}
                 onChange={(e) => setPreTotal(Number(e.target.value))}
               />
@@ -244,7 +244,7 @@ export default function EvaluationPage() {
               <input
                 type="number"
                 min={0}
-                className="mt-1 w-full rounded-lg border border-ink-200 px-3 py-2 text-ink-900"
+                className="field mt-1"
                 value={preCorrect}
                 onChange={(e) => setPreCorrect(Number(e.target.value))}
               />
@@ -255,7 +255,7 @@ export default function EvaluationPage() {
             type="button"
             disabled={busy}
             onClick={() => void submitPretest()}
-            className="rounded-lg bg-ink-950 px-4 py-2 text-sm text-white disabled:opacity-50"
+            className="btn-primary disabled:opacity-50"
           >
             記錄
           </button>
@@ -270,7 +270,7 @@ export default function EvaluationPage() {
               type="button"
               disabled={busy || !!session.learning_session_id}
               onClick={() => void beginLearning()}
-              className="rounded-lg border border-ink-200 bg-white px-4 py-2 text-sm disabled:opacity-50"
+              className="btn-ghost disabled:opacity-50"
             >
               {session.learning_session_id ? `#${session.learning_session_id}` : "開始學習"}
             </button>
@@ -280,7 +280,7 @@ export default function EvaluationPage() {
                   ? `&session_id=${session.learning_session_id}`
                   : ""
               }`}
-              className="rounded-lg bg-ink-950 px-4 py-2 text-sm text-white"
+              className="btn-primary"
             >
               教學
             </Link>
@@ -294,13 +294,13 @@ export default function EvaluationPage() {
                 }
                 setPhase("posttest");
               }}
-              className="rounded-lg border border-ink-200 bg-white px-4 py-2 text-sm"
+              className="btn-ghost"
             >
               後測
             </button>
           </div>
           {!session.learning_session_id ? (
-            <p className="text-xs text-amber-800">
+            <p className="text-xs text-amber-800 dark:text-amber-200">
               請先「開始學習」再進教學／後測，試驗 session 才會與掌握度對齊。
             </p>
           ) : null}
@@ -315,7 +315,7 @@ export default function EvaluationPage() {
               <input
                 type="number"
                 min={1}
-                className="mt-1 w-full rounded-lg border border-ink-200 px-3 py-2 text-ink-900"
+                className="field mt-1"
                 value={postTotal}
                 onChange={(e) => setPostTotal(Number(e.target.value))}
               />
@@ -325,7 +325,7 @@ export default function EvaluationPage() {
               <input
                 type="number"
                 min={0}
-                className="mt-1 w-full rounded-lg border border-ink-200 px-3 py-2 text-ink-900"
+                className="field mt-1"
                 value={postCorrect}
                 onChange={(e) => setPostCorrect(Number(e.target.value))}
               />
@@ -336,7 +336,7 @@ export default function EvaluationPage() {
             type="button"
             disabled={busy}
             onClick={() => void submitPosttest()}
-            className="rounded-lg bg-ink-950 px-4 py-2 text-sm text-white disabled:opacity-50"
+            className="btn-primary disabled:opacity-50"
           >
             記錄
           </button>
@@ -387,7 +387,7 @@ export default function EvaluationPage() {
             ) : null}
           </section>
 
-          <section className="panel space-y-2 p-6 text-sm text-ink-800">
+          <section className="panel space-y-2 p-6 text-sm text-ink-800 dark:text-ink-100">
             <p>{report.initial_state}</p>
             {report.weak_concepts.length ? <p>{report.weak_concepts.join(" · ")}</p> : null}
             {report.learning_interventions.length ? (
@@ -407,7 +407,7 @@ export default function EvaluationPage() {
 
           <button
             type="button"
-            className="rounded-lg border border-ink-200 bg-white px-4 py-2 text-sm"
+            className="btn-ghost"
             onClick={() => {
               setPhase("setup");
               setSession(null);

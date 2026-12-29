@@ -1,2 +1,8 @@
-# Prefer deploying from backend/:  cd backend && railway up -s axiom-api
-# Root-level Docker build is not used for the Phase-1 CLI flow.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"

@@ -17,6 +17,8 @@ _MAX_RECENT_ERRORS = 4
 _MAX_ERROR_PATTERNS = 4
 _MAX_ACTIVITY = 3
 _MAX_WHY_CHARS = 280
+_MAX_HISTORY_TURNS = 12  # messages (user+assistant), not pairs
+_MAX_HISTORY_MSG_CHARS = 900
 _MAX_TOPIC_STATE_KEYS = (
     "mastery",
     "confidence",
@@ -55,6 +57,7 @@ class ContextBuilder:
         memory: dict[str, Any] | None = None,
         learning_state: dict[str, Any] | None = None,
         intent: str | None = None,
+        conversation_history: list[dict[str, str]] | None = None,
     ) -> str:
         sections = [
             "[TRUSTED SYSTEM POLICY]",
@@ -65,11 +68,18 @@ class ContextBuilder:
             "given, what is asked, and which concept applies. "
             "Use TRUSTED learner state to personalize — address weak topics, "
             "repeated error patterns, and recommended difficulty when present. "
-            "Do not invent mastery or errors that are not listed below.",
+            "Do not invent mastery or errors that are not listed below. "
+            "If CONVERSATION HISTORY is present, treat it as the ongoing thread: "
+            "resolve pronouns and short replies (e.g. 這題、再一題、我的答案) "
+            "against the latest prior turns; do not restart as a new chat.",
             f"Teaching mode: {mode}",
         ]
         if intent:
             sections.append(f"[TRUSTED ORCHESTRATOR INTENT]\n{intent}")
+
+        history_block = self._format_conversation_history(conversation_history)
+        if history_block:
+            sections.append(history_block)
 
         if not learning_state and not student_model:
             sections.append(
@@ -106,6 +116,30 @@ class ContextBuilder:
                 continue
             sections.append(f"[SEMI-TRUSTED TOOL RESULT: {name}]\n{output}")
         return "\n\n".join(sections)
+
+    def _format_conversation_history(
+        self, history: list[dict[str, str]] | None
+    ) -> str | None:
+        if not history:
+            return None
+        lines = [
+            "[TRUSTED CONVERSATION HISTORY]",
+            "Earlier turns in this same chat (oldest → newest). "
+            "The student's latest message is separate and comes after this block.",
+        ]
+        clipped = history[-_MAX_HISTORY_TURNS:]
+        for item in clipped:
+            role = str(item.get("role") or "").strip().lower()
+            if role not in {"user", "assistant"}:
+                continue
+            label = "學生" if role == "user" else "Axiom"
+            text = _clip(item.get("content"), _MAX_HISTORY_MSG_CHARS)
+            if not text:
+                continue
+            lines.append(f"{label}: {text}")
+        if len(lines) <= 2:
+            return None
+        return "\n".join(lines)
 
     def _format_student_model(self, student_model: dict[str, Any]) -> str:
         weak = _compact_list(student_model.get("weak_concepts"), _MAX_WEAK)

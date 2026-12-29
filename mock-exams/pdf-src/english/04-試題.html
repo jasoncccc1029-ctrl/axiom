@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>英文模擬考第4回試題</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.calc-space { display: block; width: 100%; }
+body.exam.math .q { margin: 0.45em 0 0.15em; }
+body.exam.math .calc-space.single { height: 22mm; }
+body.exam.math .calc-space.multi { height: 22mm; }
+body.exam.math .calc-space.fill { height: 18mm; }
+body.exam.math .calc-space.mixed { height: 10mm; }
+body.exam.math .formula-line { margin: 0.55em 0; line-height: 1.75; }
+body.exam.math .q.qn-5,
+body.exam.math .q.qn-9,
+body.exam.math .q.qn-11,
+body.exam.math .q.qn-17,
+body.exam.math h2.fillsec,
+body.exam.math h3.fillsec { page-break-before: always; }
+body.exam.natural .q { margin: 0.45em 0 0.15em; }
+body.exam.natural .calc-space { height: 18mm; }
+h1.formula, h2.formula, h3.formula { page-break-before: always; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body class="exam english">
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考試題（自編練習）</h2>
+  <h3>英文考科</h3>
+  <p class="paper-no">第 4 回　試題</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：100 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    
+<p>選擇題計分方式：</p>
+<ul>
+<li>單選題：每題有 n 個選項，其中只有一個是正確或最適當的選項。各題答對者，得該題的分數；答錯、未作答或劃記多於一個選項者，該題以零分計算。</li>
+<li>多選題：每題有 n 個選項，其中至少有一個是正確的選項。各題之選項獨立判定，所有選項均答對者，得該題全部的分數；答錯 k 個選項者，得該題 (n−2k)/n 的分數；但得分低於零分或所有選項均未作答者，該題以零分計算。</li>
+</ul>
+
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h2 class="sec">第壹部分：選擇題（占 62 分）</h2>
+<h3 class="sec">一、詞彙題（占 10 分）</h3>
+<div class="hint">說明：第1題至第10題，每題有4個選項，其中只有一個是正確或最適當的選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得1分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> The speaker’s voice was too ______ for people in the back row to hear clearly.</p>
+<div class="opts-row"><span class="opt">(A) loud　(B) soft　(C) clear　(D) deep</span></div>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> We should ______ water by taking shorter showers.</p>
+<div class="opts-col"><p>(A) waste　(B) pollute　(C) conserve　(D) freeze</p></div>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> The movie was so ______ that several people in the theater cried.</p>
+<div class="opts-col"><p>(A) boring　(B) moving　(C) silent　(D) empty</p></div>
+</div>
+<div class="q qn-4">
+<p class="stem"><span class="qn">4.</span> Please ______ me know if you cannot come to the meeting.</p>
+<div class="opts-row"><span class="opt">(A) let　(B) make　(C) ask　(D) tell</span></div>
+</div>
+<div class="q qn-5">
+<p class="stem"><span class="qn">5.</span> The hikers had to ______ their trip because a storm was coming.</p>
+<div class="opts-col"><p>(A) continue　(B) cancel　(C) enjoy　(D) describe</p></div>
+</div>
+<div class="q qn-6">
+<p class="stem"><span class="qn">6.</span> The old man walked slowly and ______ on a stick for support.</p>
+<div class="opts-col"><p>(A) insisted　(B) leaned　(C) arrived　(D) smiled</p></div>
+</div>
+<div class="q qn-7">
+<p class="stem"><span class="qn">7.</span> It took the workers three months to ______ the damaged bridge.</p>
+<div class="opts-col"><p>(A) repair　(B) destroy　(C) hide　(D) ignore</p></div>
+</div>
+<div class="q qn-8">
+<p class="stem"><span class="qn">8.</span> The teacher praised Amy for her ______ answer. She had clearly thought about the question.</p>
+<div class="opts-col"><p>(A) careless　(B) thoughtful　(C) rude　(D) noisy</p></div>
+</div>
+<div class="q qn-9">
+<p class="stem"><span class="qn">9.</span> Many wild animals are in ______ because their habitats are disappearing.</p>
+<div class="opts-col"><p>(A) danger　(B) fashion　(C) comfort　(D) silence</p></div>
+</div>
+<div class="q qn-10">
+<p class="stem"><span class="qn">10.</span> The students worked ______ to finish the poster before the exhibition opened.</p>
+<div class="opts-col"><p>(A) lazily　(B) carelessly　(C) together　(D) angrily</p></div>
+</div>
+<h3 class="sec">二、綜合測驗（占 10 分）</h3>
+<div class="hint">說明：第11題至第20題，每題一個空格，請依文意選出最適當的一個選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得1分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 11 至 15 題為題組</h3>
+<p>Taking notes is a common study habit, but not all notes are equally useful. Some students try to write down every word a teacher says. Their notebooks become long and messy, and later they cannot find the main ideas. Good notes are selective. They record key points, examples, and questions, not every sentence.</p>
+<p>One helpful method is to leave space on the page. After class, students can return to their notes and add explanations in their own words. This second look is important because memory fades quickly. A note that seemed clear in the morning may become confusing by evening if it is not __11__.</p>
+<p>Notes are also more useful when they are organized. Headings, numbers, and simple symbols can show which ideas belong together. Some students use different colors for definitions and examples. The goal is not to create a beautiful notebook. The goal is to make review faster and more __12__.</p>
+<p>Technology can support note-taking, but it can also create problems. Typing is fast, yet some studies suggest that students who write by hand remember ideas better because they must choose what to record. A laptop may also invite distraction if messages appear during class. Students should choose the tool that helps them pay attention, not the tool that merely feels modern.</p>
+<p>Teachers can guide the process by pausing after important points and by writing key terms on the board. They can also show sample notes so that students see what a useful page looks like. Over time, students learn that note-taking is not copying. It is thinking while listening. A student who practices this skill can review more efficiently and feel less lost before a test. The notebook becomes a map of the lesson, not a pile of forgotten sentences. Used well, notes help learners __13__ what matters and leave the rest behind. That is why a short, clear page is often more valuable than five pages of hurried writing. The best notes are the ones a student can actually __14__ later. If a notebook cannot be understood a week after class, it has not done its job. Careful note-taking, then, is a way of studying twice: once while listening, and again while reviewing. Students who treat notes as a tool, not a trophy, usually find that their effort __15__.</p>
+<div class="q qn-11">
+<p class="stem"><span class="qn">11.</span> (A) reviewed　(B) hidden　(C) sold　(D) torn</p>
+</div>
+<div class="q qn-12">
+<p class="stem"><span class="qn">12.</span> (A) confusing　(B) effective　(C) expensive　(D) noisy</p>
+</div>
+<div class="q qn-13">
+<p class="stem"><span class="qn">13.</span> (A) forget　(B) capture　(C) invent　(D) avoid</p>
+</div>
+<div class="q qn-14">
+<p class="stem"><span class="qn">14.</span> (A) decorate　(B) understand　(C) lose　(D) sell</p>
+</div>
+<div class="q qn-15">
+<p class="stem"><span class="qn">15.</span> (A) fails　(B) disappears　(C) pays off　(D) slows down</p>
+</div>
+<h3 class="sec">第 16 至 20 題為題組</h3>
+<p>Farmers’ markets have become popular in many towns. At these markets, people can buy vegetables, fruit, and other foods directly from local producers. Supporters say the markets help farmers earn a fairer income because the food does not pass through several traders. Customers, meanwhile, can ask how the food was grown and can choose items that are in __16__.</p>
+<p>Seasonal food is an important idea. A tomato that travels a long distance may be picked early and lose flavor. A tomato sold at a nearby market may be picked closer to the time of sale. For many shoppers, taste is the first reason to visit. They discover that a simple vegetable can be more delicious when it is __17__.</p>
+<p>Farmers’ markets also create a meeting place. Neighbors talk, children taste new fruit, and cooks look for ingredients they cannot find in ordinary stores. The market becomes part of local culture, not only a place of business. Some markets add music or cooking demonstrations, which attract visitors who did not come only to __18__.</p>
+<p>There are challenges. Markets usually open only on certain days, so they cannot replace a supermarket for every purchase. Prices may also be higher for some items. Busy families may not have time to visit during market hours. In addition, bad weather can reduce the number of both sellers and customers.</p>
+<p>Even with these limits, farmers’ markets can support a healthier food system. They shorten the distance between producer and buyer, and they remind people that food comes from real farms, not only from packages. A student who visits a market with family may begin to notice where dinner comes from. That awareness can lead to less waste and more respect for the people who grow food. When customers return week after week, they are not only buying food. They are supporting a local way of life that might otherwise __19__. A market that is well organized, clean, and welcoming can serve both farmers and residents. Over time, such small choices can help local agriculture remain __20__.</p>
+<div class="q qn-16">
+<p class="stem"><span class="qn">16.</span> (A) danger　(B) season　(C) secret　(D) silence</p>
+</div>
+<div class="q qn-17">
+<p class="stem"><span class="qn">17.</span> (A) frozen　(B) expensive　(C) fresh　(D) imported</p>
+</div>
+<div class="q qn-18">
+<p class="stem"><span class="qn">18.</span> (A) shop　(B) sleep　(C) argue　(D) complain</p>
+</div>
+<div class="q qn-19">
+<p class="stem"><span class="qn">19.</span> (A) grow　(B) disappear　(C) succeed　(D) expand</p>
+</div>
+<div class="q qn-20">
+<p class="stem"><span class="qn">20.</span> (A) invisible　(B) weak　(C) alive　(D) silent</p>
+</div>
+<h3 class="sec">三、文意選填（占 10 分）</h3>
+<div class="hint">說明：第21題至第30題，每題一個空格，請依文意在文章後所提供的 (A) 到 (J) 選項中分別選出最適當者，並將其英文字母代號畫記在答案卡之「選擇題答案區」。各題答對者，得1分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 21 至 30 題為題組</h3>
+<p>Museums are often seen as quiet places for school trips, but a good museum can be much more than a room full of old objects. It can help visitors ask questions, compare cultures, and understand how the present grew out of the past. For students, a museum visit is most valuable when it is planned with a clear __21__.</p>
+<p>Before the visit, teachers can introduce a few key ideas so that students know what to look for. A class studying local history, for example, might focus on how people in the town lived one hundred years ago. Without preparation, students may walk quickly from one display to another and remember very little. A short preview can turn looking into real __22__.</p>
+<p>Inside the museum, labels should be read, but they should not be the only source of learning. Students can sketch an object, discuss why it was made, or imagine who used it. These activities slow the visit down and make observation more careful. A museum is not a race. The goal is to notice details that a hurried visitor would __23__.</p>
+<p>Guides can play an important role. A skilled guide does not simply repeat every fact on the wall. Instead, the guide asks questions and invites visitors to think. “Why do you think this tool was designed this way?” is often more useful than a long speech. Questions help students become active learners rather than passive __24__.</p>
+<p>Museums also have a duty to protect their collections. Light, humidity, and touch can damage old objects. This is why visitors are often asked not to use flash photography or to lean on display cases. These rules may seem strict, but they help preserve objects for future visitors. Respect for the collection is part of respect for shared __25__.</p>
+<p>Not every student will love every exhibition. Some topics feel distant at first. Teachers can help by connecting museum objects to students’ own lives. An old lunch box, for example, can lead to a discussion of how school meals have changed. When students see a link to the present, the past becomes less __26__.</p>
+<p>After the visit, reflection matters. Students might write a short response, create a poster, or discuss one object that surprised them. Without follow-up, even a rich visit can fade quickly. A museum experience should continue in the classroom, where ideas can be compared and questions can be explored more deeply. In this way, the visit becomes part of a longer learning __27__.</p>
+<p>Digital tools now allow some museums to share collections online. Online exhibits can be useful for preview or review, especially for students who live far away. However, standing in front of a real object still offers something a screen cannot fully replace: a sense of scale, material, and presence. The best programs use digital tools to support, not replace, the museum visit itself. Technology is a helpful __28__, but it is not the whole experience.</p>
+<p>In the end, museums invite us to look closely and think carefully. They remind us that history is made of human choices, skills, and daily lives. A student who leaves a museum with one new question has gained something valuable. Curiosity is often the beginning of deeper learning. If schools treat museum visits as opportunities for inquiry rather than as simple outings, students are more likely to return later as independent visitors. A museum that welcomes questions will remain a living classroom, not a silent __29__. For young people growing up in a fast digital world, that slower way of looking may be exactly what they __30__.</p>
+<div class="opts-col"><p>(A) purpose　(B) observation　(C) miss　(D) listeners　(E) heritage</p><p>(F) distant　(G) process　(H) tool　(I) storehouse　(J) need</p></div>
+<h3 class="sec">四、篇章結構（占 8 分）</h3>
+<div class="hint">說明：第31題至第34題，每題一個空格。請依文意在文章後所提供的 (A) 到 (E) 選項中分別選出最適當者，填入空格中，使篇章結構清晰有條理，並將其英文字母代號畫記在答案卡之「選擇題答案區」。各題答對者，得2分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 31 至 34 題為題組</h3>
+<p>Planning a class trip requires more than choosing a destination. If the details are unclear, students may waste time or face safety problems.</p>
+<p>___31___ The organizer should first decide why the class is going. A trip to a science museum has a different purpose from a trip to a mountain trail, and the purpose should guide every later choice.</p>
+<p>___32___ Dates, transportation, meals, and costs should be written down and shared with students and parents. Clear information reduces confusion and last-minute questions.</p>
+<p>___33___ The organizer should identify possible risks, such as bad weather, crowded stations, or students who need medicine. A simple emergency plan can prevent panic if something unexpected happens.</p>
+<p>___34___ After the trip, the class should review what went well and what should change next time. Reflection turns one experience into better planning for the future.</p>
+<div class="opts-col"><p>(A) Second, practical arrangements should be made carefully.</p><p>(B) First, the purpose of the trip should be clear.</p><p>(C) Finally, the class should evaluate the trip.</p><p>(D) The most expensive trip is always the most educational.</p><p>(E) Third, safety should be considered before departure.</p></div>
+<h3 class="sec">五、閱讀測驗（占 24 分）</h3>
+<div class="hint">說明：第35題至第46題，每題請分別根據各篇文章之文意選出最適當的一個選項，請畫記在答案卡之「選擇題答案區」。各題答對者，得2分；答錯、未作答或畫記多於一個選項者，該題以零分計算。</div>
+<h3 class="sec">第 35 至 38 題為題組</h3>
+<p>Bees are small, but they play a large role in food production. As bees move from flower to flower collecting nectar, they carry pollen with them. This process, called pollination, helps many plants produce fruit and seeds. Apples, almonds, and many vegetables depend on pollinators. Without bees and other pollinating animals, farmers would find it much harder to grow certain crops.</p>
+<p>In recent years, scientists and farmers have become concerned about declines in bee populations. Several factors may be involved. Loss of wild flowers reduces the food available to bees. Some pesticides can harm bees if they are used carelessly. Disease and parasites can also weaken bee colonies. Climate change may add pressure by changing the timing of flowering seasons.</p>
+<p>The problem is not limited to farms. City gardens, schoolyards, and roadside plants can all provide food for bees. When land is covered only with short grass or concrete, bees have fewer places to feed. For this reason, some communities plant flowers that bloom at different times of the year. A garden that offers flowers from spring to autumn can support bees for a longer period.</p>
+<p>People can help in simple ways. Gardeners can avoid unnecessary pesticide use and leave some areas a little wild. Schools can create small pollinator gardens and use them for science lessons. Consumers can support farmers who protect habitats around their fields. None of these actions will solve the problem alone, but together they can make a difference.</p>
+<p>Protecting bees is not only about loving insects. It is about protecting a natural process that supports both ecosystems and human meals. A world with fewer bees would be a world with fewer flowers, less fruit, and less diversity. When students watch a bee move across a flower, they are watching a quiet form of work that connects nature and the dinner table.</p>
+<div class="q qn-35">
+<p class="stem"><span class="qn">35.</span> How do bees help many plants produce fruit and seeds?</p>
+<div class="opts-col"><p>(A) By eating all the leaves</p><p>(B) By carrying pollen from flower to flower</p><p>(C) By keeping the soil dry</p><p>(D) By scaring birds away from farms</p></div>
+</div>
+<div class="q qn-36">
+<p class="stem"><span class="qn">36.</span> Which of the following is mentioned as a possible cause of bee decline?</p>
+<div class="opts-row"><span class="opt">(A) An increase in wild flowers</span><span class="opt">(B) Careless use of some pesticides</span><span class="opt">(C) Too many school gardens</span><span class="opt">(D) A complete lack of farms</span></div>
+</div>
+<div class="q qn-37">
+<p class="stem"><span class="qn">37.</span> Why do some communities plant flowers that bloom at different times?</p>
+<div class="opts-col"><p>(A) To make bees travel farther for food</p><p>(B) To support bees for a longer period of the year</p><p>(C) To stop bees from entering cities</p><p>(D) To replace all fruit trees with grass</p></div>
+</div>
+<div class="q qn-38">
+<p class="stem"><span class="qn">38.</span> What is the writer’s main message?</p>
+<div class="opts-col"><p>(A) Bees are dangerous and should be kept away from schools.</p><p>(B) Protecting bees helps protect food production and ecosystems.</p><p>(C) Only farmers need to care about bees.</p><p>(D) Pollination is no longer necessary in modern agriculture.</p></div>
+</div>
+<h3 class="sec">第 39 至 42 題為題組</h3>
+<p>Procrastination means delaying a task that needs to be done. Almost everyone procrastinates sometimes. A student may clean a desk, watch a video, or answer messages instead of starting an essay. The task does not disappear. It simply waits, often growing heavier in the student’s mind.</p>
+<p>Why do people delay? One reason is that the task feels unpleasant or difficult. Starting requires effort, and the brain often prefers an easier reward, such as a short video. Another reason is fear of failure. If a student worries that the essay will be poor, delaying the start can feel safer than facing possible disappointment. Perfectionism can therefore lead to inaction.</p>
+<p>Procrastination has costs. Work done at the last minute is often more stressful and less careful. Sleep may be lost, and mistakes become more likely. A student may also feel guilty during the delay, so the “break” is not truly restful. In this way, procrastination can steal both time and peace of mind.</p>
+<p>The good news is that small strategies can help. Breaking a large task into smaller steps makes starting easier. A student who cannot write a whole essay today may still be able to write a title and three main points. Another strategy is to work for a short, fixed period, such as twenty minutes, and then take a brief rest. Many people discover that starting is the hardest part. Once they begin, continuing feels more possible.</p>
+<p>Teachers and parents can help by focusing on progress rather than perfection. A rough first draft is better than a blank page. Students also benefit from realistic schedules that include rest. The goal is not to remove every delay forever. The goal is to notice the habit and interrupt it earlier. A task that is started today is usually lighter than the same task faced at midnight tomorrow.</p>
+<div class="q qn-39">
+<p class="stem"><span class="qn">39.</span> What does procrastination mean in this passage?</p>
+<div class="opts-col"><p>(A) Finishing work earlier than planned</p><p>(B) Delaying a task that needs to be done</p><p>(C) Asking a teacher for extra homework</p><p>(D) Sleeping after a task is completed</p></div>
+</div>
+<div class="q qn-40">
+<p class="stem"><span class="qn">40.</span> According to the passage, why might fear of failure cause delay?</p>
+<div class="opts-col"><p>(A) Failure makes a task more enjoyable.</p><p>(B) Delaying can feel safer than facing possible disappointment.</p><p>(C) Teachers punish students who start early.</p><p>(D) Fear always improves the quality of writing.</p></div>
+</div>
+<div class="q qn-41">
+<p class="stem"><span class="qn">41.</span> Why is a delayed “break” often not truly restful?</p>
+<div class="opts-col"><p>(A) Students feel guilty while the task is waiting.</p><p>(B) Videos always last for several hours.</p><p>(C) Teachers cancel all breaks during exam week.</p><p>(D) Desks become cleaner when students study.</p></div>
+</div>
+<div class="q qn-42">
+<p class="stem"><span class="qn">42.</span> Which strategy does the writer recommend?</p>
+<div class="opts-col"><p>(A) Waiting until the task feels perfect</p><p>(B) Breaking a large task into smaller steps</p><p>(C) Avoiding all rest until the work is finished</p><p>(D) Starting only when a parent is watching</p></div>
+</div>
+<h3 class="sec">第 43 至 46 題為題組</h3>
+<p>Tea is one of the most widely consumed drinks in the world, and it has a long cultural history. In many places, serving tea is a way to welcome guests. The drink itself is simple: leaves and hot water. Yet the flavor can change greatly depending on the type of leaf, the water temperature, and the length of time the leaves stay in the water.</p>
+<p>Different teas are made from the same kind of plant, but they are processed in different ways. Green tea is heated soon after picking so that the leaves keep a fresh, grassy taste. Black tea is allowed to oxidize more fully, which gives it a darker color and a stronger flavor. Oolong tea sits between these two styles. These differences show that processing is as important as the plant itself.</p>
+<p>Water temperature matters because delicate leaves can become bitter if the water is too hot. Green tea is often prepared with cooler water than black tea. Time matters as well. If leaves stay in the water too long, the tea may taste harsh. Careful tea makers pay attention to these details because small changes can produce a different cup.</p>
+<p>Tea also shapes social life. In some families, making tea is a daily ritual. In tea houses, people meet to talk, rest, or do business. The act of pouring tea for another person can express respect. For visitors, learning local tea customs can be a way to understand a culture beyond sightseeing.</p>
+<p>Today, bottled tea drinks are popular and convenient. They make tea easy to carry, but they often contain sugar and do not offer the same experience as freshly prepared tea. Some young people are rediscovering loose-leaf tea because they enjoy controlling the flavor themselves. Whether served in a traditional pot or carried in a modern bottle, tea remains a drink that connects daily habit, craft, and culture.</p>
+<div class="q qn-43">
+<p class="stem"><span class="qn">43.</span> What can change the flavor of tea, according to the first paragraph?</p>
+<div class="opts-col"><p>(A) Only the color of the cup</p><p>(B) The type of leaf, water temperature, and steeping time</p><p>(C) The size of the table</p><p>(D) The time of day only</p></div>
+</div>
+<div class="q qn-44">
+<p class="stem"><span class="qn">44.</span> How is green tea usually processed?</p>
+<div class="opts-col"><p>(A) The leaves are heated soon after picking.</p><p>(B) The leaves are left to oxidize as fully as possible.</p><p>(C) The leaves are mixed with milk before drying.</p><p>(D) The leaves are frozen for several months.</p></div>
+</div>
+<div class="q qn-45">
+<p class="stem"><span class="qn">45.</span> Why should delicate tea leaves not be prepared with water that is too hot?</p>
+<div class="opts-col"><p>(A) Hot water makes the leaves grow larger.</p><p>(B) The tea can become bitter.</p><p>(C) The cup may change color.</p><p>(D) The leaves will turn into black tea immediately.</p></div>
+</div>
+<div class="q qn-46">
+<p class="stem"><span class="qn">46.</span> What does the writer say about bottled tea drinks?</p>
+<div class="opts-col"><p>(A) They always taste better than freshly prepared tea.</p><p>(B) They are convenient but often contain sugar and offer a different experience.</p><p>(C) They are banned in traditional tea houses.</p><p>(D) They require loose leaves and careful temperature control.</p></div>
+</div>
+<h2 class="sec">第貳部分：混合題（占 10 分）</h2>
+<div class="hint">說明：本部分共有4題，請依各題指示作答。答案必須寫在「答案卷」上，並於題號欄標明題號。</div>
+<h3 class="sec">第 47 至 50 題為題組</h3>
+<p>A school surveyed 120 first-year students about the club they most want to join.</p>
+<table class="content"><tbody>
+<tr><th>Club</th><th>Number of students</th></tr>
+<tr><td>Music</td><td>36</td></tr>
+<tr><td>Sports</td><td>30</td></tr>
+<tr><td>Science</td><td>24</td></tr>
+<tr><td>Volunteer</td><td>18</td></tr>
+<tr><td>Art</td><td>12</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>120</strong></td></tr>
+</tbody></table>
+<p>The survey report says: “Music is the most popular choice. Sports is the second most popular. Art received the fewest votes. The school can offer only four new club places this year, so it will first consider the clubs with the highest demand.”</p>
+<div class="q qn-47">
+<p class="stem"><span class="qn">47.</span> （選擇）Which club received the fewest votes?（2分）</p>
+<div class="opts-col"><p>(A) Science　(B) Volunteer　(C) Art　(D) Sports</p></div>
+</div>
+<div class="q qn-48">
+<p class="stem"><span class="qn">48.</span> （填空）According to the table, ______ percent of the students most want to join the Music Club.（2分）</p>
+</div>
+<div class="q qn-49">
+<p class="stem"><span class="qn">49.</span> （簡答）According to the report, why will the school first consider the clubs with the highest demand? Write the reason in <strong>one</strong> English sentence.（3分）</p>
+</div>
+<div class="q qn-50">
+<p class="stem"><span class="qn">50.</span> （簡答）If the school opens clubs in order of demand and can open only four, which club will <strong>not</strong> be opened? Write the club name in English.（3分）</p>
+</div>
+<h2 class="sec">第參部分：非選擇題（占 28 分）</h2>
+<div class="hint">說明：本部分共有二大題，請依各題指示作答。答案必須寫在「答案卷」上，並於題號欄標明題號。</div>
+<h3 class="sec">一、中譯英（占 8 分）</h3>
+<div class="hint">說明：1.請將以下中文句子譯成正確、通順、達意的英文，並將答案寫在「答案卷」上。</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 請依序作答，並標明子題號。每題4分，共8分。</p>
+</div>
+<div class="q qn-1">
+<p class="stem"><span class="qn">1.</span> 直到公車到站，我們才發現自己搭錯了方向。</p>
+</div>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 這項發明使農民能節省時間，因此他們可以把更多精力放在照顧作物上。</p>
+</div>
+<h3 class="sec">二、英文作文（占 20 分）</h3>
+<p>說明︰1.依提示寫一篇英文作文。</p>
+<div class="q qn-2">
+<p class="stem"><span class="qn">2.</span> 文長至少120個單詞（words）。</p>
+</div>
+<div class="q qn-3">
+<p class="stem"><span class="qn">3.</span> 請將作文寫在「答案卷」上。</p>
+<p class="stem">提示：請觀察以下文字描述的畫面，並寫一篇至少兩段的英文作文。</p>
+<p class="stem">畫面描述：午後的校園中庭裡，幾名學生正在整理回收物。有人把寶特瓶投入藍色回收桶，有人把紙箱壓平，旁邊的告示寫著「分類清楚，校園更乾淨」。不遠處，兩名低年級學生停下腳步觀看，其中一人手裡還拿著喝完的飲料杯。</p>
+<p class="stem">第一段：描述這個畫面中的人物、動作與環境，並說明你認為告示上的標語想傳達什麼。</p>
+<p class="stem">第二段：結合你的校園經驗，說明學生可以如何養成垃圾分類的習慣，以及這個習慣對學校有什麼好處。</p>
+</div>
+<p><strong>試題結束</strong></p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

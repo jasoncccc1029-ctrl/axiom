@@ -48,6 +48,9 @@ class Settings(BaseSettings):
     auth_secret: str = "axiom-dev-auth-secret-change-me"
     auth_token_ttl_hours: int = 720  # 30 days
 
+    # Google Sign-In (GIS id_token). Empty = button disabled until configured.
+    google_client_id: str = ""
+
     # AI quota (UTC day). Protects shared Gemini/OpenAI key from abuse.
     ai_quota_enabled: bool = True
     ai_daily_limit_guest: int = 3
@@ -73,7 +76,7 @@ class Settings(BaseSettings):
 
     # Text ModelProvider (Brain). ollama | openai | gemini; anthropic later.
     # See docs/AXIOM_PRODUCT_ARCHITECTURE.md — Model ≠ product; Axiom understands the learner.
-    ai_provider: str = "ollama"  # ollama | openai | gemini | anthropic | cloud(deprecated)
+    ai_provider: str = "ollama"  # ollama | openai | gemini | deepseek | groq | anthropic | cloud(deprecated)
     ollama_base_url: str = "http://127.0.0.1:11434"
     ollama_model: str = "llama3.2:latest"
     # Local CPU-friendly caps (no GPU → long generations dominate latency)
@@ -88,12 +91,25 @@ class Settings(BaseSettings):
     openai_model: str = "gpt-4o-mini"
     openai_base_url: str = "https://api.openai.com/v1"
 
+    # DeepSeek Cloud Brain (OpenAI-compatible chat/completions). Gemini failover.
+    deepseek_api_key: str = ""
+    deepseek_model: str = "deepseek-chat"
+    deepseek_base_url: str = "https://api.deepseek.com"
+
+    # Groq Cloud Brain (OpenAI-compatible chat/completions).
+    groq_api_key: str = ""
+    groq_model: str = "qwen/qwen3.8-27b"
+    groq_base_url: str = "https://api.groq.com/openai/v1"
+
     # Google Gemini Cloud Brain (generateContent). Key stays in backend env only.
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
     gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
     gemini_temperature: float = 0.4
-    gemini_max_output_tokens: int = 512
+    # 2.5 Flash：thinking 與可見文字共用 maxOutputTokens，務必留足空間
+    gemini_max_output_tokens: int = 8192
+    # 0 = 關閉 thinking（避免回覆寫到一半被截斷）
+    gemini_thinking_budget: int = 0
 
     # VisionProvider — v0.3 phase 1
     # Default mock until user confirms pulling a local VLM (recommended: moondream)
@@ -110,6 +126,8 @@ class Settings(BaseSettings):
     # Agent / providers
     max_agent_steps: int = 6
     model_timeout_seconds: float = 120.0
+    # Gemini free/flash often queues; fail faster so auto / soft-fallback can switch.
+    gemini_timeout_seconds: float = 45.0
     vision_timeout_seconds: float = 180.0
     tool_timeout_seconds: float = 5.0
     python_timeout_seconds: float = 3.0

@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>自然模擬考第7回答案</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考參考答案（自編練習）</h2>
+  <h3>自然考科</h3>
+  <p class="paper-no">第 7 回　參考答案</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：110 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    <p>本冊提供選擇題答案、非選擇題參考答案與評分說明，供練習後核對。考試時請勿翻閱。</p>
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">學測自然考科模擬考 第7回　解答</h1>
+<p>本卷為自編練習用模擬考，非大考中心官方試題。範圍：必修物理、化學、生物、地球科學（含探究與實作）。</p>
+<hr>
+<h2 class="sec">答案總表</h2>
+<h3 class="sec">第壹部分（每題 2 分）</h3>
+<table class="content"><tbody>
+<tr><th>題號</th><th>答案</th><th>題號</th><th>答案</th><th>題號</th><th>答案</th><th>題號</th><th>答案</th></tr>
+<tr><td>1</td><td>B</td><td>10</td><td>D</td><td>19</td><td>A</td><td>28</td><td>A</td></tr>
+<tr><td>2</td><td>B</td><td>11</td><td>D</td><td>20</td><td>C</td><td>29</td><td>B</td></tr>
+<tr><td>3</td><td>A</td><td>12</td><td>ABDE</td><td>21</td><td>ABD</td><td>30</td><td>ABD</td></tr>
+<tr><td>4</td><td>ACE</td><td>13</td><td>D</td><td>22</td><td>B</td><td>31</td><td>A</td></tr>
+<tr><td>5</td><td>B</td><td>14</td><td>A</td><td>23</td><td>B</td><td>32</td><td>B</td></tr>
+<tr><td>6</td><td>B</td><td>15</td><td>ABD</td><td>24</td><td>ABD</td><td>33</td><td>ABD</td></tr>
+<tr><td>7</td><td>ABD</td><td>16</td><td>C</td><td>25</td><td>B</td><td>34</td><td>B</td></tr>
+<tr><td>8</td><td>A</td><td>17</td><td>A</td><td>26</td><td>B</td><td>35</td><td>B</td></tr>
+<tr><td>9</td><td>A</td><td>18</td><td>ABD</td><td>27</td><td>ABD</td><td>36</td><td>ABC</td></tr>
+</tbody></table>
+<p>多選題計分：答錯 $k$ 個選項得 $\dfrac{5-2k}{5}\times 2$ 分；低於零分以零分計。</p>
+<h3 class="sec">第貳部分</h3>
+<table class="content"><tbody>
+<tr><th>題號</th><th>配分</th><th>答案</th></tr>
+<tr><td>37</td><td>2</td><td>C</td></tr>
+<tr><td>38</td><td>3</td><td>D</td></tr>
+<tr><td>39</td><td>3</td><td>見詳解</td></tr>
+<tr><td>40</td><td>2</td><td>C</td></tr>
+<tr><td>41</td><td>4</td><td>C</td></tr>
+<tr><td>42</td><td>2</td><td>見詳解</td></tr>
+<tr><td>43</td><td>2</td><td>A</td></tr>
+<tr><td>44</td><td>3</td><td>A</td></tr>
+<tr><td>45</td><td>3</td><td>A</td></tr>
+<tr><td>46</td><td>3</td><td>見詳解</td></tr>
+<tr><td>47</td><td>2</td><td>A</td></tr>
+<tr><td>48</td><td>4</td><td>A</td></tr>
+<tr><td>49</td><td>2</td><td>見詳解</td></tr>
+<tr><td>50</td><td>2</td><td>A</td></tr>
+<tr><td>51</td><td>3</td><td>A</td></tr>
+<tr><td>52</td><td>4</td><td>A</td></tr>
+<tr><td>53</td><td>2</td><td>A</td></tr>
+<tr><td>54</td><td>3</td><td>A</td></tr>
+<tr><td>55</td><td>3</td><td>A</td></tr>
+<tr><td>56</td><td>4</td><td>見詳解</td></tr>
+</tbody></table>
+<p>第貳部分非選擇題合計 14 分（第 39、42、46、49、56 題）。</p>
+<hr>
+<h2 class="sec">第壹部分詳解</h2>
+<h3 class="sec">地球科學</h3>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> B**</p>
+<p class="stem">地球磁場主要與外地核液態金屬對流及地球自轉相關的發電機效應有關。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> B**</p>
+<p class="stem">羅盤磁針北極指向地磁北極附近，亦即地理北極附近的磁北方向。地磁極與地理極並不完全重合。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">3.</span> A**</p>
+<p class="stem">太陽風帶電粒子沿磁力線進入高緯大氣，激發原子發光形成極光。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">4.</span> ACE**</p>
+<p class="stem">地球磁場可偏轉部分帶電粒子；磁暴可干擾通訊與電力；太陽活動可擾動磁層。地磁極會移動，也不與地理極永遠重合。地震分布與板塊邊界有關，並非只在赤道。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">5.</span> B**</p>
+<p class="stem">積雨雲中電荷分離形成強大電位差，可擊穿空氣放電形成閃電。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">6.</span> B**</p>
+<p class="stem">地球內部由外而內為地殼、地函、地核。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">7.</span> ABD**</p>
+<p class="stem">黑子週期、極光頻率與磁暴都與太陽活動或日地關係密切。板塊運動與化石保存屬地球內部或地質作用。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">8.</span> A**</p>
+<p class="stem">P 波為縱波，可通過固體與液體；S 波為橫波，不能通過液體。P 波通常比 S 波快。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">9.</span> A**</p>
+<p class="stem">臺灣位於菲律賓海板塊與歐亞板塊交界附近，地震頻繁。</p>
+</div>
+<h3 class="sec">物理</h3>
+<div class="q">
+<p class="stem"><span class="qn">10.</span> D**</p>
+<p class="stem">庫侖定律 $F\propto\dfrac{1}{r^2}$，距離變為 2 倍，力變為原來的 $\dfrac{1}{4}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">11.</span> D**</p>
+<p class="stem">$R=\dfrac{V}{I}=\dfrac{6.0}{0.50}=12\,\Omega$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">12.</span> ABDE**</p>
+<p class="stem">金屬導電主要靠自由電子；通路才有持續電流；保險絲可保護電路；電位差是形成持續電流的條件之一。短路時電阻很小、電流很大，並不安全。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">13.</span> D**</p>
+<p class="stem">串聯總電阻 $R=R_1+R_2=3.0+6.0=9.0\,\Omega$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">14.</span> A**</p>
+<p class="stem">並聯：$\dfrac{1}{R}=\dfrac{1}{3.0}+\dfrac{1}{6.0}=\dfrac{1}{2.0}$，故 $R=2.0\,\Omega$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">15.</span> ABD**</p>
+<p class="stem">磁鐵與載流導線周圍有磁場；同名極相斥、異名極相吸。磁力作用在運動電荷上，靜止電荷不受磁力。磁場有方向。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">16.</span> C**</p>
+<p class="stem">$I=\dfrac{P}{V}=\dfrac{550}{110}=5.0\,\mathrm{A}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">17.</span> A**</p>
+<p class="stem">磁鐵相對線圈運動使磁通量改變，產生感應電流，電流計偏轉。磁鐵靜止在線圈內時磁通量不變，沒有持續感應電流。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">18.</span> ABD**</p>
+<p class="stem">發電機利用電磁感應；電磁鐵利用電流磁效應；馬達利用磁場對電流的作用。摩擦起電屬靜電；直尺測量與電磁無關。</p>
+</div>
+<h3 class="sec">化學</h3>
+<div class="q">
+<p class="stem"><span class="qn">19.</span> A**</p>
+<p class="stem">鋅銅電池中鋅被氧化，是陽極（負極）。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">20.</span> C**</p>
+<p class="stem">氯化鈉水溶液含可移動離子，是電解質溶液。蔗糖、乙醇不解離出離子；苯不是水溶液電解質。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">21.</span> ABD**</p>
+<p class="stem">化學電池將化學能轉為電能，放電時有氧化還原；二次電池可充電。一次電池不能無限放電；電極定義與電流方向仍須依氧化還原判斷。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">22.</span> B**</p>
+<p class="stem">電解水時陰極發生還原，產生氫氣；陽極產生氧氣。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">23.</span> B**</p>
+<p class="stem">$\mathrm{Cu^{2+}}$ 得到電子變成 Cu，屬還原。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">24.</span> ABD**</p>
+<p class="stem">氧化與還原同時發生；失電子者被氧化；氧化劑本身被還原。得電子者被還原；氧化還原必有氧化數改變。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">25.</span> B**</p>
+<p class="stem">鉛蓄電池與鋰離子電池皆可充電，屬二次電池。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">26.</span> B**</p>
+<p class="stem">鋅活動性大於銅，可置換出銅：鋅溶解，表面析出紅色銅。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">27.</span> ABD**</p>
+<p class="stem">生鏽、部分腐敗氧化、漂白水作用都涉及氧化還原。食鹽溶解與冰熔化沒有氧化數改變。</p>
+</div>
+<h3 class="sec">生物</h3>
+<div class="q">
+<p class="stem"><span class="qn">28.</span> A**</p>
+<p class="stem">動作電位與細胞膜對鈉、鉀離子通透性改變有關。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">29.</span> B**</p>
+<p class="stem">突觸前神經元釋放神經傳導物質。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">30.</span> ABD**</p>
+<p class="stem">神經元是基本單位；反射弧有固定組成；髓鞘可加快傳導。部分反射可在脊髓完成，不必先到大腦。神經元之間以突觸聯繫。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">31.</span> A**</p>
+<p class="stem">竇房結是心臟正常節律的主要起源。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">32.</span> B**</p>
+<p class="stem">細胞膜控制物質進出，維持內部環境相對穩定。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">33.</span> ABD**</p>
+<p class="stem">粒線體與葉綠體進行能量轉換；肌肉收縮消耗 ATP。動物細胞沒有細胞壁；ATP 是能量貨幣，不是運氧分子。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">34.</span> B**</p>
+<p class="stem">紅血球中的血紅素負責運送氧氣。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">35.</span> B**</p>
+<p class="stem">疫苗誘發免疫記憶，使後續遇到相同病原時反應較快。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">36.</span> ABC**</p>
+<p class="stem">酵素降低活化能、具專一性，高溫可能使其變性。酵素可重複作用；不同酵素最適 pH 不一定相同。</p>
+</div>
+<hr>
+<h2 class="sec">第貳部分詳解</h2>
+<h3 class="sec">第 37–39 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">37.</span> C**</p>
+<p class="stem">電壓相同時，$R=\dfrac{V}{I}$，電流最小者電阻最大，故為丙。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">38.</span> D**</p>
+<p class="stem">$R=\dfrac{3.0}{0.10}=30\,\Omega$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">39.</span> （3 分）</p>
+<p class="stem">參考答案：操縱變因是金屬線材質（種類）；應變變因是電流（或據此算出的電阻）。</p>
+<p class="stem">給分：操縱變因正確 1 分；應變變因正確 1 分；兩者皆正確再給 1 分（或依表達完整度給滿 3 分）。只寫「金屬線」而未指出材質不同，操縱變因至多 0.5–1 分。</p>
+</div>
+<h3 class="sec">第 40–42 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">40.</span> C**</p>
+<p class="stem">總功率 $1000+1200=2200\,\mathrm{W}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">41.</span> C**</p>
+<p class="stem">$I=\dfrac{P}{V}=\dfrac{2200}{110}=20\,\mathrm{A}$。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">42.</span> （2 分）</p>
+<p class="stem">參考答案：總電流約 $20\,\mathrm{A}$，大於延長線額定 $15\,\mathrm{A}$，可能過熱甚至引發火災。</p>
+<p class="stem">給分：指出 $20\,\mathrm{A}&gt;15\,\mathrm{A}$ 1 分；指出過載／過熱風險 1 分。</p>
+</div>
+<h3 class="sec">第 43–46 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">43.</span> A**</p>
+<p class="stem">感應電流發生在磁通量改變時。磁鐵靜止則磁通量不變，電流為零。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">44.</span> A**</p>
+<p class="stem">插入與抽出分別對應磁通量增加與減少，感應電流方向相反。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">45.</span> A**</p>
+<p class="stem">插入愈快，磁通量變化率愈大，感應電動勢與感應電流通常愈大。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">46.</span> （3 分）</p>
+<p class="stem">參考答案（寫出任一項即可）：線圈匝數、磁場強弱（磁鐵磁極強度）、線圈面積、磁鐵與線圈的相對方位、鐵心有無等。</p>
+<p class="stem">給分：寫出合理因素 2 分；用語清楚再給 1 分。只寫「磁鐵移動快慢」因題目已排除，不給分。</p>
+</div>
+<h3 class="sec">第 47–49 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">47.</span> A**</p>
+<p class="stem">鋅極氧化放出電子，電子經外電路流向銅極。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">48.</span> A**</p>
+<p class="stem">銅極為正極（陰極），$\mathrm{Cu^{2+}}$ 得電子析出銅。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">49.</span> （2 分）</p>
+<p class="stem">參考答案（寫出任一項即可）：溝通內電路／使離子可移動以維持電中性／形成通路。</p>
+</div>
+<h3 class="sec">第 50–52 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">50.</span> A**</p>
+<p class="stem">鈉離子流入使膜內負電位減小，造成去極化。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">51.</span> A**</p>
+<p class="stem">再極化與鉀離子外流等過程有關。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">52.</span> A**</p>
+<p class="stem">動作電位依賴離子跨膜移動；若離子無法跨膜，難以產生動作電位。</p>
+</div>
+<h3 class="sec">第 53–56 題</h3>
+<div class="q">
+<p class="stem"><span class="qn">53.</span> A**</p>
+<p class="stem">磁暴可影響羅盤、通訊與電力設施。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">54.</span> A**</p>
+<p class="stem">變動磁場可在導體迴路產生感應電動勢與感應電流。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">55.</span> A**</p>
+<p class="stem">應關注太空天氣並調整電網操作。短路、濕手碰高壓線都不安全。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">56.</span> （4 分）</p>
+<p class="stem">參考答案：磁暴使地磁場快速變化，輸電迴路磁通量改變而產生感應電流，可能干擾或損害電力系統。</p>
+<p class="stem">給分：提到磁場變化 1 分；提到感應電流／感應電動勢 1 分；因果連結正確 1 分；語句完整且切題 1 分。超過字數但內容正確，可不因字數扣分。</p>
+</div>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>

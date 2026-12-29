@@ -45,10 +45,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={toast.id}
             className={cn(
-              "animate-fadeUp rounded-xl border px-4 py-3 text-sm shadow-panel backdrop-blur-xl",
-              toast.kind === "success" && "border-accent-200 bg-accent-50 text-accent-900",
-              toast.kind === "error" && "border-red-200 bg-red-50 text-red-800",
-              toast.kind === "info" && "border-ink-200 bg-white/90 text-ink-800"
+              "glass-float animate-fadeUp rounded-card px-4 py-3 text-sm",
+              toast.kind === "success" && "text-accent-900 dark:text-accent-100",
+              toast.kind === "error" && "text-red-800 dark:text-red-200",
+              toast.kind === "info" && "text-ink-800 dark:text-ink-100"
             )}
           >
             {toast.message}
@@ -59,7 +59,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function useToast() {
+export function useToast(): ToastContextValue {
   const ctx = useContext(ToastContext);
   if (!ctx) throw new Error("useToast must be used within ToastProvider");
   return ctx;

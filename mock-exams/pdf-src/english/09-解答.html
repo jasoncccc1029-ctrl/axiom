@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>英文模擬考第9回答案</title>
+<link rel="stylesheet" href="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.css">
+<style>
+@font-face {
+  font-family: "ExamKai";
+  src: url("file:///C:/Windows/Fonts/kaiu.ttf") format("truetype");
+}
+@page {
+  size: A4;
+  margin: 20mm 16mm 16mm 16mm;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "ExamKai", "DFKai-SB", "標楷體", "KaiTi", serif;
+  color: #000;
+  font-size: 12pt;
+  line-height: 1.62;
+}
+.cover { page-break-after: always; padding-top: 10mm; }
+.cover h1, .cover h2, .cover h3, .cover .paper-no {
+  text-align: center;
+  margin: 0.18em 0;
+  font-weight: 700;
+}
+.cover h1 { font-size: 20pt; letter-spacing: 0.16em; }
+.cover h2 { font-size: 16pt; letter-spacing: 0.08em; }
+.cover h3 { font-size: 22pt; margin-top: 0.85em; letter-spacing: 0.22em; }
+.cover .paper-no { font-size: 14pt; margin: 0.35em 0 0.7em; }
+.signbar {
+  text-align: center;
+  font-weight: 700;
+  background: #d9d9d9;
+  padding: 5px 8px;
+  margin: 10px 0 12px;
+  font-size: 12.5pt;
+}
+.coverbox {
+  border: 1.8px solid #000;
+  padding: 10px 16px 12px;
+  margin: 0 4px;
+}
+.rule { text-align: center; font-weight: 700; margin: 4px 0 8px; }
+.coverbox p, .coverbox li { font-size: 11.5pt; }
+.disclaimer {
+  border: 1px solid #000;
+  padding: 7px 10px;
+  margin: 12px 4px 0;
+  font-size: 10.5pt;
+}
+h1.sec, h2.sec, h3.sec { font-size: 13.5pt; margin: 0.85em 0 0.3em; font-weight: 700; }
+h2.sec { font-size: 13pt; }
+h3.sec { font-size: 12.5pt; }
+p { margin: 0.22em 0; }
+ol, ul { margin: 0.2em 0 0.4em 1.3em; padding: 0; }
+li { margin: 0.12em 0; }
+table.content { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 11pt; }
+table.content th, table.content td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; }
+table.content th { background: #f2f2f2; }
+pre {
+  font-family: "ExamKai", "DFKai-SB", serif;
+  border: 1px solid #000;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+.hint {
+  border: 1px solid #000;
+  padding: 3px 8px;
+  margin: 0.35em 0 0.7em;
+}
+.q { margin: 0.78em 0 1.05em; page-break-inside: avoid; }
+.stem { padding-left: 1.7em; text-indent: -1.7em; line-height: 1.85; }
+.opts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15em 1.8em;
+  margin: 0.2em 0 0.15em 1.7em;
+}
+.opts-row .opt { white-space: nowrap; }
+.opts-col { margin: 0.12em 0 0.1em 1.7em; }
+.opts-col p { margin: 0.08em 0; }
+.blank {
+  display: inline-block;
+  min-width: 2.55em;
+  height: 1.7em;
+  padding: 0 0.32em;
+  border: 1.2px solid #000;
+  border-radius: 50%;
+  font-size: 8.5pt;
+  line-height: 1.55em;
+  text-align: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  white-space: nowrap;
+}
+table.fillkeep, table.fillfrac, table.sqrtbox {
+  display: inline-table;
+  border-collapse: collapse;
+  vertical-align: middle;
+}
+table.fillkeep {
+  margin: 0.08em 0.2em;
+}
+table.fillkeep td, table.fillfrac td, table.sqrtbox td {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+table.fillfrac {
+  margin: 0.1em 0.25em;
+}
+table.fillfrac td {
+  text-align: center;
+  padding: 3px 8px;
+}
+table.fillfrac td.fillnum {
+  border-bottom: 1.15px solid #000;
+  padding-bottom: 4px;
+}
+table.fillfrac td.fillden {
+  padding-top: 4px;
+}
+.mathhtml {
+  margin: 0 0.12em;
+}
+table.sqrtbox {
+  margin: 0 0.15em 0 0.3em;
+}
+table.sqrtbox td.rad {
+  font-size: 15pt;
+  line-height: 1;
+  padding: 0 1px 0 0;
+}
+table.sqrtbox td.sqrt-in {
+  border-top: 1.15px solid #000;
+  padding: 1px 0.25em 0 0.18em;
+}
+.sub { margin: 0.12em 0 0.12em 1.7em; }
+.sheet-title { text-align: center; font-size: 16pt; font-weight: 700; margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 18px; }
+.bubble-row { display: flex; align-items: center; gap: 8px; margin: 2px 0; }
+.bubble {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 1.4px solid #000;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 14px;
+}
+.boxline { border: 1px solid #000; min-height: 28px; margin: 4px 0 10px; }
+.essay { border: 1px solid #000; min-height: 420px; margin-top: 8px; background-image: repeating-linear-gradient(#fff, #fff 27px, #bbb 28px); }
+.small { font-size: 10.5pt; }
+hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+.katex { font-size: 1.05em; }
+.sign {
+  text-align: center;
+  font-weight: 700;
+  margin: 12px 0 10px;
+  font-size: 12.5pt;
+}
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <h1>116 學年度學科能力測驗</h1>
+  <h2>模擬考參考答案（自編練習）</h2>
+  <h3>英文考科</h3>
+  <p class="paper-no">第 9 回　參考答案</p>
+  <p class="signbar">請於考試開始鈴響起，在答題卷簽名欄位以正楷簽全名</p>
+  <div class="coverbox">
+    <p class="rule">—作答注意事項—</p>
+    <p>考試時間：100 分鐘</p>
+    <p>作答方式：</p>
+    <ul>
+      <li>選擇（填）題用 2B 鉛筆在「答題卷」上作答；更正時以橡皮擦擦拭，切勿使用修正帶（液）。</li>
+      <li>除題目另有規定外，非選擇題用筆尖較粗之黑色墨水的筆在「答題卷」上作答；更正時，可以使用修正帶（液）。</li>
+      <li>考生須依上述規定劃記或作答，若未依規定而導致答案難以辨識或評閱時，恐將影響成績。</li>
+      <li>答題卷每人一張，不得要求增補。</li>
+    </ul>
+    <p>本冊提供選擇題答案、非選擇題參考答案與評分說明，供練習後核對。考試時請勿翻閱。</p>
+  </div>
+  <div class="disclaimer">
+    本卷為自編練習用模擬考，格式參考大學入學考試中心學科能力測驗題本，但<strong>不是</strong>大考中心官方試題，亦非由大考中心命題或審定。範圍依 116 學測／108 課綱部定必修。
+  </div>
+</section>
+<h1 class="sec">GSAT English Mock Exam Paper 9 — 解答</h1>
+<h1 class="sec">學測英文考科模擬考 第9回 解答</h1>
+<p>本卷為自編練習用模擬考，非大考中心官方試題。範圍：高中必修英文。</p>
+<hr>
+<h2 class="sec">答案總表</h2>
+<h3 class="sec">第壹部分、選擇題（Q1–46）</h3>
+<pre>1.B  2.C  3.A  4.D  5.B  6.C  7.D  8.A  9.B  10.C
+11.B 12.C 13.B 14.B 15.B 16.A 17.A 18.B 19.A 20.B
+21.A 22.B 23.C 24.D 25.E 26.F 27.G 28.H 29.I 30.J
+31.C 32.A 33.E 34.B
+35.B 36.B 37.B 38.C 39.A 40.A 41.B 42.B 43.B 44.B 45.A 46.B</pre>
+<h3 class="sec">第貳部分、混合題</h3>
+<pre>47. NT$50
+48. 4
+49. flash
+50. touch</pre>
+<hr>
+<h2 class="sec">簡要解析</h2>
+<h3 class="sec">一、詞彙題</h3>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> <strong>B buried</strong>：古城被沙層「掩埋」數百年。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> <strong>C exchanged</strong>：商人長途「交換」絲綢、香料與觀念。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">3.</span> <strong>A triggered</strong>：加稅「引發」一連串抗議。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">4.</span> <strong>D combine</strong>：歷史學者把文字紀錄與出土文物「結合」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">5.</span> <strong>B overlook</strong>：城堡建在山上，士兵可「俯瞰」山谷。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">6.</span> <strong>C rebuild</strong>：戰後返鄉「重建」受損房屋。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">7.</span> <strong>D spread</strong>：印刷術使知識更廣泛「傳播」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">8.</span> <strong>A journal</strong>：探險家寫下詳細「日誌」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">9.</span> <strong>B broke out</strong>：雖然簽約停戰，戰事仍再度「爆發」。broke down 故障；broke up 分手／解散；broke in 闖入。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">10.</span> <strong>C believed</strong>：陶罐「被認為」有兩千多年歷史（is believed to be）。</p>
+</div>
+<h3 class="sec">二、綜合測驗</h3>
+<div class="q">
+<p class="stem"><span class="qn">11.</span> <strong>B indicate</strong>：鳥類、雲形與水色可「顯示」陸地將近。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">12.</span> <strong>C less</strong>：羅盤與時鐘使遠洋航行比以前「較不」危險。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">13.</span> <strong>B drive</strong>：錯誤判斷可能把船「駛上」礁岩。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">14.</span> <strong>B crossed</strong>：舊航海技術說明人類如何首次「橫渡」海洋。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">15.</span> <strong>B happened</strong>：若無人敢離岸，後來的交流便不會「發生」。</p>
+</div>
+<h3 class="sec">三、文意選填</h3>
+<div class="q">
+<p class="stem"><span class="qn">21.</span> <strong>A exchange</strong>：絲路也是文化「交流」的管道。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">22.</span> <strong>B traded</strong>：綠洲城鎮可供休息與貨物「交易」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">23.</span> <strong>C role</strong>：譯者、換錢者與駝夫都扮演「角色」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">24.</span> <strong>D adaptation</strong>：商旅依情勢改道，故絲路史也是「調適」史。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">25.</span> <strong>E prove</strong>：一枚錢幣或一塊布可「證明」遠方社群曾有往來。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">26.</span> <strong>F gain</strong>：人們移動是希望「獲得」有價值之物。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">27.</span> <strong>G link</strong>：交流能「連結」曾經遙遠的社會。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">28.</span> <strong>H disappeared</strong>：跨越距離、遇見陌生人的渴望並未「消失」。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">29.</span> <strong>I remind</strong>：絲路持續「提醒」參觀者那段歷史。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">30.</span> <strong>J clarity</strong>：理解過去有助以更高的「清晰度」看待今日全球連結。</p>
+</div>
+<h3 class="sec">四、篇章結構</h3>
+<div class="q">
+<p class="stem"><span class="qn">31.</span> <strong>C</strong>：下一段寫策展人決定展示什麼、說什麼故事，每個選擇都涉及判斷。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">32.</span> <strong>A</strong>：下一段寫農具旁放照片與說明，脈絡使物件成為證據。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">33.</span> <strong>E</strong>：下一段寫博物館邀請社區成員描述文物，發聲者變多。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">34.</span> <strong>B</strong>：下一段寫參觀者帶著新問題離開，好展覽保留思考空間。</p>
+<p class="stem">未使用選項：<strong>D</strong>（早期博物館只收藏王室寶物）與後文無關。</p>
+</div>
+<h3 class="sec">五、閱讀測驗</h3>
+<div class="q">
+<p class="stem"><span class="qn">35.</span> <strong>B</strong>：全文敘述 John Snow 如何用證據調查霍亂。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">36.</span> <strong>B</strong>：地圖顯示許多死者集中在 Broad Street 水泵附近。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">37.</span> <strong>B</strong>：作者提醒疫情當時已開始減緩，歷史解釋須謹慎，不宜把結果全歸於單一原因。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">38.</span> <strong>C</strong>：末段強調仔細提問與證據能揭示粗略觀察看不到的模式。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">39.</span> <strong>A</strong>：曆法是人類發明，兼具科學與文化意義。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">40.</span> <strong>A</strong>：月循環與太陽年無法完全吻合，故需加日或加月。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">41.</span> <strong>B</strong>：十六世紀改革調整年長，使曆法較不易偏離季節。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">42.</span> <strong>B</strong>：舊文件可能使用不同曆法，不核對就可能把事件放錯季節或年份。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">43.</span> <strong>B</strong>：文章說明考古學如何研究日常證據，以及方法為何重要。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">44.</span> <strong>B</strong>：垃圾坑能揭示一般人的日常生活。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">45.</span> <strong>A</strong>：物品在土層中的位置可顯示其所屬時期。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">46.</span> <strong>B</strong>：末段把是否展示人類遺骸列為倫理問題。</p>
+</div>
+<h3 class="sec">六、混合題</h3>
+<div class="q">
+<p class="stem"><span class="qn">47.</span> 週末票價為 <strong>NT$50</strong>。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">48.</span> Room 4 寫明 finished maps may be taken home，故為第 <strong>4</strong> 室。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">49.</span> 原文：Photography without <strong>flash</strong> is allowed。</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">50.</span> 原文：touching the maps is forbidden；空格在 to 之後，填原形 <strong>touch</strong>。</p>
+</div>
+<hr>
+<h2 class="sec">中譯英參考譯文</h2>
+<div class="q">
+<p class="stem"><span class="qn">1.</span> The printing press made books cheaper and allowed knowledge to spread more widely.</p>
+<p class="stem">（亦可：Printing made books less expensive and helped knowledge travel more widely.）</p>
+</div>
+<div class="q">
+<p class="stem"><span class="qn">2.</span> Archaeologists record soil layers carefully because the position of an object in the ground may be as important as the object itself.</p>
+<p class="stem">（亦可：Archaeologists carefully record the layers of soil, since where an object lies can be as important as the object itself.）</p>
+</div>
+<hr>
+<h2 class="sec">英文作文參考範例</h2>
+<p>Last summer I visited an old street near the harbor in my city. The stone houses were lower than the modern buildings around them, and some doorways still had faded shop signs. A local guide told us that the street had once been busy with tea traders and boat workers. In a small museum at the end of the street, I saw old maps, tools, and photographs of families standing in front of the same houses. The visit made the past feel close, not distant.</p>
+<p>Learning local history matters because it helps people understand how their neighborhood became what it is today. Old streets, temples, and stations are not only tourist spots. They keep memories of work, migration, and community life. One practical way to preserve these memories is to invite older residents to record short oral stories and share them in schools or on a community website. If young people hear those stories, local history can remain part of everyday life instead of disappearing behind new buildings.</p>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/katex.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="file:///C:/Users/Jason/studyos/mock-exams/vendor/katex/contrib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "$$", right: "$$", display: true},
+      {left: "\\[", right: "\\]", display: true},
+      {left: "\\(", right: "\\)", display: false},
+      {left: "$", right: "$", display: false}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+</body>
+</html>
