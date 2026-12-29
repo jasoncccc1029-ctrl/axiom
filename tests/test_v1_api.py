@@ -2,7 +2,7 @@
 
 import sys
 from pathlib import Path
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from fastapi.testclient import TestClient
 
@@ -80,8 +80,15 @@ def test_agent_run_and_trace_api_are_service_driven():
         status="completed",
     )
     app.dependency_overrides[provide_agent_service] = lambda: service
+    fake_provider = MagicMock()
+    fake_provider.name = "fake"
+    fake_provider.model = "fake-model"
     try:
-        with TestClient(app) as client:
+        with (
+            patch("app.routers.get_provider", return_value=fake_provider),
+            patch("app.routers.build_agent_service", return_value=service),
+            TestClient(app) as client,
+        ):
             run = client.post("/api/agent/run", json={"message": "Explain matrices"})
             trace = client.get(f"/api/agent/{'a' * 32}")
     finally:

@@ -60,6 +60,7 @@ class OllamaProvider(ModelProvider):
         num_ctx: int = 2048,
         num_predict_chat: int = 384,
         num_predict_solve: int = 640,
+        num_predict_workflow: int = 640,
         temperature: float = 0.4,
         keep_alive: str = "30m",
     ) -> None:
@@ -83,6 +84,7 @@ class OllamaProvider(ModelProvider):
         self.num_ctx = max(512, int(num_ctx))
         self.num_predict_chat = max(64, int(num_predict_chat))
         self.num_predict_solve = max(64, int(num_predict_solve))
+        self.num_predict_workflow = max(64, int(num_predict_workflow))
         self.temperature = float(temperature)
         self.keep_alive = (keep_alive or "30m").strip() or "30m"
 
@@ -100,6 +102,7 @@ class OllamaProvider(ModelProvider):
             num_ctx=settings.ollama_num_ctx,
             num_predict_chat=settings.ollama_num_predict_chat,
             num_predict_solve=settings.ollama_num_predict_solve,
+            num_predict_workflow=settings.ollama_num_predict_workflow,
             temperature=settings.ollama_temperature,
             keep_alive=settings.ollama_keep_alive,
         )
@@ -183,7 +186,10 @@ class OllamaProvider(ModelProvider):
             "messages": messages,
             "stream": False,
             "keep_alive": self.keep_alive,
-            "options": self._generation_options(purpose="chat"),
+            "options": self._generation_options(
+                purpose="workflow" if request.purpose == "workflow" else "chat",
+                request=request,
+            ),
         }
         data = await self._post_json("/api/chat", payload)
         content = ""
@@ -212,7 +218,7 @@ class OllamaProvider(ModelProvider):
             "prompt": prompt,
             "stream": False,
             "keep_alive": self.keep_alive,
-            "options": self._generation_options(purpose="solve"),
+            "options": self._generation_options(purpose="solve", request=request),
         }
         data = await self._post_json("/api/generate", payload)
         text = str(data.get("response", "")).strip()
@@ -220,15 +226,30 @@ class OllamaProvider(ModelProvider):
             raise OllamaRequestError("Ollama 解題回傳空內容，請稍後再試。")
         return text, {"endpoint": "/api/generate", "response": data}
 
-    def _generation_options(self, *, purpose: str) -> dict[str, Any]:
+    def _generation_options(
+        self,
+        *,
+        purpose: str,
+        request: GenerateRequest | None = None,
+    ) -> dict[str, Any]:
         """CPU-friendly generation caps — shorter outputs finish much sooner."""
 
-        num_predict = (
-            self.num_predict_solve if purpose == "solve" else self.num_predict_chat
-        )
+        if purpose == "solve":
+            num_predict = self.num_predict_solve
+        elif purpose == "workflow":
+            num_predict = self.num_predict_workflow
+        else:
+            num_predict = self.num_predict_chat
+        num_ctx = self.num_ctx
+        metadata = request.metadata if request is not None else {}
+        if isinstance(metadata, dict):
+            if metadata.get("num_predict"):
+                num_predict = max(64, int(metadata["num_predict"]))
+            if metadata.get("num_ctx"):
+                num_ctx = max(512, int(metadata["num_ctx"]))
         return {
             "temperature": self.temperature,
-            "num_ctx": self.num_ctx,
+            "num_ctx": num_ctx,
             "num_predict": num_predict,
         }
 

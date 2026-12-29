@@ -83,6 +83,7 @@ class Settings(BaseSettings):
     ollama_num_ctx: int = 2048
     ollama_num_predict_chat: int = 384
     ollama_num_predict_solve: int = 640
+    ollama_num_predict_workflow: int = 640
     ollama_temperature: float = 0.4
     ollama_keep_alive: str = "30m"
 
@@ -140,6 +141,17 @@ class Settings(BaseSettings):
     # Local deterministic embeddings (no extra model download)
     embedding_provider: str = "local_hash"
     embedding_dimensions: int = 256
+
+    # P0 Workflow Engine: single in-process worker, SQLite queue only.
+    workflow_worker_enabled: bool = True
+    workflow_lease_seconds: int = 45
+    workflow_heartbeat_seconds: float = 10.0
+    workflow_poll_seconds: float = 1.0
+    workflow_max_parallel_steps: int = 1
+    workflow_step_timeout_seconds: float = 120.0
+    workflow_max_llm_calls: int = 48
+    workflow_use_fake_provider: bool = False
+    workflow_openai_max_output_tokens: int = 1600
 
 
 settings = Settings()

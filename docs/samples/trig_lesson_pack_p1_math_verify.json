@@ -1,0 +1,137 @@
+{
+  "overall": "FAILED",
+  "failed_count": 8,
+  "verified_count": 4,
+  "not_verifiable_count": 4,
+  "claims": [
+    {
+      "kind": "identity",
+      "source": "sin^2(x) + cos^2(x) = 1",
+      "expression": "sin(x)**2 + cos(x)**2",
+      "expected": "1",
+      "status": "VERIFIED",
+      "reason": "sympy_equal"
+    },
+    {
+      "kind": "equation",
+      "source": "sin(30°) = 3/4",
+      "expression": "sin(((30)*pi/180))",
+      "expected": "3/4",
+      "status": "FAILED",
+      "reason": "mismatch:0.25"
+    },
+    {
+      "kind": "equation",
+      "source": "sin(30°) = 寶角對邊 / 直角邊 = 12 cm / 5 cm = 0.24",
+      "expression": "sin(((30)*pi/180))",
+      "expected": "0.24",
+      "status": "FAILED",
+      "reason": "mismatch:0.26"
+    },
+    {
+      "kind": "equation",
+      "source": "cos(30°) = 直角邊 / 寶角對邊 = 5 cm / 12 cm = 0.42",
+      "expression": "cos(((30)*pi/180))",
+      "expected": "0.42",
+      "status": "FAILED",
+      "reason": "mismatch:0.44602540378443867"
+    },
+    {
+      "kind": "equation",
+      "source": "tan(30°) = 寶角對邊 / 直角邊 = 12 cm / 5 cm = 2.4",
+      "expression": "tan(((30)*pi/180))",
+      "expected": "2.4",
+      "status": "FAILED",
+      "reason": "mismatch:1.8226497308103737"
+    },
+    {
+      "kind": "equation",
+      "source": "cos(θ) = 0.5",
+      "expression": "cos(θ)",
+      "expected": "0.5",
+      "status": "NOT_VERIFIABLE",
+      "reason": "parse_failed"
+    },
+    {
+      "kind": "equation",
+      "source": "cos(θ) = 0.",
+      "expression": "cos(θ)",
+      "expected": "0.",
+      "status": "NOT_VERIFIABLE",
+      "reason": "parse_failed"
+    },
+    {
+      "kind": "equation",
+      "source": "cos(C) = 0.8",
+      "expression": "cos(c)",
+      "expected": "0.8",
+      "status": "NOT_VERIFIABLE",
+      "reason": "symbolic_unverified"
+    },
+    {
+      "kind": "equation",
+      "source": "sin(A) = 0.6",
+      "expression": "sin(a)",
+      "expected": "0.6",
+      "status": "NOT_VERIFIABLE",
+      "reason": "symbolic_unverified"
+    },
+    {
+      "kind": "definition",
+      "source": "sin(θ) = 寶角對邊 / 直角邊",
+      "expression": "sin",
+      "expected": "寶角對邊 / 直角邊",
+      "status": "FAILED",
+      "reason": "definition_incorrect"
+    },
+    {
+      "kind": "definition",
+      "source": "cos(θ) = 直角邊 / 寶角對邊",
+      "expression": "cos",
+      "expected": "直角邊 / 寶角對邊",
+      "status": "FAILED",
+      "reason": "definition_incorrect"
+    },
+    {
+      "kind": "definition",
+      "source": "tan(θ) = 寶角對邊 / 直角邊",
+      "expression": "tan",
+      "expected": "寶角對邊 / 直角邊",
+      "status": "VERIFIED",
+      "reason": "definition_match"
+    },
+    {
+      "kind": "definition",
+      "source": "sin(30°) = 寶角對邊 / 直角邊 = 12 cm / 5 cm = 0.24",
+      "expression": "sin",
+      "expected": "寶角對邊 / 直角邊 = 12 cm / 5 cm = 0.24",
+      "status": "FAILED",
+      "reason": "definition_incorrect"
+    },
+    {
+      "kind": "definition",
+      "source": "cos(30°) = 直角邊 / 寶角對邊 = 5 cm / 12 cm = 0.42",
+      "expression": "cos",
+      "expected": "直角邊 / 寶角對邊 = 5 cm / 12 cm = 0.42",
+      "status": "FAILED",
+      "reason": "definition_incorrect"
+    },
+    {
+      "kind": "definition",
+      "source": "tan(30°) = 寶角對邊 / 直角邊 = 12 cm / 5 cm = 2.4",
+      "expression": "tan",
+      "expected": "寶角對邊 / 直角邊 = 12 cm / 5 cm = 2.4",
+      "status": "VERIFIED",
+      "reason": "definition_match"
+    },
+    {
+      "kind": "algebra",
+      "source": "0.5 / 1 = 0.5",
+      "expression": "0.5/1",
+      "expected": "0.5",
+      "status": "VERIFIED",
+      "reason": "sympy_equal"
+    }
+  ],
+  "math_fully_verified": false
+}

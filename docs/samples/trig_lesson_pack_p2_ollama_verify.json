@@ -1,0 +1,363 @@
+{
+  "run_id": "91315410b0b348fdb74b665be694082c",
+  "status": "failed",
+  "delivery": {
+    "math_fully_verified": null,
+    "has_not_verifiable": null,
+    "banner": null
+  },
+  "steps": [
+    {
+      "step_key": "understand",
+      "status": "succeeded",
+      "execution_count": 1,
+      "error_message": null
+    },
+    {
+      "step_key": "plan",
+      "status": "succeeded",
+      "execution_count": 1,
+      "error_message": null
+    },
+    {
+      "step_key": "research",
+      "status": "succeeded",
+      "execution_count": 1,
+      "error_message": null
+    },
+    {
+      "step_key": "content.acute_ratios",
+      "status": "succeeded",
+      "execution_count": 2,
+      "error_message": null
+    },
+    {
+      "step_key": "math_verify.acute_ratios",
+      "status": "failed",
+      "execution_count": 2,
+      "error_message": "math_failed: 已達重試上限"
+    },
+    {
+      "step_key": "structural_verify.acute_ratios",
+      "status": "pending",
+      "execution_count": 1,
+      "error_message": null
+    },
+    {
+      "step_key": "critic.acute_ratios",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "content.unit_circle",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "math_verify.unit_circle",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "structural_verify.unit_circle",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "critic.unit_circle",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "content.graphs",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "math_verify.graphs",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "structural_verify.graphs",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "critic.graphs",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "content.identities",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "math_verify.identities",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "structural_verify.identities",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "critic.identities",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "content.sum_diff",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "math_verify.sum_diff",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "structural_verify.sum_diff",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "critic.sum_diff",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "content.applications",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "math_verify.applications",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "structural_verify.applications",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "critic.applications",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "assemble",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "final_verify",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    },
+    {
+      "step_key": "deliver",
+      "status": "pending",
+      "execution_count": 0,
+      "error_message": null
+    }
+  ],
+  "math_reports": [
+    {
+      "claims": [
+        {
+          "expected": null,
+          "expression": "arccos",
+          "kind": "unsupported",
+          "reason": "parser_unsupported",
+          "source": "arccos",
+          "status": "NOT_VERIFIABLE"
+        },
+        {
+          "expected": "对边 / 斜边",
+          "expression": "sin",
+          "kind": "definition",
+          "reason": "definition_match",
+          "source": "sin(θ) = 对边 / 斜边",
+          "status": "VERIFIED"
+        },
+        {
+          "expected": "邻边 / 斜边",
+          "expression": "cos",
+          "kind": "definition",
+          "reason": "definition_match",
+          "source": "cos(θ) = 邻边 / 斜边",
+          "status": "VERIFIED"
+        },
+        {
+          "expected": "对边 / 邻边",
+          "expression": "tan",
+          "kind": "definition",
+          "reason": "definition_match",
+          "source": "tan(θ) = 对边 / 邻边",
+          "status": "VERIFIED"
+        },
+        {
+          "expected": "對邊 / 斜邊",
+          "expression": "sin",
+          "kind": "definition",
+          "reason": "definition_match",
+          "source": "sin(θ) = 對邊 / 斜邊",
+          "status": "VERIFIED"
+        },
+        {
+          "expected": "邻邊 / 斜邊",
+          "expression": "cos",
+          "kind": "definition",
+          "reason": "definition_match",
+          "source": "cos(θ) = 邻邊 / 斜邊",
+          "status": "VERIFIED"
+        },
+        {
+          "expected": "對邊 / 邻邊",
+          "expression": "tan",
+          "kind": "definition",
+          "reason": "definition_match",
+          "source": "tan(θ) = 對邊 / 邻邊",
+          "status": "VERIFIED"
+        }
+      ],
+      "failed_count": 0,
+      "math_fully_verified": false,
+      "not_verifiable_count": 1,
+      "overall": "NOT_VERIFIABLE",
+      "section_key": "acute_ratios",
+      "verified_count": 6
+    },
+    {
+      "claims": [
+        {
+          "expected": "1",
+          "expression": "tan(((30)*pi/180))",
+          "kind": "equation",
+          "reason": "mismatch:0.4226497308103742",
+          "source": "tan(30°) = 1",
+          "status": "FAILED"
+        },
+        {
+          "expected": "sqrt(3)",
+          "expression": "tan(((60)*pi/180))",
+          "kind": "equation",
+          "reason": "sympy_equal",
+          "source": "tan(60°) = √3",
+          "status": "VERIFIED"
+        },
+        {
+          "expected": "對邊 / 斜邊",
+          "expression": "sin",
+          "kind": "definition",
+          "reason": "definition_match",
+          "source": "sin(θ) = 對邊 / 斜邊",
+          "status": "VERIFIED"
+        },
+        {
+          "expected": "邻邊 / 斜邊",
+          "expression": "cos",
+          "kind": "definition",
+          "reason": "definition_match",
+          "source": "cos(θ) = 邻邊 / 斜邊",
+          "status": "VERIFIED"
+        },
+        {
+          "expected": "對邊 / 邻邊",
+          "expression": "tan",
+          "kind": "definition",
+          "reason": "definition_match",
+          "source": "tan(θ) = 對邊 / 邻邊",
+          "status": "VERIFIED"
+        },
+        {
+          "expected": "對邊 / 斜邊的公式",
+          "expression": "sin",
+          "kind": "definition",
+          "reason": "definition_match",
+          "source": "sin(θ) = 對邊 / 斜邊的公式，將θ = 45°代入，得出 sin(45°) = √2 / 2",
+          "status": "VERIFIED"
+        },
+        {
+          "expected": "邻邊 / 斜邊的公式",
+          "expression": "cos",
+          "kind": "definition",
+          "reason": "definition_match",
+          "source": "cos(θ) = 邻邊 / 斜邊的公式，將θ = 60°代入，得出 cos(60°) = 1/2",
+          "status": "VERIFIED"
+        },
+        {
+          "expected": "對邊 / 邻邊的公式",
+          "expression": "tan",
+          "kind": "definition",
+          "reason": "definition_match",
+          "source": "tan(θ) = 對邊 / 邻邊的公式，將θ = 30°代入，得出 tan(30°) = 1 / √3",
+          "status": "VERIFIED"
+        }
+      ],
+      "failed_count": 1,
+      "math_fully_verified": false,
+      "not_verifiable_count": 0,
+      "overall": "FAILED",
+      "section_key": "acute_ratios",
+      "verified_count": 7
+    }
+  ],
+  "structural_reports": [],
+  "critic_reports": [],
+  "final_report": null,
+  "events": [
+    {
+      "type": "verified",
+      "step_key": "math_verify.acute_ratios",
+      "payload": "{\"failed_count\":0,\"not_verifiable_count\":1,\"overall\":\"NOT_VERIFIABLE\"}"
+    },
+    {
+      "type": "verified",
+      "step_key": "structural_verify.acute_ratios",
+      "payload": "{\"issues\":[\"missing_answer\"],\"status\":\"fail\"}"
+    },
+    {
+      "type": "section_retry",
+      "step_key": "content.acute_ratios",
+      "payload": "{\"reason\":\"structural_failed\",\"revision\":2,\"section_key\":\"acute_ratios\"}"
+    },
+    {
+      "type": "verified",
+      "step_key": "math_verify.acute_ratios",
+      "payload": "{\"failed_count\":1,\"not_verifiable_count\":0,\"overall\":\"FAILED\"}"
+    },
+    {
+      "type": "failed",
+      "step_key": "math_verify.acute_ratios",
+      "payload": "{\"code\":\"math_failed\",\"section_key\":\"acute_ratios\"}"
+    }
+  ]
+}

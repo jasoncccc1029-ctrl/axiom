@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { LandingIntro } from "@/components/landing/LandingIntro";
 import { LandingWordmark } from "@/components/landing/LandingWordmark";
 import { SiteFooter, SiteNav } from "@/components/layout/SiteNav";
 import { useI18n } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 const DOT_COLORS = ["#7eb6ff", "#8fd4c8", "#f2c14e", "#f08a7a", "#9aa7ff", "#6ec8f0"];
 
@@ -74,12 +76,16 @@ function AmbientField() {
   return <canvas ref={ref} className="lift-field" aria-hidden />;
 }
 
-function LiftWindowBar({ title }: { title: string }) {
+function LiftWindowBar({ title, traffic = false }: { title: string; traffic?: boolean }) {
   return (
     <div className="lift-stage-bar">
-      <span className="lift-traffic lift-traffic-close" />
-      <span className="lift-traffic lift-traffic-min" />
-      <span className="lift-traffic lift-traffic-max" />
+      {traffic ? (
+        <>
+          <span className="lift-traffic lift-traffic-close" />
+          <span className="lift-traffic lift-traffic-min" />
+          <span className="lift-traffic lift-traffic-max" />
+        </>
+      ) : null}
       <em>{title}</em>
     </div>
   );
@@ -88,6 +94,9 @@ function LiftWindowBar({ title }: { title: string }) {
 export default function LandingPage() {
   const { t } = useI18n();
   const rootRef = useRef<HTMLDivElement>(null);
+  const [intro, setIntro] = useState<"play" | "zoom" | "done">("play");
+  const finishIntro = useCallback(() => setIntro("done"), []);
+  const zoomIntro = useCallback(() => setIntro("zoom"), []);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -131,7 +140,19 @@ export default function LandingPage() {
   ];
 
   return (
-    <div ref={rootRef} className="landing-lift min-h-dvh">
+    <>
+      <noscript>
+        <style>{`.lift-intro{display:none!important}.landing-lift.is-intro-pending{opacity:1!important;transform:none!important}`}</style>
+      </noscript>
+      {intro !== "done" ? <LandingIntro onZoom={zoomIntro} onDone={finishIntro} /> : null}
+    <div
+      ref={rootRef}
+      className={cn(
+        "landing-lift min-h-dvh",
+        intro === "play" && "is-intro-pending",
+        intro === "zoom" && "is-intro-zoom"
+      )}
+    >
       <div className="lift-ambient-shift" aria-hidden>
         <div className="lift-ambient" />
         <div className="lift-ambient lift-ambient-b" />
@@ -168,7 +189,7 @@ export default function LandingPage() {
 
         <section className="lift-stage-wrap">
           <div className="lift-stage">
-            <LiftWindowBar title="AXIOM" />
+            <LiftWindowBar title="AXIOM" traffic />
             <div className="lift-stage-grid">
               <aside className="lift-stage-side">
                 <p>{t("landing.learn")}</p>
@@ -271,5 +292,6 @@ export default function LandingPage() {
       <SiteFooter />
       <LandingWordmark />
     </div>
+    </>
   );
 }

@@ -150,6 +150,8 @@ class OpenAIProvider(ModelProvider):
                 "先理解題意、再推導、最後給出答案。"
                 f"科目：{request.subject or '一般'}。"
             )
+        elif request.purpose == "workflow":
+            instructions = request.system or "你是 Axiom 教材編寫助手。請用繁體中文產出指定教材內容。"
         else:
             instructions = request.system or _DEFAULT_TUTOR_SYSTEM
 
@@ -182,6 +184,14 @@ class OpenAIProvider(ModelProvider):
             "instructions": self._build_instructions(request),
             "input": request.message,
         }
+        if request.purpose == "workflow":
+            from app.config import settings
+
+            max_tokens = settings.workflow_openai_max_output_tokens
+            metadata = request.metadata or {}
+            if metadata.get("num_predict"):
+                max_tokens = int(metadata["num_predict"])
+            payload["max_output_tokens"] = max(64, max_tokens)
         data = await self._post_responses(payload)
         content = self._extract_output_text(data)
         if not content:

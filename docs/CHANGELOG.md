@@ -1,5 +1,278 @@
 # Axiom Changelog
 
+## Agent Workflow 部屬到正式站 — 2026-12-29
+
+### Goal
+把已驗收的 P0／P1／P2 Workflow 放到正式站，讓 Railway 後端也能跑 `/api/workflows`，同時不改 Tutor / Solver。
+
+### Changes
+- 後端部屬到 Railway：`https://axiom-api-production-f4e2.up.railway.app`
+- 正式站 Postgres 任務佇列改用 `FOR UPDATE SKIP LOCKED`；本機 SQLite 仍用 `BEGIN IMMEDIATE`
+- 正式站已確認 health、`p0_probe`、30 步 `lesson_pack` 模板、Tutor 與 Solver
+- 前端部屬維持既有 Vercel 正式站：`https://axiom-seven-zeta.vercel.app`；教學對話沒有技術詳情，更多頁仍是分組卡片
+- 已部屬到正式站
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## Agent Workflow P2 教材驗證 — 2026-12-29
+
+### Goal
+在既有 lesson_pack 上建立三層驗證，攔截錯誤公式與不完整章節，而不是再增加更多 Agent。
+
+### Changes
+- 新增 Mathematical Verifier：從教材抽取 math_claims，經 SafeSympyParser 與 SymPy 驗證，結果為 VERIFIED / FAILED / NOT_VERIFIABLE
+- 新增 Structural Verifier：用確定性規則檢查學習目標、例題題目／解題過程／答案、章節完整性與 Markdown 結構
+- 新增 Pedagogical Critic：沿用既有 Provider 與 Context Budget Manager；不能覆蓋數學 FAILED
+- lesson_pack 改為 content → math_verify → structural_verify → critic → assemble → final_verify → deliver
+- 數學或 Critic 失敗只重做該章；每個 Step 最多 2 次
+- 交付條件：結構通過、數學無 FAILED、Critic 為 pass 或 pass_with_warnings；NOT_VERIFIABLE 可交付但必須標示
+- 已用 P1 真實 Ollama 教材證明錯誤公式會被攔截
+- 沒有做 P3 SVG，沒有前端，沒有部署
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## Agent Workflow P1 三角函數教材 — 2026-12-29
+
+### Goal
+做出第一個真正的 AI Workflow：用 Role 介面與 Context Budget，分章生成高中數學三角函數教材。
+
+### Changes
+- 實作標準 Role 介面：`get_context_requirements` / `execute` / `validate` / `retry`
+- 新增 Context Budget Manager；Ollama Workflow 使用獨立 640 輸出上限，Tutor 仍維持 384
+- 新增 `lesson_pack` 模板：understand → plan → research → 分章 content → assemble → deliver
+- Research 只使用內建課綱與本地教材
+- 失敗只重試該 Step；已成功且 input_hash 相同的章節不重寫
+- 修正 `test_agent_run_and_trace_api_are_service_driven` 的 mock，使其對準實際 Tutor 呼叫路徑
+- 本機已用 Ollama 產出一份三角函數教材範例
+- 沒有做 P2 Verifier，沒有前端，沒有部署
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## Agent Workflow P0 引擎 — 2026-12-29
+
+### Goal
+先把可恢復的 Workflow 骨架跑起來：SQLite 佇列、Lease、Heartbeat、Checkpoint、暫停取消與行程崩潰恢復。這階段只用假步驟，不呼叫 LLM。
+
+### Changes
+- 新增 Workflow 資料表與 `011_agent_workflow` migration
+- SQLite 啟用 WAL 與 busy timeout
+- 單一 in-process Worker；Heartbeat 與步驟執行分開，阻塞工作放到 thread
+- Artifact、額度帳本、Delivery 使用資料庫唯一鍵
+- 新增 `/api/workflows`，不改 `/api/agent/run` 與 `/api/problems/solve`
+- 測試含強制終止 FastAPI 後重啟恢復
+- 沒有部署
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## Agent Workflow 架構規格 V2 — 2026-12-29
+
+### Goal
+把 AXIOM 從單回合 Tutor 推進到可恢復、可驗證的 Agent Workflow 前，先完成第二輪架構規格，避免直接改程式。
+
+### Changes
+- 新增 `docs/AXIOM_AGENT_WORKFLOW_V2.md`：SQLite 任務佇列、Lease 恢復、Role 介面、三層驗證、DAG 資料模型、Context Budget、狀態機與 P0–P5 路線
+- 這次沒有改前後端程式，沒有新增資料表，沒有部署
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 本機更新部屬到正式站 — 2026-12-29
+
+### Goal
+把尚未上線的首頁、載入、社群更多頁與教學對話更新放到網路上，讓正式站看得到。
+
+### Changes
+- 前端部屬到 Vercel 正式站：`https://axiom-seven-zeta.vercel.app`
+- 正式站已看過教學對話不再出現技術詳情、更多頁分組卡片與精簡側欄、學測試題、首頁、登入註冊切換
+- 這次沒有新的後端程式，Railway 維持原正式站
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 教學對話拿掉技術詳情 — 2026-12-29
+
+### Goal
+教學回覆下方不要再出現工具步驟、驗證狀態與 JSON 這類技術詳情。
+
+### Changes
+- 教學對話不再顯示「技術詳情」
+- 回覆內容、模型名稱，以及需要時的對錯標記仍保留
+- 本機已看過既有斜率對話、新對話送出「你好」後的回覆，以及解題頁
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 更多頁改成分組卡片，側欄只留常用入口 — 2026-12-29
+
+### Goal
+更多頁的入口要比較精緻，左側導覽不要再塞太多項目。
+
+### Changes
+- 左側只留首頁、探索、討論、書榜、更多、個人、設定
+- 資源、學測試題、讀書會、對戰、挑戰、熱門改從更多頁進入
+- 更多頁改成分組卡片：學習、一起準備、練習、社群、其他，每張卡有圖示、標題與說明
+- 進入次要頁時，側欄的更多會保持選取
+- 本機已看過更多頁分組卡片、精簡側欄、學測試題、書榜、討論、學測對戰，以及手機個人頁的更多入口
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 首頁過場改成 AXIOM COMMUNITY 品牌畫面 — 2026-12-29
+
+### Goal
+首頁過場動畫改成參考畫面：白底、置中 A 標誌，下方細線夾著 AXIOM COMMUNITY。
+
+### Changes
+- 開場不再草寫，改成白底品牌過場
+- 角落加上淡灰色曲線，標誌浮現後出現「— AXIOM COMMUNITY —」
+- 停留後再 zoom in 進入現有首頁；點一下或按 Escape 可略過
+- 本機已看過過場品牌畫面、手機寬度、zoom in 後首頁、開始學習、登入註冊切換與 Axiom community
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 頁首品牌滑過不再出現深色底 — 2026-12-29
+
+### Goal
+滑鼠放到頁首 AXIOM 品牌時，不要再出現深色背景。
+
+### Changes
+- 首頁頁首品牌滑過時不再套用導覽連結的深色底
+- 品牌仍可點回首頁，其他導覽連結維持原本滑過樣式
+- 本機已看過首頁品牌滑過、登入頁品牌、登入註冊切換與 Axiom community
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 首頁草寫加快並避免裁切 — 2026-12-29
+
+### Goal
+開場草寫 AXIOM COMMUNITY 要寫得更快，字比較小、比較優美，而且筆畫與花體不要被切到。
+
+### Changes
+- 草寫改成較小字級，桌機最大約 34px，手機約 22px
+- 書寫時間從約 2.4 秒縮到約 0.64 秒，寫完後較快進入 zoom in
+- 拿掉過窄的字寬上限，並加大上下左右留白，避免 Great Vibes 花體被 clip-path 切到
+- 寫完後拿掉裁切與筆尖，完整顯示 AXIOM COMMUNITY
+- 本機已看過開場書寫、完整草寫、手機寬度、zoom in 後首頁、開始學習與登入註冊切換
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## Axiom 金屬品牌動畫 — 2026-12-29
+
+### Goal
+做一段更有 Axiom 感覺的品牌動畫，讓開場與載入都更有金屬標誌的動態。
+
+### Changes
+- 載入時金屬 A 會輕輕轉動，外圈有繞行光點，標誌上有掃光
+- AXIOM 字母會逐一亮起，下方有來回移動的光線
+- 首頁開場的 A 標誌改成從模糊中浮現，並加上光暈與金屬掃光，之後仍寫出 AXIOM COMMUNITY 再 zoom in
+- 載入更多仍用精簡版標誌動畫
+- 本機已看過淺色與深色載入、首頁開場、解題、動態、登入註冊切換與 Axiom community
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 載入動畫重新設計 — 2026-12-29
+
+### Goal
+換頁與資料載入時的動畫要更清楚、更有 Axiom 的感覺。
+
+### Changes
+- 載入動畫改成 A 標誌搭配金屬弧線、繞行光點、呼吸光暈與掃光
+- 下方加上 AXIOM 字樣與來回移動的細進度條
+- 載入更多改用同一套精簡版標誌軌道
+- 淺色、深色與首頁都會跟著目前畫面調整顏色
+- 本機已看過淺色與深色載入、教學頁載入、動態、載入更多、解題、首頁、登入註冊切換與 Axiom community
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 首頁拿掉右側捲軸 — 2026-12-29
+
+### Goal
+首頁與開場右側不要再出現灰色捲軸側條，畫面維持滿版。
+
+### Changes
+- 首頁與開場隱藏右側捲軸
+- 頁面仍可用滾輪、觸控與鍵盤捲動
+- 本機已看過開場、首頁捲動、開始學習、登入註冊切換與 Axiom community
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 首頁開場加上草寫進場動畫 — 2026-12-29
+
+### Goal
+進入首頁時先播放沉浸式開場：白底、Axiom 圖示、草寫 AXIOM COMMUNITY 與咖啷聲，再 zoom in 到現有首頁。
+
+### Changes
+- 首頁進入時先出現白底開場，Axiom 圖示浮現後以草寫寫出 AXIOM COMMUNITY
+- 圖示出現、每個字母寫出與寫完時播放咖啷聲
+- 寫完後 zoom in 進入現有淺藍色首頁；點一下或按 Escape 可略過
+- 系統若開啟減少動態效果，會直接進入首頁
+- 本機已看過開場書寫、zoom in、開始學習、登入註冊切換與 Axiom community
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 首頁三色鍵調整部屬到正式站 — 2026-12-29
+
+### Goal
+把首頁三色鍵只留在產品示意窗的更新放到網路上，讓正式站看得到。
+
+### Changes
+- 前端部屬到 Vercel 正式站：`https://axiom-seven-zeta.vercel.app`
+- 正式站已看過產品示意窗三色鍵、工具卡、步驟卡、底部行動區、教學頁、登入頁與 Axiom community
+- 這次沒有新的後端程式，Railway 維持原正式站
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
+## 首頁三色鍵只留在產品示意窗 — 2026-12-29
+
+### Goal
+紅黃綠視窗鍵只留在開場的產品示意窗，其他方框不再重複出現。
+
+### Changes
+- 產品示意窗左上角仍保留蘋果三色鍵
+- 工具卡、步驟卡與底部行動區拿掉三色鍵，只留標題列
+- 正式站已部屬到 Vercel：`https://axiom-seven-zeta.vercel.app`
+- 尚未寫入本機 git
+- 尚未寫上 GitHub
+
+---
+
 ## 本機首頁提交推上 GitHub — 2026-12-29
 
 ### Goal

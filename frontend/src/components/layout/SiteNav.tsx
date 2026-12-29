@@ -23,7 +23,7 @@ export function SiteNav({ compact }: { compact?: boolean }) {
   return (
     <header className="glass-nav sticky top-0 z-40">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:h-16 sm:px-6">
-        <Link href="/" className="flex items-center gap-2.5">
+        <Link href="/" className="nav-brand flex items-center gap-2.5">
           <span className="md:hidden">
             <BrandLockup compact />
           </span>

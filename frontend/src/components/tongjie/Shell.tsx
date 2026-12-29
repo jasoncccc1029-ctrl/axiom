@@ -5,8 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
   BookOpen,
-  Flame,
-  FolderOpen,
   Home,
   LayoutGrid,
   MessageSquareText,
@@ -18,10 +16,7 @@ import {
   Plus,
   Search,
   Settings,
-  Swords,
-  Target,
   UserRound,
-  Users,
 } from "lucide-react";
 import { AxiomMark } from "@/components/brand/AxiomMark";
 import { TongjieChromeProvider, useTongjieChrome } from "@/components/tongjie/chrome";
@@ -46,18 +41,12 @@ const NAV: { href: string; labelKey: MessageKey; icon: typeof Home }[] = [
   { href: "/tongjie/search", labelKey: "nav.explore", icon: Search },
   { href: "/tongjie/discuss", labelKey: "nav.discuss", icon: MessageSquareText },
   { href: "/tongjie/books", labelKey: "nav.books", icon: BookOpen },
-  { href: "/tongjie/resources", labelKey: "nav.resources", icon: FolderOpen },
-  { href: "/tongjie/exams", labelKey: "nav.examHall", icon: Swords },
-  { href: "/tongjie/groups", labelKey: "nav.groups", icon: Users },
-  { href: "/tongjie/quiz", labelKey: "nav.quiz", icon: Swords },
-  { href: "/tongjie/challenges", labelKey: "nav.challenges", icon: Target },
-  { href: "/tongjie/trending", labelKey: "nav.trending", icon: Flame },
   { href: "/tongjie/more", labelKey: "common.more", icon: LayoutGrid },
   { href: "/tongjie/me", labelKey: "nav.me", icon: UserRound },
   { href: "/tongjie/settings", labelKey: "common.settings", icon: Settings },
 ];
 
-const PRIMARY_NAV = new Set(["/tongjie", "/tongjie/search", "/tongjie/discuss", "/tongjie/books", "/tongjie/more", "/tongjie/me"]);
+const SIDEBAR_SECTIONS = ["/tongjie/search", "/tongjie/discuss", "/tongjie/books", "/tongjie/me", "/tongjie/settings"];
 
 const MOBILE_NAV: { href: string; labelKey: MessageKey; icon: typeof Home }[] = [
   { href: "/tongjie", labelKey: "common.home", icon: Home },
@@ -69,7 +58,12 @@ const MOBILE_NAV: { href: string; labelKey: MessageKey; icon: typeof Home }[] = 
 function isActive(pathname: string, href: string) {
   if (href === "/tongjie") return pathname === "/tongjie";
   if (href === "/tongjie/me") return pathname === "/tongjie/me" || pathname.startsWith("/tongjie/u/");
-  return pathname.startsWith(href);
+  if (href === "/tongjie/more") {
+    if (pathname === "/tongjie/more" || pathname.startsWith("/tongjie/more/")) return true;
+    if (pathname === "/tongjie" || pathname.startsWith("/tongjie/p/") || pathname.startsWith("/tongjie/u/")) return false;
+    return !SIDEBAR_SECTIONS.some((section) => pathname === section || pathname.startsWith(`${section}/`));
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export function TongjieShell({ children }: { children: React.ReactNode }) {
@@ -85,8 +79,7 @@ function TongjieShellInner({ children }: { children: React.ReactNode }) {
   const { t } = useI18n();
   const { navCollapsed, railCollapsed, toggleNav, toggleRail } = useTongjieChrome();
   const showLabels = !navCollapsed;
-  const navItems = showLabels ? NAV : NAV.filter((item) => PRIMARY_NAV.has(item.href));
-  const onPrimary = NAV.some((item) => PRIMARY_NAV.has(item.href) && isActive(pathname, item.href));
+  const navItems = NAV;
 
   return (
     <div className="tj fixed inset-0 z-40 overflow-hidden text-neutral-950 dark:text-neutral-50">
@@ -114,7 +107,7 @@ function TongjieShellInner({ children }: { children: React.ReactNode }) {
           </Link>
           <nav className={cn("flex flex-1 flex-col gap-1", showLabels ? "" : "items-center")}>
             {navItems.map((item) => {
-              const active = isActive(pathname, item.href) || (!showLabels && item.href === "/tongjie/more" && !onPrimary);
+              const active = isActive(pathname, item.href);
               const Icon = item.icon;
               const label = t(item.labelKey);
               return (

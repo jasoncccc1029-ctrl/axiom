@@ -13,7 +13,9 @@ from app.vision import VisionError
 from app.dependencies import AppContainer
 from app.middleware_access import AccessTokenMiddleware
 from app.routers import router
+from app.database import SessionLocal, engine
 from app.services.seed import init_db
+from app.workflow.worker import build_worker
 
 
 def _cors_origins() -> list[str]:
@@ -38,9 +40,13 @@ def _cors_origins() -> list[str]:
 async def lifespan(app: FastAPI):
     init_db()
     app.state.container = AppContainer()
+    worker = build_worker(SessionLocal, engine)
+    app.state.workflow_worker = worker
+    await worker.start()
     try:
         yield
     finally:
+        await worker.stop()
         await app.state.container.close()
 
 

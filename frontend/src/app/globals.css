@@ -727,9 +727,14 @@ html:not(.axiom-flow) .glass-float::after {
 .tj *::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .tj-fade > *, .tj-skel { animation: none; }
-  .axiom-loader-ring,
+  .axiom-loader,
+  .axiom-loader-halo,
+  .axiom-loader-orbit,
+  .axiom-loader-draw,
+  .axiom-loader-mark,
   .axiom-loader-sheen,
-  .axiom-loader-rail span { animation: none; }
+  .axiom-loader-word i,
+  .axiom-loader-scan::after { animation: none; }
 }
 
 @keyframes tj-bar { from { transform: scaleX(0); } }
@@ -875,10 +880,18 @@ html:not(.axiom-flow) .glass-float::after {
 html:has(.landing-lift) {
   background: #eef6ff;
   color-scheme: light;
+  scrollbar-width: none;
 }
 html:has(.landing-lift) body {
   background: #eef6ff;
   color: #121317;
+  scrollbar-width: none;
+}
+html:has(.landing-lift)::-webkit-scrollbar,
+html:has(.landing-lift) body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 html:has(.landing-lift) .glass-atmosphere {
   background: transparent;
@@ -923,6 +936,10 @@ html:has(.landing-lift) .glass-atmosphere {
 .landing-lift .glass-nav button:hover {
   color: #121317;
   background: rgba(18, 19, 23, 0.05);
+}
+.landing-lift .glass-nav a.nav-brand:hover,
+.landing-lift .glass-nav a.nav-brand:focus-visible {
+  background: transparent;
 }
 .landing-lift .glass-nav .hidden {
   display: none;
@@ -1152,18 +1169,19 @@ html:has(.landing-lift) .glass-atmosphere {
 .lift-traffic-min { background: #febc2e; }
 .lift-traffic-max { background: #28c840; }
 .lift-stage:hover .lift-traffic,
-.lift-window:hover .lift-traffic,
 .lift-stage-bar:hover .lift-traffic,
 .lift-traffic:hover {
   transform: scale(1.22);
   filter: brightness(1.06);
 }
 .lift-stage-bar em {
-  margin-left: 8px;
   font-style: normal;
   font-size: 11px;
   letter-spacing: 0.16em;
   color: rgba(255, 255, 255, 0.38);
+}
+.lift-stage-bar:has(.lift-traffic) em {
+  margin-left: 8px;
 }
 .lift-stage-grid {
   display: grid;
@@ -1509,106 +1527,409 @@ html:has(.landing-lift) .glass-atmosphere {
   to { transform: rotate(360deg); }
 }
 @keyframes axiom-sheen {
-  0% { transform: translateX(-130%) rotate(18deg); opacity: 0; }
-  28% { opacity: 0.9; }
-  100% { transform: translateX(130%) rotate(18deg); opacity: 0; }
+  0% { transform: translateX(-150%) rotate(18deg); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translateX(150%) rotate(18deg); opacity: 0; }
 }
-@keyframes axiom-rail {
-  0% { transform: translateX(-120%); }
-  100% { transform: translateX(220%); }
+@keyframes axiom-breathe {
+  0%, 100% { transform: scale(0.88); opacity: 0.32; }
+  50% { transform: scale(1.16); opacity: 0.95; }
+}
+@keyframes axiom-draw {
+  from { stroke-dashoffset: 92; opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+@keyframes axiom-draw-out {
+  to { opacity: 0; }
+}
+@keyframes axiom-mark-in {
+  from { transform: scale(0.92); }
+  to { transform: none; }
+}
+@keyframes axiom-tilt {
+  0%, 100% { transform: rotateX(8deg) rotateY(-14deg); }
+  50% { transform: rotateX(-6deg) rotateY(14deg); }
+}
+@keyframes axiom-letter-in {
+  from { opacity: 0.35; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes axiom-scan {
+  0% { transform: translateX(-120%); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translateX(120%); opacity: 0; }
+}
+@keyframes axiom-loader-in {
+  from { opacity: 0.45; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lift-intro-sheen {
+  0% { transform: translateX(-140%) rotate(18deg); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translateX(140%) rotate(18deg); opacity: 0; }
+}
+@keyframes lift-intro-curves {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes lift-intro-rule {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes lift-intro-title {
+  from { opacity: 0; letter-spacing: 0.28em; transform: translateY(6px); }
+  to { opacity: 1; letter-spacing: 0.42em; transform: none; }
 }
 
+.axiom-loader-screen {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 48px 16px;
+}
+.axiom-loader-screen-feed {
+  min-height: 56vh;
+}
 .axiom-loader {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  color: #6e7788;
+  gap: 16px;
+  color: #6a7382;
+  animation: axiom-loader-in 480ms ease both;
 }
-.dark .axiom-loader,
-.landing-lift .axiom-loader,
-.tj .axiom-loader {
+.dark .axiom-loader {
   color: rgba(232, 236, 242, 0.62);
+}
+.landing-lift .axiom-loader,
+html:has(.landing-lift) .axiom-loader {
+  color: #6a7382;
 }
 .axiom-loader-compact {
   gap: 0;
+  animation: none;
 }
-.axiom-loader-orbit {
+.axiom-loader-stage {
   position: relative;
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
-  overflow: hidden;
-  border-radius: 22px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 42%),
-    linear-gradient(165deg, #1c2129, #0b0d12 58%, #07080b);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
-    0 16px 32px rgba(0, 0, 0, 0.28);
+  width: 132px;
+  height: 132px;
+  perspective: 520px;
 }
-.axiom-loader-compact .axiom-loader-orbit {
+.axiom-loader-compact .axiom-loader-stage {
   width: 28px;
   height: 28px;
-  border-radius: 9px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 4px 10px rgba(0, 0, 0, 0.18);
+  perspective: none;
 }
-.axiom-loader-ring {
+.axiom-loader-halo {
   position: absolute;
-  inset: 5px;
-  border-radius: 18px;
-  background: conic-gradient(from 180deg, transparent 0 58%, rgba(232, 236, 242, 0.95) 72%, transparent 86%);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  padding: 1.5px;
-  animation: axiom-orbit 1.15s linear infinite;
+  inset: 16px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(18, 19, 23, 0.16), transparent 70%);
+  animation: axiom-breathe 2.8s ease-in-out infinite;
 }
-.axiom-loader-compact .axiom-loader-ring {
+.dark .axiom-loader-halo {
+  background: radial-gradient(circle, rgba(232, 236, 242, 0.22), transparent 70%);
+}
+.landing-lift .axiom-loader-halo,
+html:has(.landing-lift) .axiom-loader-halo {
+  background: radial-gradient(circle, rgba(18, 19, 23, 0.16), transparent 70%);
+}
+.axiom-loader-compact .axiom-loader-halo {
   inset: 2px;
-  border-radius: 7px;
+}
+.axiom-loader-orbit {
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(18, 19, 23, 0.08);
+  animation: axiom-orbit 2.4s linear infinite;
+}
+.dark .axiom-loader-orbit {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.landing-lift .axiom-loader-orbit,
+html:has(.landing-lift) .axiom-loader-orbit {
+  border-color: rgba(18, 19, 23, 0.08);
+}
+.axiom-loader-spark {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 999px;
+  background: #121317;
+  box-shadow: 0 0 0 3px rgba(18, 19, 23, 0.08), 0 0 16px rgba(18, 19, 23, 0.28);
+}
+.dark .axiom-loader-spark {
+  background: #f4f6f8;
+  box-shadow: 0 0 0 3px rgba(244, 246, 248, 0.16), 0 0 20px rgba(244, 246, 248, 0.55);
+}
+.axiom-loader-compact .axiom-loader-orbit {
+  inset: 0;
+}
+.axiom-loader-compact .axiom-loader-spark {
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  box-shadow: none;
+}
+.axiom-loader-mark-wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 16px;
+  transform-style: preserve-3d;
+  box-shadow: 0 18px 36px rgba(9, 11, 16, 0.2);
+  animation: axiom-tilt 4.4s ease-in-out 0.9s infinite;
+}
+.axiom-loader-compact .axiom-loader-mark-wrap {
+  border-radius: 6px;
+  box-shadow: none;
+  animation: none;
+}
+.axiom-loader-draw {
+  position: absolute;
+  inset: 8px;
+  z-index: 2;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  overflow: visible;
+  pointer-events: none;
+}
+.axiom-loader-draw path {
+  fill: none;
+  stroke: #d7dde6;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 92;
+  stroke-dashoffset: 92;
+  animation: axiom-draw 0.62s ease forwards, axiom-draw-out 0.28s ease 0.72s forwards;
+}
+.axiom-loader-draw path:nth-child(2) {
+  animation-delay: 0.16s, 0.78s;
 }
 .axiom-loader-mark {
   position: relative;
   z-index: 1;
+  animation: axiom-mark-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.axiom-loader-compact .axiom-loader-mark {
+  opacity: 1;
+  animation: none;
 }
 .axiom-loader-sheen {
   position: absolute;
-  inset: -20% -40%;
-  z-index: 2;
+  inset: -30% -50%;
+  z-index: 3;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
-  animation: axiom-sheen 1.8s ease-in-out infinite;
+  background: linear-gradient(90deg, transparent 40%, rgba(255, 255, 255, 0.48) 50%, transparent 60%);
+  animation: axiom-sheen 2.4s ease-in-out 0.9s infinite;
 }
-.axiom-loader-rail {
+.axiom-loader-word {
+  display: inline-flex;
+  gap: 0.28em;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+.axiom-loader-word i {
+  display: inline-block;
+  font-style: normal;
+  color: #121317;
+  animation: axiom-letter-in 0.42s ease both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+.dark .axiom-loader-word i {
+  color: #f4f6f8;
+}
+.landing-lift .axiom-loader-word i,
+html:has(.landing-lift) .axiom-loader-word i {
+  color: #121317;
+}
+.axiom-loader-scan {
   position: relative;
-  display: block;
-  width: 92px;
+  width: 118px;
   height: 2px;
   overflow: hidden;
-  border-radius: 999px;
-  background: rgba(110, 119, 136, 0.22);
+  background: rgba(18, 19, 23, 0.12);
 }
-.dark .axiom-loader-rail,
-.landing-lift .axiom-loader-rail,
-.tj .axiom-loader-rail {
-  background: rgba(255, 255, 255, 0.1);
+.dark .axiom-loader-scan {
+  background: rgba(255, 255, 255, 0.18);
 }
-.axiom-loader-rail span {
+.landing-lift .axiom-loader-scan,
+html:has(.landing-lift) .axiom-loader-scan {
+  background: rgba(18, 19, 23, 0.1);
+}
+.axiom-loader-scan::after {
+  content: "";
   position: absolute;
   inset: 0 auto 0 0;
   width: 42%;
-  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, #121317, transparent);
+  animation: axiom-scan 1.5s ease-in-out infinite;
+}
+.dark .axiom-loader-scan::after {
   background: linear-gradient(90deg, transparent, #f4f6f8, transparent);
-  animation: axiom-rail 1.15s ease-in-out infinite;
+}
+.landing-lift .axiom-loader-scan::after,
+html:has(.landing-lift) .axiom-loader-scan::after {
+  background: linear-gradient(90deg, transparent, #121317, transparent);
 }
 .axiom-loader-label {
   font-size: 12.5px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
 }
+html.lift-intro-lock,
+html.lift-intro-lock body {
+  overflow: hidden;
+  scrollbar-width: none;
+}
+html.lift-intro-lock::-webkit-scrollbar,
+html.lift-intro-lock body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.landing-lift.is-intro-pending {
+  opacity: 0;
+  transform: scale(1.08);
+}
+.landing-lift.is-intro-zoom {
+  animation: lift-intro-land 920ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.lift-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fff;
+  cursor: pointer;
+}
+.lift-intro-curves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+}
+.lift-intro-curves path {
+  fill: none;
+  stroke: rgba(168, 172, 180, 0.42);
+  stroke-width: 1.15;
+}
+.lift-intro.is-icon .lift-intro-curves {
+  animation: lift-intro-curves 900ms ease both;
+}
+.lift-intro-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  padding: 24px;
+}
+.lift-intro-mark-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 24px;
+}
+.lift-intro-mark {
+  opacity: 0;
+  transform: scale(0.86);
+  filter: blur(6px);
+  box-shadow: 0 18px 40px rgba(18, 19, 23, 0.12);
+  transition: opacity 520ms ease, transform 680ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 520ms ease;
+}
+.lift-intro.is-icon .lift-intro-mark {
+  opacity: 1;
+  transform: scale(1);
+  filter: none;
+}
+.lift-intro-sheen {
+  position: absolute;
+  inset: -30% -50%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 36%, rgba(255, 255, 255, 0.7) 50%, transparent 64%);
+  opacity: 0;
+}
+.lift-intro.is-icon .lift-intro-sheen {
+  animation: lift-intro-sheen 900ms ease 180ms both;
+}
+.lift-intro-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 20px;
+}
+.lift-intro-lockup p {
+  margin: 0;
+  color: #8b8f97;
+  font-family: var(--font-sans), Geist, sans-serif;
+  font-size: clamp(11px, 1.7vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  line-height: 1;
+  text-align: center;
+  text-indent: 0.42em;
+  white-space: nowrap;
+  opacity: 0;
+}
+.lift-intro-rule {
+  display: block;
+  width: clamp(22px, 4vw, 34px);
+  height: 1px;
+  background: #c5c8ce;
+  transform: scaleX(0);
+  opacity: 0;
+}
+.lift-intro-rule:first-child {
+  transform-origin: right center;
+}
+.lift-intro-rule:last-child {
+  transform-origin: left center;
+}
+.lift-intro.is-title .lift-intro-lockup p {
+  animation: lift-intro-title 720ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.lift-intro.is-title .lift-intro-rule {
+  animation: lift-intro-rule 640ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.lift-intro.is-zoom {
+  animation: lift-intro-dive 920ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  pointer-events: none;
+}
+@keyframes lift-intro-dive {
+  to {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+@keyframes lift-intro-land {
+  from {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tj-sheet, .tj-backdrop, .community-brand-menu { animation: none; }
   .community-brand:hover .community-brand-mark::after,
@@ -1648,10 +1969,27 @@ html:has(.landing-lift) .glass-atmosphere {
   .lift-window:hover,
   .lift-window:focus-within,
   .lift-letter:hover { transform: none; }
+  .lift-intro,
+  .lift-intro-mark,
+  .lift-intro-curves,
+  .lift-intro-sheen,
+  .lift-intro-lockup p,
+  .lift-intro-rule,
+  .landing-lift.is-intro-pending,
+  .landing-lift.is-intro-zoom { animation: none; transition: none; transform: none; opacity: 1; }
+  .lift-intro { display: none; }
   .tj-load-more .animate-spin { animation: none; }
-  .axiom-loader-ring,
+  .axiom-loader,
+  .axiom-loader-halo,
+  .axiom-loader-orbit,
+  .axiom-loader-draw,
+  .axiom-loader-mark-wrap,
+  .axiom-loader-mark,
   .axiom-loader-sheen,
-  .axiom-loader-rail span,
+  .axiom-loader-word i,
+  .axiom-loader-scan::after,
   .skeleton,
   .tj-skel { animation: none; }
+  .axiom-loader-mark,
+  .axiom-loader-word i { opacity: 1; filter: none; transform: none; color: inherit; }
 }

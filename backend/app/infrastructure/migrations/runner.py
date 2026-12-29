@@ -22,6 +22,7 @@ MIGRATION_IDS = (
     "008_ai_usage_quota",
     "009_gsat_community",
     "010_cohort_platform",
+    "011_agent_workflow",
 )
 
 ALTER_COLUMNS: dict[str, dict[str, str]] = {

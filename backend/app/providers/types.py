@@ -23,7 +23,7 @@ class ProviderId(StrEnum):
     ANTHROPIC = "anthropic"
 
 
-GeneratePurpose = Literal["chat", "solve", "generate"]
+GeneratePurpose = Literal["chat", "solve", "generate", "workflow"]
 
 
 class ModelRef(BaseModel):

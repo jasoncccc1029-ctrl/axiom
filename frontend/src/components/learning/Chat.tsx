@@ -2,8 +2,6 @@
 
 import type { AgentRunResponse, LearningTrace as LearningTraceData } from "@/lib/api";
 import { cn } from "@/lib/utils";
-import { ToolTrace } from "./ToolTrace";
-import { LearningTraceView } from "./LearningTrace";
 import { RichMessage } from "./RichMessage";
 import { AxiomMark } from "@/components/brand/AxiomMark";
 
@@ -173,20 +171,6 @@ export function Chat({
                       </button>
                     </div>
                   ) : null}
-
-                  <details className="text-xs text-ink-400">
-                    <summary className="cursor-pointer select-none hover:text-ink-600">
-                      技術詳情
-                    </summary>
-                    <div className="mt-2 space-y-2 text-left">
-                      <ToolTrace trace={turn.trace} />
-                      {turn.trace.learning_trace ? (
-                        <LearningTraceView
-                          trace={turn.trace.learning_trace as LearningTraceData}
-                        />
-                      ) : null}
-                    </div>
-                  </details>
                 </div>
               ) : null}
             </div>
