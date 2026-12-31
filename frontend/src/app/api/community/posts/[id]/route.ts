@@ -12,6 +12,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   return NextResponse.json(post);
 }
 
+export async function PATCH(request: NextRequest) {
+  if (shouldProxyCommunity()) return proxyCommunity(request);
+  return NextResponse.json({ detail: READ_ONLY }, { status: 401 });
+}
+
 export async function DELETE(request: NextRequest) {
   if (shouldProxyCommunity()) return proxyCommunity(request);
   return NextResponse.json({ detail: READ_ONLY }, { status: 401 });

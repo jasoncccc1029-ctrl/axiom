@@ -43,6 +43,8 @@ class Settings(BaseSettings):
     cors_origins: str = ""
     # Optional shared secret for early cloud demo (empty = disabled, local-friendly)
     access_token: str = ""
+    # Owner key for /api/usage/summary. Empty = summary stays closed.
+    analytics_key: str = ""
 
     # Signed session tokens for email/password login (set AUTH_SECRET in production)
     auth_secret: str = "axiom-dev-auth-secret-change-me"

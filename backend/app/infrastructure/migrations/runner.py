@@ -23,6 +23,9 @@ MIGRATION_IDS = (
     "009_gsat_community",
     "010_cohort_platform",
     "011_agent_workflow",
+    "012_usage_analytics",
+    "013_usage_sources_events",
+    "014_post_edited_at",
 )
 
 ALTER_COLUMNS: dict[str, dict[str, str]] = {
@@ -104,6 +107,7 @@ ALTER_COLUMNS: dict[str, dict[str, str]] = {
         "score_json": "TEXT NOT NULL DEFAULT '{}'",
         "hidden": "BOOLEAN NOT NULL DEFAULT 0",
         "group_id": "INTEGER",
+        "edited_at": "DATETIME",
     },
     "community_comments": {
         "parent_id": "INTEGER",
@@ -115,6 +119,12 @@ ALTER_COLUMNS: dict[str, dict[str, str]] = {
         "match_subjects": "VARCHAR(160) NOT NULL DEFAULT ''",
         "match_slots": "VARCHAR(160) NOT NULL DEFAULT ''",
         "share_progress": "BOOLEAN NOT NULL DEFAULT 0",
+    },
+    "usage_visits": {
+        "source": "VARCHAR(80) NOT NULL DEFAULT ''",
+    },
+    "usage_pages": {
+        "page_view_id": "VARCHAR(64) NOT NULL DEFAULT ''",
     },
 }
 

@@ -72,7 +72,7 @@ export function HoldEnlargeBookLink({ book }: { book: Book }) {
             subject={book.subject}
             palette={book.palette}
             cover={book.cover}
-            className="transition duration-200 group-hover:-translate-y-0.5"
+            className="w-full"
           />
         </div>
         <p className="mt-2 line-clamp-2 text-[12.5px] font-medium leading-4">{book.title}</p>

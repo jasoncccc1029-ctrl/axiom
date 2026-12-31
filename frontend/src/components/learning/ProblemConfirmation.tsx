@@ -14,14 +14,14 @@ export function ProblemConfirmation({
   disabled?: boolean;
 }) {
   return (
-    <section className="rounded-xl border border-ink-200 bg-white p-3">
+    <section className="rounded-xl border border-ink-200 bg-white p-3 dark:border-white/10 dark:bg-ink-900">
       <textarea
         value={value}
         onChange={(event) => onChange(event.target.value)}
         disabled={confirmed || disabled}
         rows={3}
         placeholder="題目"
-        className="w-full rounded-lg border border-ink-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-accent-400/30"
+        className="w-full rounded-lg border border-ink-200 bg-white px-3 py-2 text-sm text-ink-900 caret-ink-900 outline-none placeholder:text-ink-400 focus:ring-2 focus:ring-accent-400/30 dark:border-white/10 dark:bg-ink-950 dark:text-ink-50 dark:caret-ink-50 dark:placeholder:text-ink-500"
       />
       <button
         type="button"

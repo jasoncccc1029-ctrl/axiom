@@ -123,7 +123,7 @@ export default function SearchPage() {
       {books.length > 0 ? (
         <section className={cn("border-b pb-4", LINE)}>
           <SectionLabel>{searching ? "書" : "書榜前幾名"}</SectionLabel>
-          <div className="tj-noscroll flex gap-3.5 overflow-x-auto px-4 pb-1 pt-1">
+          <div className="tj-noscroll flex gap-3.5 overflow-x-auto px-4 py-3">
             {books.slice(0, 8).map((book) => (
               <HoldEnlargeBookLink key={book.id} book={book} />
             ))}

@@ -1,5 +1,40 @@
 import { apiDelete, apiGet, apiPatchJson, apiPostJson } from "@/lib/api";
 
+const COMMUNITY_FRESH_MS = 20_000;
+
+function communityGet<T>(path: string): Promise<T> {
+  return apiGet<T>(path, { freshMs: COMMUNITY_FRESH_MS });
+}
+
+export function readSessionJson<T>(key: string): T | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeSessionJson(key: string, value: unknown): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore quota or private-mode failures.
+  }
+}
+
+/** Drop the feed snapshot so a change shows up on the next visit. */
+export function forgetFeedSnapshot(): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.sessionStorage.removeItem("axiom_feed_v1");
+  } catch {
+    // Ignore private-mode failures.
+  }
+}
+
 export const SUBJECTS = ["國文", "英文", "數學A", "數學B", "社會", "自然"] as const;
 export const BOARDS = [...SUBJECTS, "升學", "考場", "心情"] as const;
 export const STAGES = ["基礎", "總複習", "題本", "工具書", "在校"] as const;
@@ -112,6 +147,8 @@ export const POST_KIND_LABEL: Record<string, string> = {
 };
 
 export const POST_TOPICS = ["心得", "成績", "進度", "討論", "求助", "倒數", "考題", "展示", "資源", "匿名"] as const;
+// Keep in sync with EXAM_TYPES in backend/app/community/catalog.py.
+export const EXAM_TYPES = ["選擇", "選填", "混合", "非選", "寫作", "其他"] as const;
 export const CHALLENGE_SUBJECTS = ["國文", "英文", "數學A", "數學B", "物理", "化學", "生物", "地球科學"] as const;
 
 export type CommunityPost = {
@@ -136,6 +173,7 @@ export type CommunityPost = {
   comment_count: number;
   liked: boolean;
   created_at: string | null;
+  edited_at?: string | null;
   anonymous?: boolean;
   hashtags?: string[];
   topic?: string;
@@ -232,16 +270,16 @@ export function getProfile(handle: string): Promise<CommunityProfile> {
 }
 
 export function getCommunityHome(): Promise<CommunityHome> {
-  return apiGet<CommunityHome>("/api/community/home");
+  return communityGet<CommunityHome>("/api/community/home");
 }
 
 export function listBooks(subject?: string): Promise<Book[]> {
   const query = subject ? `?subject=${encodeURIComponent(subject)}` : "";
-  return apiGet<Book[]>(`/api/community/books${query}`);
+  return communityGet<Book[]>(`/api/community/books${query}`);
 }
 
 export function getBook(id: number): Promise<Book> {
-  return apiGet<Book>(`/api/community/books/${id}`);
+  return communityGet<Book>(`/api/community/books/${id}`);
 }
 
 export function createBook(input: {
@@ -261,7 +299,7 @@ export function voteBook(id: number, score: number): Promise<Book> {
 export function listPosts(kind: "board" | "advice", board?: string): Promise<CommunityPost[]> {
   const params = new URLSearchParams({ kind });
   if (board) params.set("board", board);
-  return apiGet<CommunityPost[]>(`/api/community/posts?${params.toString()}`);
+  return communityGet<CommunityPost[]>(`/api/community/posts?${params.toString()}`);
 }
 
 export function listThreadPosts(params: {
@@ -294,7 +332,7 @@ export function listThreadPosts(params: {
   if (params.group_id) search.set("group_id", String(params.group_id));
   if (params.sort) search.set("sort", params.sort);
   const query = search.toString();
-  return apiGet<CommunityPost[]>(`/api/community/posts${query ? `?${query}` : ""}`);
+  return communityGet<CommunityPost[]>(`/api/community/posts${query ? `?${query}` : ""}`);
 }
 
 export function createPost(input: {
@@ -333,8 +371,30 @@ export function getPost(id: number): Promise<CommunityPostDetail> {
   return apiGet<CommunityPostDetail>(`/api/community/posts/${id}`);
 }
 
-export function deletePost(id: number): Promise<void> {
-  return apiDelete(`/api/community/posts/${id}`);
+export function listMyPosts(): Promise<CommunityPost[]> {
+  return apiGet<CommunityPost[]>("/api/community/me/posts");
+}
+
+export async function listPostsByIds(ids: number[]): Promise<CommunityPost[]> {
+  if (ids.length === 0) return [];
+  const rows = await apiGet<CommunityPost[]>(`/api/community/posts?ids=${ids.slice(0, 80).join(",")}`);
+  const byId = new Map(rows.map((post) => [post.id, post]));
+  return ids.flatMap((id) => byId.get(id) ?? []);
+}
+
+export type PostPatch = Partial<
+  Pick<CommunityPost, "kind" | "board" | "body" | "highlight" | "book_id" | "exam_year" | "question_no" | "exam_type" | "score">
+> & { hashtags?: string };
+
+export async function updatePost(id: number, patch: PostPatch): Promise<CommunityPost> {
+  const next = await apiPatchJson<CommunityPost>(`/api/community/posts/${id}`, patch);
+  forgetFeedSnapshot();
+  return next;
+}
+
+export async function deletePost(id: number): Promise<void> {
+  await apiDelete(`/api/community/posts/${id}`);
+  forgetFeedSnapshot();
 }
 
 export function commentOnPost(

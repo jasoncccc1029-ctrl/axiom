@@ -155,7 +155,7 @@ export function reportContent(input: { target_type: "post" | "comment" | "resour
 }
 
 export function getCountdown(): Promise<CountdownStage> {
-  return apiGet<CountdownStage>("/api/community/countdown");
+  return apiGet<CountdownStage>("/api/community/countdown", { freshMs: 20_000 });
 }
 
 export function listBookReviews(bookId: number): Promise<BookReview[]> {

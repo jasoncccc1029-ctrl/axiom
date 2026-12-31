@@ -5,11 +5,12 @@ import { FormEvent, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { MessagesSquare } from "lucide-react";
 import { Avatar } from "@/components/tongjie/Avatar";
+import { ConfirmDelete } from "@/components/tongjie/ConfirmDelete";
 import { PostRow } from "@/components/tongjie/PostRow";
 import { Button, EmptyState, FIELD, GLASS, LINE, PageHeader, PostSkeleton, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
-import { ago, commentOnPost, getPost, toggleLike, type CommunityPostDetail } from "@/lib/community";
+import { ago, commentOnPost, deleteComment, getPost, toggleLike, type CommunityPostDetail } from "@/lib/community";
 import { cn } from "@/lib/utils";
 
 export default function ThreadPage() {
@@ -21,6 +22,7 @@ export default function ThreadPage() {
   const [body, setBody] = useState("");
   const [parentId, setParentId] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [removing, setRemoving] = useState<number | null>(null);
 
   useEffect(() => {
     void getPost(Number(params.id))
@@ -53,6 +55,20 @@ export default function ThreadPage() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "留言失敗");
     }
+  }
+
+  async function removeComment(id: number) {
+    await deleteComment(id);
+    setPost((prev) => {
+      if (!prev) return prev;
+      const gone = prev.comments.find((item) => item.id === id);
+      const comments = prev.comments
+        .filter((item) => item.id !== id)
+        .map((item) => (item.parent_id === id ? { ...item, parent_id: gone?.parent_id ?? null } : item));
+      return { ...prev, comments, comment_count: comments.length };
+    });
+    if (parentId === id) setParentId(null);
+    setRemoving(null);
   }
 
   if (!post && !error) {
@@ -88,7 +104,14 @@ export default function ThreadPage() {
     <div className="flex min-h-0 flex-1 flex-col">
       <PageHeader title={t("page.thread")} subtitle={post.comment_count > 0 ? t("page.replies", { count: post.comment_count }) : undefined} back="/tongjie" />
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <PostRow post={post} onLike={() => void like()} linked={false} detail />
+        <PostRow
+          post={post}
+          onLike={() => void like()}
+          onChange={(next) => setPost((prev) => (prev ? { ...prev, ...next, comment_count: prev.comment_count } : prev))}
+          onDelete={() => router.replace("/tongjie/me")}
+          linked={false}
+          detail
+        />
         <div className={cn("flex items-center justify-between border-b bg-neutral-50/70 px-4 py-2.5 dark:bg-white/[0.02]", LINE)}>
           <h2 className="text-[13px] font-semibold tracking-wide text-neutral-500">回覆</h2>
           <span className="text-[12.5px] tabular-nums text-neutral-400">{post.comments.length}</span>
@@ -118,9 +141,16 @@ export default function ThreadPage() {
                 {parent ? <p className="mt-1 text-[12.5px] text-neutral-500">回覆 {parent.author_name}</p> : null}
                 <p className="mt-1 whitespace-pre-wrap break-words text-[15px] leading-[1.7] text-neutral-800 dark:text-neutral-200">{comment.body}</p>
                 {user ? (
-                  <button type="button" onClick={() => setParentId(comment.id)} className="mt-1 text-[12.5px] text-neutral-500 hover:text-neutral-900 dark:hover:text-white">
-                    回覆這則
-                  </button>
+                  <div className="mt-1 flex gap-4 text-[12.5px] text-neutral-500">
+                    <button type="button" onClick={() => setParentId(comment.id)} className="hover:text-neutral-900 dark:hover:text-white">
+                      回覆這則
+                    </button>
+                    {comment.mine ? (
+                      <button type="button" onClick={() => setRemoving(comment.id)} className="hover:text-red-600 dark:hover:text-red-400">
+                        刪除
+                      </button>
+                    ) : null}
+                  </div>
                 ) : null}
               </div>
             </div>
@@ -153,6 +183,14 @@ export default function ThreadPage() {
           </div>
         )}
       </form>
+      {removing !== null ? (
+        <ConfirmDelete
+          title="刪除這則留言？"
+          hint="刪除後無法復原，別人對這則的回覆會保留。"
+          onConfirm={() => removeComment(removing)}
+          onClose={() => setRemoving(null)}
+        />
+      ) : null}
     </div>
   );
 }

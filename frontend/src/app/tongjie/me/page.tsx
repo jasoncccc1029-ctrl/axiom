@@ -2,15 +2,16 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Bookmark, UserRound } from "lucide-react";
 import { Avatar } from "@/components/tongjie/Avatar";
 import { PostRow } from "@/components/tongjie/PostRow";
-import { EmptyState, LINE, PageHeader, PostSkeleton, btn } from "@/components/tongjie/ui";
+import { ProfileEditor } from "@/components/tongjie/ProfileEditor";
+import { Button, EmptyState, LINE, PageHeader, PostSkeleton, btn } from "@/components/tongjie/ui";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
-import { listThreadPosts, toggleLike, type CommunityPost } from "@/lib/community";
-import { listBookmarkPosts } from "@/lib/cohort";
+import { listMyPosts, listPostsByIds, toggleLike, type CommunityPost } from "@/lib/community";
+import { getCohortMe, listBookmarkPosts, type CohortProfile } from "@/lib/cohort";
 import { listBookmarks } from "@/lib/tongjie-bookmarks";
 import { cn } from "@/lib/utils";
 
@@ -18,30 +19,65 @@ export default function MePage() {
   const { user, loading: authLoading } = useAuth();
   const { t } = useI18n();
   const router = useRouter();
-  const [posts, setPosts] = useState<CommunityPost[]>([]);
-  const [savedIds, setSavedIds] = useState<number[]>([]);
+  const [mine, setMine] = useState<CommunityPost[]>([]);
+  const [saved, setSaved] = useState<CommunityPost[]>([]);
+  const [profile, setProfile] = useState<CohortProfile | null>(null);
+  const [editing, setEditing] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [tab, setTab] = useState<"mine" | "saved">("mine");
+  const userId = user?.id;
 
   useEffect(() => {
-    setSavedIds(listBookmarks());
-    void listThreadPosts({})
-      .then(setPosts)
-      .catch(() => setPosts([]))
-      .finally(() => setLoaded(true));
-    if (user) {
-      void listBookmarkPosts()
-        .then((rows) => setSavedIds(rows.map((post) => post.id)))
-        .catch(() => undefined);
-    }
-  }, [user]);
+    if (authLoading) return;
+    let active = true;
+    setLoaded(false);
+    setError(null);
+    const load = userId
+      ? Promise.all([listMyPosts(), listBookmarkPosts(), getCohortMe()])
+      : listPostsByIds(listBookmarks()).then((rows) => [[] as CommunityPost[], rows, null] as const);
+    load
+      .then(([own, kept, me]) => {
+        if (!active) return;
+        setMine(own);
+        setSaved(kept);
+        setProfile(me);
+      })
+      .catch((err) => {
+        if (active) setError(err instanceof Error ? err.message : "載入失敗");
+      })
+      .finally(() => {
+        if (active) setLoaded(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [userId, authLoading, attempt]);
 
-  const mine = useMemo(() => (user ? posts.filter((post) => post.mine || post.author_id === user.id) : []), [posts, user]);
-  const saved = useMemo(() => {
-    const order = new Map(savedIds.map((id, index) => [id, index]));
-    return posts.filter((post) => order.has(post.id)).sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
-  }, [posts, savedIds]);
-  const handle = mine.find((post) => post.author_handle)?.author_handle;
+  const handle = profile?.handle;
+  const about = [profile?.grade, profile?.city].filter(Boolean).join(" · ");
+
+  function update(id: number, patch: Partial<CommunityPost>) {
+    const apply = (rows: CommunityPost[]) => rows.map((item) => (item.id === id ? { ...item, ...patch } : item));
+    setMine(apply);
+    setSaved(apply);
+  }
+
+  function drop(id: number) {
+    setMine((rows) => rows.filter((item) => item.id !== id));
+    setSaved((rows) => rows.filter((item) => item.id !== id));
+  }
+
+  function profileSaved(next: CohortProfile) {
+    setProfile(next);
+    const apply = (rows: CommunityPost[]) =>
+      rows.map((item) =>
+        item.mine ? { ...item, author_name: next.name, author_grade: next.grade, author_city: next.city } : item
+      );
+    setMine(apply);
+    setSaved(apply);
+  }
 
   async function like(post: CommunityPost) {
     if (!user) {
@@ -49,7 +85,7 @@ export default function MePage() {
       return;
     }
     const next = await toggleLike(post.id);
-    setPosts((prev) => prev.map((item) => (item.id === post.id ? { ...item, ...next } : item)));
+    update(post.id, next);
   }
 
   const shown = tab === "mine" ? mine : saved;
@@ -69,10 +105,11 @@ export default function MePage() {
         ) : null}
         {user ? (
           <div className="flex items-center gap-3">
-            <Avatar name={user.name} hue={220} size={56} />
-            <div className="min-w-0">
+            <Avatar name={user.name} hue={profile?.hue ?? 220} size={56} />
+            <div className="min-w-0 flex-1">
               <h2 className="truncate text-[20px] font-semibold tracking-tight">{user.name}</h2>
-              <p className="text-[13px] text-neutral-500">{user.email}</p>
+              <p className="truncate text-[13px] text-neutral-500">{user.email}</p>
+              {about ? <p className="text-[13px] text-neutral-500">{about}</p> : null}
               {handle ? (
                 <Link href={`/tongjie/u/${handle}`} className="mt-1 inline-block text-[13px] text-accent-600 hover:underline">
                   公開頁 {handle}
@@ -81,7 +118,15 @@ export default function MePage() {
             </div>
           </div>
         ) : null}
+        {user && profile?.bio ? (
+          <p className="mt-3 max-w-md break-words text-[15px] leading-[1.7] text-neutral-700 dark:text-neutral-300">{profile.bio}</p>
+        ) : null}
         <div className="mt-4 flex flex-wrap gap-2">
+          {user && profile ? (
+            <Button variant="primary" size="sm" onClick={() => setEditing(true)}>
+              編輯個人檔案
+            </Button>
+          ) : null}
           <Link href="/tongjie/books" className={btn("soft", "sm")}>
             書榜
           </Link>
@@ -103,8 +148,8 @@ export default function MePage() {
           <button
             type="button"
             onClick={() => {
-              setSavedIds(listBookmarks());
               setTab("saved");
+              void (user ? listBookmarkPosts() : listPostsByIds(listBookmarks())).then(setSaved).catch(() => undefined);
             }}
             className={cn("rounded-full px-3.5 py-1.5 text-[13px] font-medium", tab === "saved" ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950" : "bg-neutral-100 text-neutral-600 dark:bg-white/[0.06]")}
           >
@@ -113,7 +158,19 @@ export default function MePage() {
         </div>
       </section>
       {!loaded ? <PostSkeleton count={3} /> : null}
-      {loaded && shown.length === 0 ? (
+      {loaded && error ? (
+        <EmptyState
+          icon={UserRound}
+          title="個人頁載入失敗"
+          hint={error}
+          action={
+            <Button variant="soft" onClick={() => setAttempt(attempt + 1)}>
+              再試一次
+            </Button>
+          }
+        />
+      ) : null}
+      {loaded && !error && shown.length === 0 ? (
         <EmptyState
           icon={tab === "saved" ? Bookmark : UserRound}
           title={tab === "saved" ? "還沒有收藏" : user ? "你還沒有貼文" : "登入後才看得到自己的貼文"}
@@ -128,8 +185,9 @@ export default function MePage() {
         />
       ) : null}
       {shown.map((post) => (
-        <PostRow key={post.id} post={post} onLike={(item) => void like(item)} />
+        <PostRow key={post.id} post={post} onLike={(item) => void like(item)} onChange={(next) => update(next.id, next)} onDelete={drop} />
       ))}
+      {editing && profile ? <ProfileEditor profile={profile} onSaved={profileSaved} onClose={() => setEditing(false)} /> : null}
     </div>
   );
 }

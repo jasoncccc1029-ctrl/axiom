@@ -112,7 +112,7 @@ export default function MorePage() {
                     key={item.href}
                     href={item.href}
                     className={cn(
-                      "group flex items-center gap-3 rounded-2xl border bg-white px-3.5 py-3 transition duration-150",
+                      "tj-metal-shine tj-metal-shine-hover group flex items-center gap-3 rounded-2xl border bg-white px-3.5 py-3 transition duration-150",
                       "hover:-translate-y-px hover:border-black/[0.12] hover:shadow-[0_10px_24px_rgba(9,11,16,0.06)]",
                       "active:translate-y-0 dark:bg-white/[0.03] dark:hover:border-white/[0.16]",
                       LINE

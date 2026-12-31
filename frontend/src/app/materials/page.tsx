@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/layout/PageHeader";
 import { EmptyState, ErrorState, LoadingBlock, UploadProgress } from "@/components/ui/States";
 import { useToast } from "@/components/ui/Toast";
 import { useI18n } from "@/lib/i18n";
+import { useVisionAvailable } from "@/lib/vision";
 import {
   apiDelete,
   apiGet,
@@ -27,6 +28,7 @@ export default function MaterialsPage() {
   const [subject, setSubject] = useState(BASE_SUBJECTS[0]);
   const [description, setDescription] = useState("");
   const [file, setFile] = useState<File | null>(null);
+  const visionAvailable = useVisionAvailable();
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [query, setQuery] = useState("");
@@ -66,6 +68,10 @@ export default function MaterialsPage() {
     e.preventDefault();
     if (!title.trim()) {
       push("請輸入標題", "error");
+      return;
+    }
+    if (file && !visionAvailable && !/\.pdf$/i.test(file.name)) {
+      push("目前只支援 PDF 檔案", "error");
       return;
     }
 
@@ -275,10 +281,10 @@ export default function MaterialsPage() {
                 />
               </label>
               <label className="block text-sm">
-                <span className="label-quiet">檔案</span>
+                <span className="label-quiet">{visionAvailable ? "檔案" : "檔案（PDF）"}</span>
                 <input
                   type="file"
-                  accept=".pdf,image/*"
+                  accept={visionAvailable ? ".pdf,image/*" : ".pdf,application/pdf"}
                   onChange={(e) => setFile(e.target.files?.[0] ?? null)}
                   className="block w-full text-sm text-ink-600 file:mr-3 file:rounded-lg file:border-0 file:bg-ink-950 file:px-3 file:py-2 file:text-white dark:text-ink-300 dark:file:bg-ink-100 dark:file:text-ink-950"
                 />

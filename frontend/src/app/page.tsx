@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LandingIntro } from "@/components/landing/LandingIntro";
 import { LandingWordmark } from "@/components/landing/LandingWordmark";
 import { SiteFooter, SiteNav } from "@/components/layout/SiteNav";
@@ -95,8 +95,23 @@ export default function LandingPage() {
   const { t } = useI18n();
   const rootRef = useRef<HTMLDivElement>(null);
   const [intro, setIntro] = useState<"play" | "zoom" | "done">("play");
-  const finishIntro = useCallback(() => setIntro("done"), []);
+  const finishIntro = useCallback(() => {
+    try {
+      window.sessionStorage.setItem("axiom_intro_seen", "1");
+    } catch {
+      // Ignore private-mode storage failures.
+    }
+    setIntro("done");
+  }, []);
   const zoomIntro = useCallback(() => setIntro("zoom"), []);
+
+  useLayoutEffect(() => {
+    try {
+      if (window.sessionStorage.getItem("axiom_intro_seen") === "1") setIntro("done");
+    } catch {
+      // Ignore private-mode storage failures.
+    }
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;

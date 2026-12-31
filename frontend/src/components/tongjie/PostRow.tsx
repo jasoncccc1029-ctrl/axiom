@@ -1,12 +1,15 @@
 "use client";
 
-import { memo, useEffect, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Bookmark, Check, ChevronRight, Heart, MessageCircle, Send, Star } from "lucide-react";
+import { Bookmark, Check, ChevronRight, Heart, MessageCircle, MoreHorizontal, Pencil, Send, Star, Trash2 } from "lucide-react";
 import { Avatar } from "@/components/tongjie/Avatar";
 import { BookCover } from "@/components/tongjie/BookCover";
+import { Composer } from "@/components/tongjie/Composer";
+import { ConfirmDelete } from "@/components/tongjie/ConfirmDelete";
+import { useToast } from "@/components/ui/Toast";
 import { LINE, Tag } from "@/components/tongjie/ui";
-import { ago, type CommunityPost } from "@/lib/community";
+import { ago, deletePost, formatWhen, type CommunityPost } from "@/lib/community";
 import { reportContent, toggleBookmarkApi } from "@/lib/cohort";
 import { isBookmarked, toggleBookmark } from "@/lib/tongjie-bookmarks";
 import { useAuth } from "@/lib/auth";
@@ -16,34 +19,82 @@ const ACTION =
   "inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 text-[13px] tabular-nums transition duration-150 active:scale-90";
 
 export const PostRow = memo(function PostRow({
-  post,
+  post: original,
   onLike,
+  onChange,
+  onDelete,
   linked = true,
   detail = false,
 }: {
   post: CommunityPost;
   onLike?: (post: CommunityPost) => void;
+  onChange?: (post: CommunityPost) => void;
+  onDelete?: (id: number) => void;
   linked?: boolean;
   detail?: boolean;
 }) {
   const { user } = useAuth();
+  const toast = useToast();
+  // Lists keep their own copies, so the row remembers edits and deletion itself.
+  const [edits, setEdits] = useState<Partial<CommunityPost> | null>(null);
+  const [removed, setRemoved] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const post: CommunityPost = edits ? { ...original, ...edits } : original;
+  const canManage = Boolean(user && post.mine && post.author_id === user.id && !post.editorial);
+
+  useEffect(() => {
+    if (!menu) return;
+    const close = (e: Event) => {
+      if (!menuRef.current?.contains(e.target as Node)) setMenu(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenu(false);
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [menu]);
+
+  function applyEdit(next: CommunityPost) {
+    const { kind, board, title, body, highlight, book_id, book, hashtags, exam_year, question_no, exam_type, score, edited_at } = next;
+    setEdits({ kind, board, title, body, highlight, book_id, book, hashtags, exam_year, question_no, exam_type, score, edited_at });
+    onChange?.(next);
+  }
+
+  async function remove() {
+    await deletePost(post.id);
+    setConfirming(false);
+    setRemoved(true);
+    toast.push("已刪除貼文", "success");
+    onDelete?.(post.id);
+  }
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState(Boolean(post.bookmarked));
   const [reported, setReported] = useState(false);
   const anonymous = Boolean(post.anonymous) && !post.mine;
   const profileHref = anonymous ? `/tongjie/p/${post.id}` : `/tongjie/u/${post.author_handle || post.author_id}`;
   const meta = anonymous
-    ? "匿名"
+    ? ""
     : [post.author_handle || "", post.author_grade, post.author_city].filter(Boolean).join(" · ");
   const showBoard = Boolean(post.board) && !post.book;
   const hashtags = post.hashtags || [];
+  // The header already says the post is anonymous.
+  const topicTag = post.anonymous && post.topic === "匿名" ? "" : post.topic;
   const showTags = Boolean(
-    showBoard || post.highlight || post.topic || post.exam_year || post.question_no || hashtags.length
+    showBoard || post.highlight || topicTag || post.exam_year || post.question_no || hashtags.length
   );
 
   useEffect(() => {
     setSaved(Boolean(post.bookmarked) || isBookmarked(post.id));
   }, [post.id, post.bookmarked]);
+
+  if (removed) return null;
 
   const text = (
     <p
@@ -69,11 +120,56 @@ export const PostRow = memo(function PostRow({
           {post.editorial || post.demo ? (
             <span className="shrink-0 text-[12px] font-medium leading-5 text-neutral-400">示意</span>
           ) : null}
-          {post.anonymous ? (
+          {post.anonymous && !anonymous ? (
             <span className="shrink-0 text-[12px] font-medium leading-5 text-neutral-400">匿名</span>
           ) : null}
           {meta ? <span className="min-w-0 truncate text-[13px] leading-5 text-neutral-400">{meta}</span> : null}
-          <span className="ml-auto shrink-0 text-[13px] tabular-nums text-neutral-400">{ago(post.created_at)}</span>
+          <span className="ml-auto shrink-0 text-[13px] tabular-nums text-neutral-400">
+            {post.edited_at ? <span title={`編輯於 ${formatWhen(post.edited_at)}`}>已編輯 · </span> : null}
+            {ago(post.created_at)}
+          </span>
+          {canManage ? (
+            <div ref={menuRef} className="relative -my-1.5 -mr-2 shrink-0 self-center">
+              <button
+                type="button"
+                aria-label="貼文選項"
+                aria-haspopup="menu"
+                aria-expanded={menu}
+                onClick={() => setMenu(!menu)}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-950 dark:hover:bg-white/[0.07] dark:hover:text-white"
+              >
+                <MoreHorizontal className="h-[18px] w-[18px]" />
+              </button>
+              {menu ? (
+                <div role="menu" className={cn("absolute right-0 top-9 z-20 w-32 overflow-hidden rounded-xl border bg-white py-1 shadow-lg dark:bg-[#1a1e24]", LINE)}>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-[14px] hover:bg-neutral-100 dark:hover:bg-white/[0.07]"
+                    onClick={() => {
+                      setMenu(false);
+                      setEditing(true);
+                    }}
+                  >
+                    <Pencil className="h-4 w-4" />
+                    編輯
+                  </button>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left text-[14px] text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10"
+                    onClick={() => {
+                      setMenu(false);
+                      setConfirming(true);
+                    }}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    刪除
+                  </button>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
         </div>
 
         <div className="mt-1.5">
@@ -96,7 +192,7 @@ export const PostRow = memo(function PostRow({
 
         {showTags ? (
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
-            {post.topic ? <Tag tone="warm">{post.topic}</Tag> : null}
+            {topicTag ? <Tag tone="warm">{topicTag}</Tag> : null}
             {showBoard ? (
               <Link href={`/tongjie?board=${encodeURIComponent(post.board)}`} className="rounded-full transition active:scale-95">
                 <Tag tone="accent">{post.board}</Tag>
@@ -206,7 +302,7 @@ export const PostRow = memo(function PostRow({
           >
             <Bookmark className="h-[18px] w-[18px]" strokeWidth={1.75} fill={saved ? "currentColor" : "none"} />
           </button>
-          {user && detail ? (
+          {user && detail && !canManage ? (
             <button
               type="button"
               className={cn(ACTION, "text-[12px]", reported ? "text-neutral-400" : "hover:bg-neutral-100 hover:text-neutral-950 dark:hover:bg-white/[0.07]")}
@@ -223,6 +319,17 @@ export const PostRow = memo(function PostRow({
           ) : null}
         </div>
       </div>
+      {editing ? (
+        <Composer open onClose={() => setEditing(false)} onPosted={() => undefined} editing={{ post, onSaved: applyEdit }} />
+      ) : null}
+      {confirming ? (
+        <ConfirmDelete
+          title="刪除這則貼文？"
+          hint="貼文和底下的留言都會一起刪除，無法復原。"
+          onConfirm={remove}
+          onClose={() => setConfirming(false)}
+        />
+      ) : null}
     </article>
   );
 });

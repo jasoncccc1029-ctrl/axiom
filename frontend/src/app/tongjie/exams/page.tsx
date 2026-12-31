@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { ChevronDown, Download, ExternalLink, FileSearch, FolderOpen, Search } from "lucide-react";
 import papers from "@/lib/ceec-papers.json";
 import folders from "@/lib/mock-folders.json";
@@ -9,12 +9,14 @@ import practice from "@/lib/practice-exams.json";
 import Link from "next/link";
 import { ScoreLog } from "@/components/tongjie/ScoreLog";
 import { btn, CARD, Chip, ChipRow, EmptyState, FIELD, LINE, PageHeader, ROW_HOVER, Tabs } from "@/components/tongjie/ui";
+import { listThreadPosts, SUBJECTS } from "@/lib/community";
 import { useI18n } from "@/lib/i18n";
+import { trackExamOpen } from "@/lib/usage";
 import { cn } from "@/lib/utils";
 
 type PaperFile = { label: string; ext: string; url: string };
 type Paper = { year: string; subjects: { name: string; files: PaperFile[] }[] };
-type DriveFile = { id: string; name: string; ext: string };
+type DriveFile = { id: string; name: string; ext: string; group?: string };
 type PracticeFile = { label: string; url: string; download: string };
 type PracticeSubject = {
   id: string;
@@ -36,6 +38,15 @@ function driveDownload(id: string) {
   return `https://drive.usercontent.google.com/download?id=${encodeURIComponent(id)}&export=download&confirm=t`;
 }
 
+function driveFolder(id: string) {
+  return `https://drive.google.com/drive/folders/${encodeURIComponent(id)}`;
+}
+
+function talkBoard(subject: string) {
+  if (subject.startsWith("國")) return "國文";
+  return (SUBJECTS as readonly string[]).includes(subject) ? subject : "";
+}
+
 function practiceHaystack(subject: PracticeSubject, paperNo?: number) {
   const round = paperNo ? `第${paperNo}回 第 ${paperNo} 回 ${String(paperNo).padStart(2, "0")}` : "答題卷";
   return `自編 練習 116 學測 模擬考 ${subject.name} ${round}`.toLowerCase();
@@ -53,7 +64,21 @@ export default function ExamsPage() {
   const [practiceSubject, setPracticeSubject] = useState<(typeof PRACTICE_FILTERS)[number]>("全部");
   const [showOld, setShowOld] = useState(false);
   const [openId, setOpenId] = useState<string | null>(null);
+  const [hasTalk, setHasTalk] = useState(false);
   const filesByFolder = mockFiles as Record<string, DriveFile[]>;
+
+  useEffect(() => {
+    void listThreadPosts({ topic: "考題" })
+      .then((rows) => setHasTalk(rows.some((post) => post.topic === "考題")))
+      .catch(() => setHasTalk(false));
+  }, []);
+
+  const talkParams = new URLSearchParams({ from: "exams" });
+  if (tab === "歷屆試題") {
+    if (year) talkParams.set("year", year);
+    const board = talkBoard(subject);
+    if (board) talkParams.set("board", board);
+  }
 
   const recentYears = data.filter((item) => Number(item.year) >= 110);
   const olderYears = data.filter((item) => Number(item.year) < 110);
@@ -104,8 +129,8 @@ export default function ExamsPage() {
       <PageHeader title={t("nav.examHall")} subtitle={t("page.examsSubtitle")}>
         <Tabs items={TAB_ITEMS} value={tab} onChange={setTab} />
         <div className="px-4 pb-3">
-          <Link href="/tongjie/exam-talk" className="text-[13px] text-accent-600 hover:underline">
-            去考題討論
+          <Link href={`/tongjie/exam-talk?${talkParams.toString()}`} className="text-[13px] text-accent-600 hover:underline">
+            {hasTalk ? "去考題討論" : "有不會的題目？到考題討論發問"}
           </Link>
         </div>
       </PageHeader>
@@ -165,6 +190,7 @@ export default function ExamsPage() {
                     <li key={file.url}>
                       <a
                         href={file.url}
+                        onClick={() => trackExamOpen("past", `${year} 學測 ${item.name} · ${file.label || "檔案"} (${file.ext})`)}
                         target="_blank"
                         rel="noreferrer"
                         className={cn("group flex items-center gap-3 px-4 py-3 text-[14px] active:bg-neutral-100/70 dark:active:bg-white/[0.04]", ROW_HOVER)}
@@ -194,7 +220,7 @@ export default function ExamsPage() {
       ) : (
         <div>
           <div className="px-4 py-3">
-            <a href={DRIVE_ROOT} target="_blank" rel="noreferrer" className={btn("ghost", "md", "w-full justify-start gap-2.5 rounded-2xl !text-[13.5px]")}>
+            <a href={DRIVE_ROOT} onClick={() => trackExamOpen("mock", "完整雲端資料夾")} target="_blank" rel="noreferrer" className={btn("ghost", "md", "w-full justify-start gap-2.5 rounded-2xl !text-[13.5px]")}>
               <ExternalLink className="h-4 w-4" />
               打開完整雲端資料夾
             </a>
@@ -252,6 +278,7 @@ export default function ExamsPage() {
                   {item.sheetShown ? (
                     <a
                       href={item.sheet.url}
+                      onClick={() => trackExamOpen("practice", `自編 ${item.name} · ${item.sheet.label}`)}
                       download={item.sheet.download}
                       className={cn("group flex items-center gap-3 border-b px-4 py-3 text-[14px]", LINE, ROW_HOVER)}
                     >
@@ -268,6 +295,7 @@ export default function ExamsPage() {
                         <span className="w-14 shrink-0 text-[14px] tabular-nums">第 {paper.no} 回</span>
                         <a
                           href={paper.exam.url}
+                          onClick={() => trackExamOpen("practice", `自編 ${item.name} 第 ${paper.no} 回 · 試題`)}
                           download={paper.exam.download}
                           className={cn(btn("soft", "sm"), "min-w-0 flex-1")}
                         >
@@ -275,6 +303,7 @@ export default function ExamsPage() {
                         </a>
                         <a
                           href={paper.answer.url}
+                          onClick={() => trackExamOpen("practice", `自編 ${item.name} 第 ${paper.no} 回 · 解答`)}
                           download={paper.answer.download}
                           className={cn(btn("soft", "sm"), "min-w-0 flex-1")}
                         >
@@ -299,7 +328,8 @@ export default function ExamsPage() {
                   <ul>
                     {items.map((item) => {
                       const open = openId === item.id;
-                      const files = filesByFolder[item.id];
+                      const listed = filesByFolder[item.id] ?? [];
+                      const files = [...listed.filter((file) => !file.group), ...listed.filter((file) => file.group)];
                       return (
                         <li key={item.id} className={cn("border-b last:border-b-0", LINE)}>
                           <button
@@ -316,27 +346,41 @@ export default function ExamsPage() {
                           {open ? (
                             <div className="bg-neutral-50/70 pb-2 dark:bg-white/[0.02]">
                               {!files?.length ? (
-                                <p className="px-4 py-3 text-[13px] text-neutral-500">這個資料夾暫時沒有可下載的檔案。</p>
+                                <a href={driveFolder(item.id)} target="_blank" rel="noreferrer" className="block px-4 py-3 text-[13px] text-accent-600 hover:underline">
+                                  到雲端打開這個資料夾
+                                </a>
                               ) : null}
                               {files?.length ? (
                                 <ul className="divide-y divide-black/[0.06] dark:divide-white/[0.08]">
-                                  {files.map((file) => (
-                                    <li key={file.id}>
-                                      <a
-                                        href={driveDownload(file.id)}
-                                        download={file.name}
-                                        className={cn("group flex items-center gap-3 px-4 py-2.5 text-[14px]", ROW_HOVER)}
-                                      >
-                                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-neutral-500 transition group-hover:bg-accent-500/10 group-hover:text-accent-600 dark:bg-white/[0.06] dark:group-hover:text-accent-300">
-                                          <Download className="h-4 w-4" />
-                                        </span>
-                                        <span className="min-w-0 flex-1 truncate">{file.name}</span>
-                                        <span className="shrink-0 rounded-md bg-white px-1.5 py-0.5 font-mono text-[11px] uppercase text-neutral-500 dark:bg-white/[0.07] dark:text-neutral-400">
-                                          {file.ext || "file"}
-                                        </span>
-                                      </a>
-                                    </li>
-                                  ))}
+                                  {files.map((file, index) => {
+                                    const isFolder = file.ext === "folder";
+                                    const label = file.group ? `${file.group} / ${file.name}` : file.name;
+                                    return (
+                                      <Fragment key={file.id}>
+                                        {file.group && file.group !== files[index - 1]?.group ? (
+                                          <li className="px-4 pb-1.5 pt-3 text-[12.5px] font-semibold text-neutral-500">{file.group}</li>
+                                        ) : null}
+                                        <li>
+                                          <a
+                                            href={isFolder ? driveFolder(file.id) : driveDownload(file.id)}
+                                            download={isFolder ? undefined : file.name}
+                                            target={isFolder ? "_blank" : undefined}
+                                            rel={isFolder ? "noreferrer" : undefined}
+                                            onClick={() => trackExamOpen("mock", `${item.name} · ${label}`)}
+                                            className={cn("group flex items-center gap-3 px-4 py-2.5 text-[14px]", ROW_HOVER)}
+                                          >
+                                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-neutral-500 transition group-hover:bg-accent-500/10 group-hover:text-accent-600 dark:bg-white/[0.06] dark:group-hover:text-accent-300">
+                                              {isFolder ? <ExternalLink className="h-4 w-4" /> : <Download className="h-4 w-4" />}
+                                            </span>
+                                            <span className="min-w-0 flex-1 break-words leading-5">{file.name}</span>
+                                            <span className="shrink-0 rounded-md bg-white px-1.5 py-0.5 font-mono text-[11px] uppercase text-neutral-500 dark:bg-white/[0.07] dark:text-neutral-400">
+                                              {isFolder ? "開啟" : file.ext || "file"}
+                                            </span>
+                                          </a>
+                                        </li>
+                                      </Fragment>
+                                    );
+                                  })}
                                 </ul>
                               ) : null}
                             </div>

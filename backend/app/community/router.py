@@ -55,6 +55,22 @@ class PostCreate(BaseModel):
     group_id: int | None = None
 
 
+class PostUpdate(BaseModel):
+    """Topic, anonymity and group stay fixed after posting."""
+
+    kind: str | None = None
+    board: str | None = None
+    title: str | None = None
+    body: str | None = None
+    highlight: str | None = None
+    book_id: int | None = None
+    hashtags: str | None = None
+    exam_year: str | None = None
+    question_no: str | None = None
+    exam_type: str | None = None
+    score: dict | None = None
+
+
 class CommentCreate(BaseModel):
     body: str
     parent_id: int | None = None
@@ -68,6 +84,7 @@ class ReportIn(BaseModel):
 
 
 class ProfileUpdate(BaseModel):
+    name: str | None = None
     grade: str | None = None
     city: str | None = None
     bio: str | None = None
@@ -227,6 +244,7 @@ def community_posts(
     anonymous: bool | None = None,
     group_id: int | None = None,
     sort: str | None = None,
+    ids: str | None = None,
     db: Session = Depends(get_db),
     viewer: User | None = Depends(optional_auth_user),
 ) -> list[dict]:
@@ -246,6 +264,7 @@ def community_posts(
         anonymous=anonymous,
         group_id=group_id,
         sort=sort,
+        ids=ids,
     )
 
 
@@ -283,6 +302,16 @@ def community_post(
     viewer: User | None = Depends(optional_auth_user),
 ) -> dict:
     return service.get_post(db, post_id, viewer.id if viewer else None)
+
+
+@router.patch("/posts/{post_id}")
+def community_update_post(
+    post_id: int,
+    body: PostUpdate,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_auth_user),
+) -> dict:
+    return service.update_post(db, user, post_id, body.model_dump(exclude_unset=True))
 
 
 @router.delete("/posts/{post_id}", status_code=204)
@@ -432,6 +461,14 @@ def community_me(
     return cohort.my_profile(db, user)
 
 
+@router.get("/me/posts")
+def community_my_posts(
+    db: Session = Depends(get_db),
+    user: User = Depends(require_auth_user),
+) -> list[dict]:
+    return service.list_my_posts(db, user)
+
+
 @router.patch("/me")
 def community_update_me(
     body: ProfileUpdate,
@@ -441,6 +478,7 @@ def community_update_me(
     return cohort.update_my_profile(
         db,
         user,
+        name=body.name,
         grade=body.grade,
         city=body.city,
         bio=body.bio,

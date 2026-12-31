@@ -131,6 +131,7 @@ from app.services.ollama_health import check_ollama_health
 from app.services.progress import get_progress
 from app.community.router import router as community_router
 from app.routers.workflows import router as workflow_router
+from app.routers.usage import router as usage_router
 from app.services.vision import VisionService
 from app.vision.exceptions import InvalidImageError, VisionError
 from app.vision.base import VisionProvider
@@ -139,6 +140,7 @@ import time
 router = APIRouter()
 router.include_router(community_router)
 router.include_router(workflow_router)
+router.include_router(usage_router)
 
 
 @router.get("/health", response_model=HealthResponse)

@@ -19,5 +19,10 @@ def is_demo_user(user: User | None) -> bool:
 
 
 def demo_user_ids(db: Session) -> set[int]:
+    cached = db.info.get("demo_user_ids")
+    if cached is not None:
+        return cached
     rows = db.query(User.id).filter(User.email.like(SEED_EMAIL_LIKE)).all()
-    return {int(row[0]) for row in rows}
+    ids = {int(row[0]) for row in rows}
+    db.info["demo_user_ids"] = ids
+    return ids

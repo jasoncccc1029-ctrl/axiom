@@ -552,8 +552,10 @@ class CommunityPost(Base):
     group_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
+    edited_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
     author = relationship("User")
+    book = relationship("ReferenceBook")
     comments = relationship(
         "CommunityComment", back_populates="post", cascade="all, delete-orphan"
     )
@@ -783,6 +785,73 @@ class FeedbackNote(Base):
     page: Mapped[str] = mapped_column(String(160), default="")
     contact: Mapped[str] = mapped_column(String(120), default="")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+
+class UsageVisit(Base):
+    """One browser-tab visit. Used to see who came, how long they stayed, and where they left."""
+
+    __tablename__ = "usage_visits"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    visit_id: Mapped[str] = mapped_column(String(64), unique=True, nullable=False, index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    account_kind: Mapped[str] = mapped_column(String(16), default="guest", index=True)
+    entry_path: Mapped[str] = mapped_column(String(160), default="/")
+    exit_path: Mapped[str] = mapped_column(String(160), default="/")
+    device: Mapped[str] = mapped_column(String(16), default="computer")
+    locale: Mapped[str] = mapped_column(String(16), default="zh-Hant")
+    theme: Mapped[str] = mapped_column(String(16), default="dark")
+    # Referrer host, utm_source, or "direct". Empty for visits recorded before sources existed.
+    source: Mapped[str] = mapped_column(String(80), default="", server_default="")
+    duration_ms: Mapped[int] = mapped_column(Integer, default=0)
+    started_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class UsagePage(Base):
+    """Time spent on one path during a visit."""
+
+    __tablename__ = "usage_pages"
+    __table_args__ = (Index("ix_usage_pages_visit_started", "visit_id", "started_at"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    visit_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    path: Mapped[str] = mapped_column(String(160), nullable=False)
+    page_group: Mapped[str] = mapped_column(String(24), default="other", index=True)
+    page_view_id: Mapped[str] = mapped_column(String(64), default="", server_default="")
+    duration_ms: Mapped[int] = mapped_column(Integer, default=0)
+    started_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class UsageEvent(Base):
+    """One action inside a visit, such as opening an exam paper."""
+
+    __tablename__ = "usage_events"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    visit_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    kind: Mapped[str] = mapped_column(String(24), nullable=False)
+    category: Mapped[str] = mapped_column(String(24), default="")
+    target: Mapped[str] = mapped_column(String(160), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+
+
+class UsageDay(Base):
+    """Calendar day a visitor came back. Dates are Asia/Taipei."""
+
+    __tablename__ = "usage_days"
+    __table_args__ = (UniqueConstraint("user_id", "day", name="uq_usage_days_user_day"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    day: Mapped[date] = mapped_column(Date, nullable=False, index=True)
+    account_kind: Mapped[str] = mapped_column(String(16), default="guest")
+    visit_count: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
 
 class ResourceItem(Base):

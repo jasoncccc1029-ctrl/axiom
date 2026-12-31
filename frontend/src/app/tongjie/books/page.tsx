@@ -7,7 +7,7 @@ import { AxiomMark } from "@/components/brand/AxiomMark";
 import { BookCover } from "@/components/tongjie/BookCover";
 import { useTongjieChrome } from "@/components/tongjie/chrome";
 import { Chip, ChipRow, EmptyState, GLASS, HeaderCollapseButton, LINE, StickyHeader, Tabs } from "@/components/tongjie/ui";
-import { byExpertRank, bySoldRank, listBooks, shopeeBuyUrl, SUBJECTS, type Book } from "@/lib/community";
+import { byExpertRank, bySoldRank, listBooks, readSessionJson, shopeeBuyUrl, SUBJECTS, writeSessionJson, type Book } from "@/lib/community";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { ExternalLink, LibraryBig } from "lucide-react";
@@ -81,9 +81,9 @@ function Podium({ books, hot }: { books: Book[]; hot: boolean }) {
         {books.slice(0, 3).map((book, index) => (
           <div key={book.id} className="min-w-0">
             <Link href={`/tongjie/books/${book.id}`} className="group block min-w-0">
-              <div className="relative">
-                <BookCover title={book.title} publisher={book.publisher} subject={book.subject} palette={book.palette} cover={book.cover} className="w-full transition duration-200 group-hover:-translate-y-0.5" />
-                <span className="absolute left-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[12px] font-semibold text-neutral-950 shadow-sm dark:bg-neutral-900 dark:text-white">
+              <div className="relative overflow-visible">
+                <BookCover title={book.title} publisher={book.publisher} subject={book.subject} palette={book.palette} cover={book.cover} className="w-full" />
+                <span className="absolute left-2 top-2 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-white text-[12px] font-semibold text-neutral-950 shadow-sm dark:bg-neutral-900 dark:text-white">
                   {index + 1}
                 </span>
               </div>
@@ -108,7 +108,7 @@ function Row({ book, rank, hot }: { book: Book; rank: number | null; hot: boolea
   return (
     <li className={cn("border-t", LINE)}>
       <div className="flex gap-3.5 px-4 py-4 transition-colors duration-150 hover:bg-neutral-50 dark:hover:bg-white/[0.03]">
-        <Link href={`/tongjie/books/${book.id}`} className="flex min-w-0 flex-1 gap-3.5">
+        <Link href={`/tongjie/books/${book.id}`} className="flex min-w-0 flex-1 gap-3.5 overflow-visible">
           <span
             className={`w-7 shrink-0 pt-1 text-center font-mono text-[18px] font-bold tabular-nums ${tone ? tone.text : "text-neutral-300 dark:text-neutral-700"}`}
           >
@@ -159,6 +159,7 @@ function BookRankInner() {
   const router = useRouter();
   const [all, setAll] = useState<Book[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [visibleCount, setVisibleCount] = useState(24);
 
   const listParam = params.get("list") || "all";
   const list: ListId = LISTS.some((item) => item.id === listParam) ? (listParam as ListId) : "all";
@@ -188,8 +189,13 @@ function BookRankInner() {
   }
 
   useEffect(() => {
+    const cached = readSessionJson<Book[]>("axiom_books_v1");
+    if (cached && cached.length > 0) setAll(cached);
     void listBooks()
-      .then(setAll)
+      .then((rows) => {
+        setAll(rows);
+        writeSessionJson("axiom_books_v1", rows);
+      })
       .catch((err) => setError(err instanceof Error ? err.message : "載入失敗"));
   }, []);
 
@@ -200,6 +206,10 @@ function BookRankInner() {
       .filter((book) => active.match(book) && (subject === "全部" || book.subject === subject) && (active.id !== "school" || inGrade(book.title, grade)))
       .sort(byExpertRank);
   }, [all, active, subject, grade]);
+
+  useEffect(() => {
+    setVisibleCount(24);
+  }, [list, subject, grade, hot]);
   const hotList = useMemo(() => [...shown].sort(bySoldRank), [shown]);
   const ranked = hot ? hotList : shown;
   const fresh: Book[] = [];
@@ -285,10 +295,22 @@ function BookRankInner() {
 
       {ranked.length > 3 ? (
         <ol>
-          {ranked.slice(3).map((book, index) => (
+          {ranked.slice(3, visibleCount).map((book, index) => (
             <Row key={book.id} book={book} rank={index + 4} hot={hot} />
           ))}
         </ol>
+      ) : null}
+
+      {ranked.length > visibleCount ? (
+        <div className="px-4 py-6">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((count) => count + 24)}
+            className="flex h-11 w-full items-center justify-center rounded-full border border-black/[0.08] bg-white text-[14px] font-semibold text-neutral-800 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-neutral-100"
+          >
+            再看 {Math.min(24, ranked.length - visibleCount)} 本
+          </button>
+        </div>
       ) : null}
 
       {fresh.length > 0 ? (

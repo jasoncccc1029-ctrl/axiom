@@ -37,7 +37,7 @@ export default function EssaysPage() {
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              placeholder="搜尋題目或內容，例如 手機、家人"
+              placeholder="搜尋題目或內容，例如 人工智慧、掌聲"
               className={cn(FIELD, "pl-10")}
             />
           </div>
@@ -76,7 +76,7 @@ export default function EssaysPage() {
         })}
       </ul>
       <p className="px-4 py-6 text-[12px] leading-5 text-neutral-400">
-        這些文章是為 Axiom community 寫的練習文，不是歷屆閱卷範文，沒有官方分數。拿來看結構就好，寫的時候用自己的例子。
+        這裡有知性題 24 篇、情意題 24 篇。這些文章是為 Axiom community 寫的練習文，不是歷屆閱卷範文，沒有官方分數。先掌握每篇的寫法重點，寫的時候用自己的例子。
       </p>
     </div>
   );

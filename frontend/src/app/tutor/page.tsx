@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ErrorState, LoadingBlock, UploadProgress } from "@/components/ui/States";
 import { useToast } from "@/components/ui/Toast";
 import { FileUploader } from "@/components/learning/FileUploader";
+import { useVisionAvailable } from "@/lib/vision";
 import { ProblemConfirmation } from "@/components/learning/ProblemConfirmation";
 import { TeachingModeSelector } from "@/components/learning/TeachingModeSelector";
 import { BrainSelector } from "@/components/learning/BrainSelector";
@@ -77,6 +78,7 @@ export default function TutorPage() {
     imageName?: string;
   } | null>(null);
   const [turns, setTurns] = useState<ChatTurn[]>([]);
+  const visionAvailable = useVisionAvailable();
   const [image, setImage] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [imageError, setImageError] = useState<string | null>(null);
@@ -1057,13 +1059,15 @@ export default function TutorPage() {
                   disabled={sending || analyzing}
                 />
                 <div className="flex flex-wrap items-center gap-2 px-1 pb-1 pt-0.5">
-                  <FileUploader
-                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
-                    onSelect={(file) => void handlePickImage(file)}
-                    disabled={sending || analyzing}
-                    label={t("tutor.attach")}
-                    iconOnly
-                  />
+                  {visionAvailable ? (
+                    <FileUploader
+                      accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                      onSelect={(file) => void handlePickImage(file)}
+                      disabled={sending || analyzing}
+                      label={t("tutor.attach")}
+                      iconOnly
+                    />
+                  ) : null}
                   <TeachingModeSelector value={mode} onChange={setMode} disabled={sending} />
                   <BrainSelector
                     value={brain}

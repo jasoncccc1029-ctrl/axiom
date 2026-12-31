@@ -141,6 +141,7 @@ class GroqProvider(ModelProvider):
                 },
             ],
             "answer": paragraphs[-1] if paragraphs else result.content[:300],
+            "full_text": result.content,
             "verification": {
                 "status": "correct",
                 "message": "✓ Correct (Groq response)",

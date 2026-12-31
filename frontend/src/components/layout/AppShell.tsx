@@ -6,6 +6,7 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { GlassRoot } from "@/components/layout/GlassRoot";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
+import { UsageTracker } from "@/components/layout/UsageTracker";
 import { ToastProvider } from "@/components/ui/Toast";
 import { AuthProvider } from "@/lib/auth";
 import { LocaleProvider } from "@/lib/i18n";
@@ -38,7 +39,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const tongjie = pathname.startsWith("/tongjie");
   const marketing = pathname === "/" || pathname === "/login";
-  const standalone = marketing || tongjie;
+  const standalone = marketing || tongjie || pathname.startsWith("/internal");
 
   return (
     <ThemeProvider>
@@ -46,6 +47,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <AuthProvider>
           <ToastProvider>
             <GlassRoot atmosphere={marketing}>
+              <UsageTracker />
               {standalone ? children : <ShellBody>{children}</ShellBody>}
               <CommandPalette />
             </GlassRoot>

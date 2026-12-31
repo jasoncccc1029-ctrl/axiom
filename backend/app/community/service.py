@@ -7,8 +7,8 @@ from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 from fastapi import HTTPException
-from sqlalchemy import func, or_
-from sqlalchemy.orm import Session
+from sqlalchemy import func, or_, select
+from sqlalchemy.orm import Session, joinedload
 
 from app.config import settings
 from app.community.catalog import (
@@ -25,6 +25,7 @@ from app.community.catalog import (
 )
 from app.community.catalog_recs import rec_for
 from app.community.demo import demo_user_ids, is_demo_user
+from app.community.read_cache import cache_get, cache_set
 from app.models import (
     BookVote,
     CommunityComment,
@@ -126,12 +127,12 @@ def seed_community(db: Session) -> None:
     if db.get(User, author_id) is None:
         return
     existing_books = {
-        row[0]
-        for row in db.query(ReferenceBook.seed_key).filter(ReferenceBook.seed_key.isnot(None))
+        row.seed_key: row
+        for row in db.query(ReferenceBook).filter(ReferenceBook.seed_key.isnot(None))
     }
     for item in SEED_BOOKS:
-        if item["seed_key"] in existing_books:
-            row = db.query(ReferenceBook).filter(ReferenceBook.seed_key == item["seed_key"]).one()
+        row = existing_books.get(str(item["seed_key"]))
+        if row is not None:
             row.title = str(item["title"])
             row.publisher = str(item["publisher"])
             row.stage = str(item["stage"])
@@ -150,12 +151,12 @@ def seed_community(db: Session) -> None:
             )
         )
     existing_posts = {
-        row[0]
-        for row in db.query(CommunityPost.seed_key).filter(CommunityPost.seed_key.isnot(None))
+        row.seed_key: row
+        for row in db.query(CommunityPost).filter(CommunityPost.seed_key.isnot(None))
     }
     for item in SEED_POSTS:
-        if item["seed_key"] in existing_posts:
-            old = db.query(CommunityPost).filter(CommunityPost.seed_key == item["seed_key"]).one()
+        old = existing_posts.get(str(item["seed_key"]))
+        if old is not None:
             old.title = str(item["title"])
             old.body = str(item["body"])
             continue
@@ -182,6 +183,9 @@ def seed_community(db: Session) -> None:
 
 
 def _vote_map(db: Session) -> dict[int, tuple[float, int]]:
+    cached = db.info.get("vote_map")
+    if cached is not None:
+        return cached
     query = db.query(
         BookVote.book_id,
         func.avg(BookVote.score),
@@ -191,7 +195,9 @@ def _vote_map(db: Session) -> dict[int, tuple[float, int]]:
     if seeded:
         query = query.filter(~BookVote.user_id.in_(seeded))
     rows = query.group_by(BookVote.book_id)
-    return {book_id: (float(avg or 0), int(count or 0)) for book_id, avg, count in rows}
+    stats = {book_id: (float(avg or 0), int(count or 0)) for book_id, avg, count in rows}
+    db.info["vote_map"] = stats
+    return stats
 
 
 def _shopee_url(book: ReferenceBook) -> str:
@@ -235,6 +241,11 @@ def _book_out(
 
 
 def list_books(db: Session, subject: str | None, viewer_id: int | None) -> list[dict]:
+    cache_key = f"books:{subject or ''}"
+    if viewer_id is None:
+        cached = cache_get(cache_key)
+        if cached is not None:
+            return cached
     query = db.query(ReferenceBook)
     if subject:
         _require_choice(subject, SUBJECTS, "科目")
@@ -254,7 +265,10 @@ def list_books(db: Session, subject: str | None, viewer_id: int | None) -> list[
         mine = {book_id: score for book_id, score in rows}
     subject_rank = {name: index for index, name in enumerate(SUBJECTS)}
     books.sort(key=lambda book: _expert_sort_key(book, stats, subject_rank))
-    return [_book_out(book, stats.get(book.id, (0.0, 0)), mine.get(book.id)) for book in books]
+    payload = [_book_out(book, stats.get(book.id, (0.0, 0)), mine.get(book.id)) for book in books]
+    if viewer_id is None:
+        cache_set(cache_key, payload)
+    return payload
 
 
 def get_book(db: Session, book_id: int, viewer_id: int | None) -> dict:
@@ -357,7 +371,23 @@ def vote_book(db: Session, user: User, book_id: int, score: int) -> dict:
     return _book_out(book, stats, score)
 
 
-COVER_CACHE = "20261228a"
+COVER_CACHE = "20261230a"
+
+_COVER_BY_TITLE: dict[str, str] = {}
+_COVER_PREFIXES: list[tuple[str, str]] = []
+
+
+def _cover_index() -> None:
+    if _COVER_BY_TITLE or _COVER_PREFIXES:
+        return
+    for item in SEED_BOOKS:
+        seed = str(item["seed_key"])
+        path = COVERS.get(seed)
+        if not path:
+            continue
+        title = str(item["title"])
+        _COVER_BY_TITLE[title] = path
+        _COVER_PREFIXES.append((title, path))
 
 
 def _cover_url(path: str) -> str:
@@ -369,12 +399,15 @@ def _cover_for(book: ReferenceBook) -> str | None:
     key = book.seed_key or ""
     if key in COVERS:
         return _cover_url(COVERS[key])
+    _cover_index()
     title = book.title or ""
-    for item in SEED_BOOKS:
-        seed = str(item["seed_key"])
-        known = str(item["title"])
-        if seed in COVERS and (title == known or title.startswith(known) or known.startswith(title[:10])):
-            return _cover_url(COVERS[seed])
+    exact = _COVER_BY_TITLE.get(title)
+    if exact:
+        return _cover_url(exact)
+    prefix = title[:10]
+    for known, path in _COVER_PREFIXES:
+        if title.startswith(known) or known.startswith(prefix):
+            return _cover_url(path)
     return None
 
 
@@ -481,24 +514,48 @@ def _post_out(
 
 
 def _books_for(db: Session, posts: list[CommunityPost]) -> dict[int, dict]:
-    ids = [post.book_id for post in posts if post.book_id]
-    if not ids:
+    found: dict[int, ReferenceBook] = {}
+    missing: list[int] = []
+    for post in posts:
+        if not post.book_id:
+            continue
+        book = post.__dict__.get("book")
+        if isinstance(book, ReferenceBook):
+            found[book.id] = book
+        elif post.book_id not in found:
+            missing.append(post.book_id)
+    if missing:
+        for book in db.query(ReferenceBook).filter(ReferenceBook.id.in_(missing)).all():
+            found[book.id] = book
+    if not found:
         return {}
     stats = _vote_map(db)
-    found = db.query(ReferenceBook).filter(ReferenceBook.id.in_(ids)).all()
-    return {book.id: _book_out(book, stats.get(book.id, (0.0, 0)), None) for book in found}
+    return {book.id: _book_out(book, stats.get(book.id, (0.0, 0)), None) for book in found.values()}
 
 
-def _decorate_posts(db: Session, posts: list[CommunityPost], viewer_id: int | None) -> list[dict]:
+def _decorate_posts(
+    db: Session,
+    posts: list[CommunityPost],
+    viewer_id: int | None,
+    counts: tuple[dict[int, int], dict[int, int]] | None = None,
+) -> list[dict]:
     from app.community.cohort import apply_anonymous, bookmarked_ids, parse_score_json
 
     ids = [post.id for post in posts]
-    likes, comments = _counts(db, ids)
+    likes, comments = counts if counts is not None else _counts(db, ids)
     liked = _liked_ids(db, ids, viewer_id)
     saved = bookmarked_ids(db, ids, viewer_id)
     author_ids = list({post.author_id for post in posts})
     profiles = _profiles(db, author_ids)
-    authors = {row.id: row for row in db.query(User).filter(User.id.in_(author_ids or [0])).all()}
+    authors = {
+        post.author_id: post.author
+        for post in posts
+        if post.__dict__.get("author") is not None
+    }
+    missing_authors = [author_id for author_id in author_ids if author_id not in authors]
+    if missing_authors:
+        for row in db.query(User).filter(User.id.in_(missing_authors)).all():
+            authors[row.id] = row
     books = _books_for(db, posts)
     out = []
     for post in posts:
@@ -516,6 +573,38 @@ def _decorate_posts(db: Session, posts: list[CommunityPost], viewer_id: int | No
         data["demo"] = bool(post.editorial) or is_demo_user(authors.get(post.author_id))
         out.append(apply_anonymous(data, post, viewer_id))
     return out
+
+
+def _load_posts(query, *, limit: int) -> tuple[list[CommunityPost], dict[int, int], dict[int, int]]:
+    like_count_col = (
+        select(func.count(PostLike.id))
+        .where(PostLike.post_id == CommunityPost.id)
+        .correlate(CommunityPost)
+        .scalar_subquery()
+    )
+    comment_count_col = (
+        select(func.count(CommunityComment.id))
+        .where(
+            CommunityComment.post_id == CommunityPost.id,
+            CommunityComment.hidden.is_(False),
+        )
+        .correlate(CommunityPost)
+        .scalar_subquery()
+    )
+    rows = (
+        query.options(
+            joinedload(CommunityPost.author),
+            joinedload(CommunityPost.book),
+        )
+        .add_columns(like_count_col, comment_count_col)
+        .order_by(CommunityPost.created_at.desc(), CommunityPost.id.desc())
+        .limit(limit)
+        .all()
+    )
+    posts = [row[0] for row in rows]
+    likes = {row[0].id: int(row[1] or 0) for row in rows}
+    comments = {row[0].id: int(row[2] or 0) for row in rows}
+    return posts, likes, comments
 
 
 def list_posts(
@@ -536,10 +625,16 @@ def list_posts(
     anonymous: bool | None = None,
     group_id: int | None = None,
     sort: str | None = None,
+    ids: str | None = None,
 ) -> list[dict]:
     from app.community.catalog import POST_TOPICS
 
     query = db.query(CommunityPost).filter(CommunityPost.hidden.is_(False))
+    if ids is not None:
+        wanted = [int(part) for part in ids.split(",")[:limit] if part.strip().isascii() and part.strip().isdigit() and len(part.strip()) <= 9]
+        if not wanted:
+            return []
+        query = query.filter(CommunityPost.id.in_(wanted))
     if kind:
         query = query.filter(CommunityPost.kind == _require_choice(kind, POST_KINDS, "類型"))
     if board:
@@ -571,13 +666,30 @@ def list_posts(
     if text:
         like = f"%{text}%"
         query = query.filter(or_(CommunityPost.title.like(like), CommunityPost.body.like(like), CommunityPost.hashtags.like(like)))
+    cache_key = (
+        f"posts:{kind or ''}:{board or ''}:{q or ''}:{author or ''}:{book_id or ''}:"
+        f"{topic or ''}:{hashtag or ''}:{exam_year or ''}:{question_no or ''}:"
+        f"{exam_type or ''}:{anonymous}:{group_id or ''}:{sort or ''}:{ids or ''}:{limit}"
+    )
+    if viewer_id is None:
+        cached = cache_get(cache_key)
+        if cached is not None:
+            return cached
+    posts, likes, comments = _load_posts(query, limit=limit)
+    decorated = _decorate_posts(db, posts, viewer_id, counts=(likes, comments))
     if sort == "hot":
-        posts = query.order_by(CommunityPost.created_at.desc(), CommunityPost.id.desc()).limit(limit).all()
-        decorated = _decorate_posts(db, posts, viewer_id)
         decorated.sort(key=lambda item: (item["like_count"] + item["comment_count"], item["created_at"] or ""), reverse=True)
-        return decorated
-    posts = query.order_by(CommunityPost.created_at.desc(), CommunityPost.id.desc()).limit(limit).all()
-    return _decorate_posts(db, posts, viewer_id)
+    if viewer_id is None:
+        cache_set(cache_key, decorated)
+    return decorated
+
+
+def list_my_posts(db: Session, user: User, limit: int = 200) -> list[dict]:
+    query = db.query(CommunityPost).filter(
+        CommunityPost.author_id == user.id, CommunityPost.hidden.is_(False)
+    )
+    posts, likes, comments = _load_posts(query, limit=limit)
+    return _decorate_posts(db, posts, user.id, counts=(likes, comments))
 
 
 def get_profile(db: Session, handle: str) -> dict:
@@ -585,7 +697,15 @@ def get_profile(db: Session, handle: str) -> dict:
     if profile is None:
         raise HTTPException(status_code=404, detail="找不到這個人")
     user = db.query(User).filter(User.id == profile.user_id).one()
-    post_count = db.query(CommunityPost).filter(CommunityPost.author_id == profile.user_id).count()
+    post_count = (
+        db.query(CommunityPost)
+        .filter(
+            CommunityPost.author_id == profile.user_id,
+            CommunityPost.anonymous.is_(False),
+            CommunityPost.hidden.is_(False),
+        )
+        .count()
+    )
     return {
         "handle": profile.handle,
         "name": user.name,
@@ -697,12 +817,88 @@ def get_post(db: Session, post_id: int, viewer_id: int | None) -> dict:
     return data
 
 
+def _auto_title(body: str) -> str:
+    return " ".join(body.strip().split("\n")[0][:40].split())
+
+
+def update_post(db: Session, user: User, post_id: int, changes: dict) -> dict:
+    import json
+
+    from app.community.catalog import EXAM_TYPES
+    from app.community.cohort import normalize_hashtags, parse_score_json
+
+    post = db.get(CommunityPost, post_id)
+    if post is None:
+        raise HTTPException(status_code=404, detail="找不到這篇文章")
+    if post.editorial or post.author_id != user.id:
+        raise HTTPException(status_code=403, detail="只能編輯自己的文章")
+    if post.hidden:
+        raise HTTPException(status_code=403, detail="這篇文章已被隱藏，無法編輯")
+
+    given = {key: value for key, value in changes.items() if value is not None}
+    updates: dict = {}
+    if "kind" in given:
+        updates["kind"] = _require_choice(given["kind"], POST_KINDS, "類型")
+    if "board" in given:
+        updates["board"] = _require_choice(given["board"], BOARDS, "看板")
+    body_text = _plain(given["body"], limit=4000, empty="請填內文") if "body" in given else post.body
+    updates["body"] = body_text
+    if "title" in given:
+        updates["title"] = _line(given["title"], limit=80, empty="請填標題")
+    elif body_text != post.body and post.title == _auto_title(post.body):
+        updates["title"] = _auto_title(body_text)
+    if "hashtags" in given:
+        updates["hashtags"] = normalize_hashtags(given["hashtags"], body_text)
+    elif body_text != post.body:
+        updates["hashtags"] = normalize_hashtags(post.hashtags or "", body_text)
+    for key, limit in (("highlight", 40), ("exam_year", 8), ("question_no", 20)):
+        if key in given:
+            updates[key] = _optional_line(given[key], limit=limit)
+    if "exam_type" in given:
+        updates["exam_type"] = _require_choice(given["exam_type"], EXAM_TYPES, "題型")
+    if "book_id" in changes:
+        book_id = changes["book_id"]
+        if book_id is not None and db.get(ReferenceBook, book_id) is None:
+            raise HTTPException(status_code=404, detail="找不到這本書")
+        updates["book_id"] = book_id
+    if "score" in given:
+        score_data = parse_score_json(given["score"])
+        if post.topic == "成績" and not score_data:
+            raise HTTPException(status_code=400, detail="分享成績時請至少填一科分數")
+        if score_data != parse_score_json(post.score_json):
+            updates["score_json"] = json.dumps(score_data, ensure_ascii=False)
+
+    changed = {key: value for key, value in updates.items() if (getattr(post, key) or "") != (value or "")}
+    if changed:
+        for key, value in changed.items():
+            setattr(post, key, value)
+        post.edited_at = utcnow()
+        db.commit()
+        db.refresh(post)
+    return _decorate_posts(db, [post], user.id)[0]
+
+
+def _drop_reports(db: Session, target_type: str, target_ids: list[int]) -> None:
+    # SQLite can reuse ids, so stale reports must not follow a new item.
+    from app.models import CommunityReport
+
+    if target_ids:
+        db.query(CommunityReport).filter(
+            CommunityReport.target_type == target_type, CommunityReport.target_id.in_(target_ids)
+        ).delete(synchronize_session=False)
+
+
 def delete_post(db: Session, user: User, post_id: int) -> None:
+    from app.models import CommunityBookmark
+
     post = db.get(CommunityPost, post_id)
     if post is None:
         raise HTTPException(status_code=404, detail="找不到這篇文章")
     if post.editorial or post.author_id != user.id:
         raise HTTPException(status_code=403, detail="只能刪除自己的文章")
+    db.query(CommunityBookmark).filter(CommunityBookmark.post_id == post.id).delete(synchronize_session=False)
+    _drop_reports(db, "post", [post.id])
+    _drop_reports(db, "comment", [comment.id for comment in post.comments])
     db.delete(post)
     db.commit()
 
@@ -747,6 +943,11 @@ def delete_comment(db: Session, user: User, comment_id: int) -> None:
         raise HTTPException(status_code=404, detail="找不到這則留言")
     if comment.author_id != user.id:
         raise HTTPException(status_code=403, detail="只能刪除自己的留言")
+    # Keep other people's replies when the comment they answered is removed.
+    db.query(CommunityComment).filter(CommunityComment.parent_id == comment.id).update(
+        {CommunityComment.parent_id: comment.parent_id}, synchronize_session=False
+    )
+    _drop_reports(db, "comment", [comment.id])
     db.delete(comment)
     db.commit()
 
@@ -882,13 +1083,37 @@ def delete_task(db: Session, user_id: int, task_id: int) -> None:
     db.commit()
 
 
+def _top_books(db: Session, viewer_id: int | None, limit: int = 5) -> list[dict]:
+    books = db.query(ReferenceBook).all()
+    stats = _vote_map(db)
+    mine: dict[int, int] = {}
+    if viewer_id is not None and books:
+        rows = (
+            db.query(BookVote.book_id, BookVote.score)
+            .filter(
+                BookVote.user_id == viewer_id,
+                BookVote.book_id.in_([book.id for book in books]),
+            )
+            .all()
+        )
+        mine = {book_id: score for book_id, score in rows}
+    subject_rank = {name: index for index, name in enumerate(SUBJECTS)}
+    books.sort(key=lambda book: _expert_sort_key(book, stats, subject_rank))
+    return [_book_out(book, stats.get(book.id, (0.0, 0)), mine.get(book.id)) for book in books[:limit]]
+
+
 def home(db: Session, user_id: int, viewer_id: int | None) -> dict:
-    books = list_books(db, None, viewer_id)[:5]
+    cache_key = f"home:{user_id}:{viewer_id or 0}"
+    if viewer_id is None:
+        cached = cache_get(cache_key)
+        if cached is not None:
+            return cached
+    books = _top_books(db, viewer_id, 5)
     posts = list_posts(db, kind="board", board=None, viewer_id=viewer_id, limit=4)
     advice = list_posts(db, kind="advice", board=None, viewer_id=viewer_id, limit=3)
     tasks = list_tasks(db, user_id)
     open_tasks = [task for task in tasks if not task["done"]]
-    return {
+    payload = {
         "exam": exam_snapshot(),
         "subjects": list(SUBJECTS),
         "boards": list(BOARDS),
@@ -899,3 +1124,6 @@ def home(db: Session, user_id: int, viewer_id: int | None) -> dict:
         "plan_open_count": len(open_tasks),
         "plan_preview": open_tasks[:4],
     }
+    if viewer_id is None:
+        cache_set(cache_key, payload)
+    return payload

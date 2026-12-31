@@ -727,14 +727,7 @@ html:not(.axiom-flow) .glass-float::after {
 .tj *::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .tj-fade > *, .tj-skel { animation: none; }
-  .axiom-loader,
-  .axiom-loader-halo,
-  .axiom-loader-orbit,
-  .axiom-loader-draw,
-  .axiom-loader-mark,
-  .axiom-loader-sheen,
-  .axiom-loader-word i,
-  .axiom-loader-scan::after { animation: none; }
+  .axiom-loader-ring { animation: none; }
 }
 
 @keyframes tj-bar { from { transform: scaleX(0); } }
@@ -839,6 +832,15 @@ html:not(.axiom-flow) .glass-float::after {
 .tj-metal-shine:active::after {
   animation: tj-metal-shine-pass 720ms ease;
 }
+.tj-metal-shine-hover::after {
+  animation: none;
+  opacity: 0;
+}
+.tj-metal-shine-hover:hover::after,
+.tj-metal-shine-hover:focus-visible::after,
+.tj-metal-shine-hover:active::after {
+  animation: tj-metal-shine-pass 720ms ease;
+}
 
 @keyframes tj-sheet {
   from { opacity: 0; transform: translateY(24px) scale(0.985); }
@@ -854,6 +856,19 @@ html:not(.axiom-flow) .glass-float::after {
 .tj-cover-hold {
   animation: tj-cover-hold 180ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   transform-origin: center center;
+}
+.tj-book-cover {
+  transform-origin: center center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.tj-book-cover:hover {
+  z-index: 2;
+  transform: scale(1.08);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.22);
+}
+.tj-cover-hold .tj-book-cover:hover {
+  transform: none;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
 }
 .quiz-hero {
   background:
@@ -877,13 +892,17 @@ html:not(.axiom-flow) .glass-float::after {
 .tj-num { font-variant-numeric: tabular-nums; }
 .tj ::selection { background: rgba(139, 158, 255, 0.28); }
 
-html:has(.landing-lift) {
-  background: #eef6ff;
+html:has(.landing-lift),
+html.axiom-flow:has(.landing-lift),
+html.axiom-flow.dark:has(.landing-lift) {
+  background: #d4e9ff;
   color-scheme: light;
   scrollbar-width: none;
 }
-html:has(.landing-lift) body {
-  background: #eef6ff;
+html:has(.landing-lift) body,
+html.axiom-flow:has(.landing-lift) body,
+html.axiom-flow.dark:has(.landing-lift) body {
+  background: #d4e9ff;
   color: #121317;
   scrollbar-width: none;
 }
@@ -905,10 +924,11 @@ html:has(.landing-lift) .glass-atmosphere {
   color: #121317;
   background:
     radial-gradient(62% 48% at 78% 8%, rgba(96, 168, 255, 0.55), transparent 64%),
-    radial-gradient(50% 40% at 12% 18%, rgba(255, 255, 255, 0.92), transparent 70%),
-    linear-gradient(180deg, #f7fbff 0%, #e7f3ff 38%, #f4f8fc 100%);
-  background-size: 160% 160%, 150% 150%, 100% 100%;
-  background-position: 80% 0%, 10% 20%, 0 0;
+    radial-gradient(50% 40% at 12% 18%, rgba(255, 255, 255, 0.72), transparent 70%),
+    radial-gradient(88% 42% at 50% 100%, rgba(78, 154, 255, 0.5), transparent 70%),
+    linear-gradient(180deg, #f3f9ff 0%, #d7ebff 48%, #c5e2ff 100%);
+  background-size: 160% 160%, 150% 150%, 140% 70%, 100% 100%;
+  background-position: 80% 0%, 10% 20%, 50% 100%, 0 0;
   animation: lift-wash 12s ease-in-out infinite alternate;
 }
 .landing-lift > .glass-nav,
@@ -995,7 +1015,8 @@ html:has(.landing-lift) .glass-atmosphere {
   background: rgba(18, 19, 23, 0.05);
   color: #121317;
 }
-.landing-lift footer {
+.landing-lift footer,
+html.dark .landing-lift footer {
   border-top-color: rgba(18, 19, 23, 0.08);
   background: transparent;
   color: rgba(18, 19, 23, 0.48);
@@ -1395,12 +1416,12 @@ html:has(.landing-lift) .glass-atmosphere {
   justify-content: center;
   gap: 0.02em;
   overflow: visible;
-  padding: 18px 8px 0;
+  padding: 52px 8px 80px;
   color: #121317;
   font-size: clamp(5.4rem, 22vw, 15.5rem);
   font-weight: 650;
   letter-spacing: -0.08em;
-  line-height: 0.78;
+  line-height: 1;
   user-select: none;
 }
 .lift-letter {
@@ -1422,8 +1443,8 @@ html:has(.landing-lift) .glass-atmosphere {
   transform: translate3d(0, -18px, 0) scale(1.06);
 }
 @keyframes lift-wash {
-  from { background-position: 88% -6%, 4% 24%, 0 0; }
-  to { background-position: 8% 28%, 92% -4%, 0 0; }
+  from { background-position: 88% -6%, 4% 24%, 38% 108%, 0 0; }
+  to { background-position: 8% 28%, 92% -4%, 64% 92%, 0 0; }
 }
 @keyframes lift-flow-a {
   0% { transform: translate3d(20%, -12%, 0) scale(1); }
@@ -1523,45 +1544,8 @@ html:has(.landing-lift) .glass-atmosphere {
   0% { background-position: 120% 0; }
   100% { background-position: -120% 0; }
 }
-@keyframes axiom-orbit {
+@keyframes axiom-spin {
   to { transform: rotate(360deg); }
-}
-@keyframes axiom-sheen {
-  0% { transform: translateX(-150%) rotate(18deg); opacity: 0; }
-  18% { opacity: 1; }
-  100% { transform: translateX(150%) rotate(18deg); opacity: 0; }
-}
-@keyframes axiom-breathe {
-  0%, 100% { transform: scale(0.88); opacity: 0.32; }
-  50% { transform: scale(1.16); opacity: 0.95; }
-}
-@keyframes axiom-draw {
-  from { stroke-dashoffset: 92; opacity: 1; }
-  to { stroke-dashoffset: 0; opacity: 1; }
-}
-@keyframes axiom-draw-out {
-  to { opacity: 0; }
-}
-@keyframes axiom-mark-in {
-  from { transform: scale(0.92); }
-  to { transform: none; }
-}
-@keyframes axiom-tilt {
-  0%, 100% { transform: rotateX(8deg) rotateY(-14deg); }
-  50% { transform: rotateX(-6deg) rotateY(14deg); }
-}
-@keyframes axiom-letter-in {
-  from { opacity: 0.35; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes axiom-scan {
-  0% { transform: translateX(-120%); opacity: 0; }
-  18% { opacity: 1; }
-  100% { transform: translateX(120%); opacity: 0; }
-}
-@keyframes axiom-loader-in {
-  from { opacity: 0.45; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
 }
 @keyframes lift-intro-sheen {
   0% { transform: translateX(-140%) rotate(18deg); opacity: 0; }
@@ -1594,9 +1578,8 @@ html:has(.landing-lift) .glass-atmosphere {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   color: #6a7382;
-  animation: axiom-loader-in 480ms ease both;
 }
 .dark .axiom-loader {
   color: rgba(232, 236, 242, 0.62);
@@ -1607,185 +1590,40 @@ html:has(.landing-lift) .axiom-loader {
 }
 .axiom-loader-compact {
   gap: 0;
-  animation: none;
-}
-.axiom-loader-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 132px;
-  height: 132px;
-  perspective: 520px;
-}
-.axiom-loader-compact .axiom-loader-stage {
-  width: 28px;
-  height: 28px;
-  perspective: none;
-}
-.axiom-loader-halo {
-  position: absolute;
-  inset: 16px;
-  border-radius: 999px;
-  background: radial-gradient(circle, rgba(18, 19, 23, 0.16), transparent 70%);
-  animation: axiom-breathe 2.8s ease-in-out infinite;
-}
-.dark .axiom-loader-halo {
-  background: radial-gradient(circle, rgba(232, 236, 242, 0.22), transparent 70%);
-}
-.landing-lift .axiom-loader-halo,
-html:has(.landing-lift) .axiom-loader-halo {
-  background: radial-gradient(circle, rgba(18, 19, 23, 0.16), transparent 70%);
-}
-.axiom-loader-compact .axiom-loader-halo {
-  inset: 2px;
-}
-.axiom-loader-orbit {
-  position: absolute;
-  inset: 4px;
-  border-radius: 999px;
-  border: 1px solid rgba(18, 19, 23, 0.08);
-  animation: axiom-orbit 2.4s linear infinite;
-}
-.dark .axiom-loader-orbit {
-  border-color: rgba(255, 255, 255, 0.18);
-}
-.landing-lift .axiom-loader-orbit,
-html:has(.landing-lift) .axiom-loader-orbit {
-  border-color: rgba(18, 19, 23, 0.08);
-}
-.axiom-loader-spark {
-  position: absolute;
-  top: -4px;
-  left: 50%;
-  width: 9px;
-  height: 9px;
-  margin-left: -4.5px;
-  border-radius: 999px;
-  background: #121317;
-  box-shadow: 0 0 0 3px rgba(18, 19, 23, 0.08), 0 0 16px rgba(18, 19, 23, 0.28);
-}
-.dark .axiom-loader-spark {
-  background: #f4f6f8;
-  box-shadow: 0 0 0 3px rgba(244, 246, 248, 0.16), 0 0 20px rgba(244, 246, 248, 0.55);
-}
-.axiom-loader-compact .axiom-loader-orbit {
-  inset: 0;
-}
-.axiom-loader-compact .axiom-loader-spark {
-  top: -2px;
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
-  box-shadow: none;
-}
-.axiom-loader-mark-wrap {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border-radius: 16px;
-  transform-style: preserve-3d;
-  box-shadow: 0 18px 36px rgba(9, 11, 16, 0.2);
-  animation: axiom-tilt 4.4s ease-in-out 0.9s infinite;
-}
-.axiom-loader-compact .axiom-loader-mark-wrap {
-  border-radius: 6px;
-  box-shadow: none;
-  animation: none;
-}
-.axiom-loader-draw {
-  position: absolute;
-  inset: 8px;
-  z-index: 2;
-  width: calc(100% - 16px);
-  height: calc(100% - 16px);
-  overflow: visible;
-  pointer-events: none;
-}
-.axiom-loader-draw path {
-  fill: none;
-  stroke: #d7dde6;
-  stroke-width: 9;
-  stroke-linecap: round;
-  stroke-dasharray: 92;
-  stroke-dashoffset: 92;
-  animation: axiom-draw 0.62s ease forwards, axiom-draw-out 0.28s ease 0.72s forwards;
-}
-.axiom-loader-draw path:nth-child(2) {
-  animation-delay: 0.16s, 0.78s;
 }
 .axiom-loader-mark {
   position: relative;
-  z-index: 1;
-  animation: axiom-mark-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
 }
 .axiom-loader-compact .axiom-loader-mark {
-  opacity: 1;
-  animation: none;
+  width: 16px;
+  height: 16px;
 }
-.axiom-loader-sheen {
+.axiom-loader-ring {
   position: absolute;
-  inset: -30% -50%;
-  z-index: 3;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent 40%, rgba(255, 255, 255, 0.48) 50%, transparent 60%);
-  animation: axiom-sheen 2.4s ease-in-out 0.9s infinite;
+  inset: 0;
+  border-radius: 999px;
+  border: 1.5px solid rgba(18, 19, 23, 0.12);
+  border-top-color: #121317;
+  animation: axiom-spin 0.7s linear infinite;
 }
-.axiom-loader-word {
-  display: inline-flex;
-  gap: 0.28em;
-  margin-top: 2px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+.dark .axiom-loader-ring {
+  border-color: rgba(255, 255, 255, 0.16);
+  border-top-color: #f4f6f8;
 }
-.axiom-loader-word i {
-  display: inline-block;
-  font-style: normal;
-  color: #121317;
-  animation: axiom-letter-in 0.42s ease both;
-  animation-delay: calc(var(--i) * 70ms);
+.landing-lift .axiom-loader-ring,
+html:has(.landing-lift) .axiom-loader-ring {
+  border-color: rgba(18, 19, 23, 0.12);
+  border-top-color: #121317;
 }
-.dark .axiom-loader-word i {
-  color: #f4f6f8;
-}
-.landing-lift .axiom-loader-word i,
-html:has(.landing-lift) .axiom-loader-word i {
-  color: #121317;
-}
-.axiom-loader-scan {
-  position: relative;
-  width: 118px;
-  height: 2px;
-  overflow: hidden;
-  background: rgba(18, 19, 23, 0.12);
-}
-.dark .axiom-loader-scan {
-  background: rgba(255, 255, 255, 0.18);
-}
-.landing-lift .axiom-loader-scan,
-html:has(.landing-lift) .axiom-loader-scan {
-  background: rgba(18, 19, 23, 0.1);
-}
-.axiom-loader-scan::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 42%;
-  background: linear-gradient(90deg, transparent, #121317, transparent);
-  animation: axiom-scan 1.5s ease-in-out infinite;
-}
-.dark .axiom-loader-scan::after {
-  background: linear-gradient(90deg, transparent, #f4f6f8, transparent);
-}
-.landing-lift .axiom-loader-scan::after,
-html:has(.landing-lift) .axiom-loader-scan::after {
-  background: linear-gradient(90deg, transparent, #121317, transparent);
+.axiom-loader-compact .axiom-loader-ring {
+  border-width: 1.5px;
 }
 .axiom-loader-label {
-  font-size: 12.5px;
-  letter-spacing: 0.12em;
+  font-size: 13px;
 }
 html.lift-intro-lock,
 html.lift-intro-lock body {
@@ -1940,11 +1778,17 @@ html.lift-intro-lock body::-webkit-scrollbar {
   .tj-metal-shine::after,
   .tj-metal-shine:hover::after,
   .tj-metal-shine:focus-visible::after,
-  .tj-metal-shine:active::after {
+  .tj-metal-shine:active::after,
+  .tj-metal-shine-hover::after,
+  .tj-metal-shine-hover:hover::after,
+  .tj-metal-shine-hover:focus-visible::after,
+  .tj-metal-shine-hover:active::after {
     animation: none;
     opacity: 0;
   }
   .tj-cover-hold { animation: none; }
+  .tj-book-cover,
+  .tj-book-cover:hover { transition: none; transform: none; }
   .quiz-vs, .quiz-combo { animation: none; }
   .quiz-timer { transition: none; }
   .quiz-stage:hover { transform: none; }
@@ -1979,17 +1823,7 @@ html.lift-intro-lock body::-webkit-scrollbar {
   .landing-lift.is-intro-zoom { animation: none; transition: none; transform: none; opacity: 1; }
   .lift-intro { display: none; }
   .tj-load-more .animate-spin { animation: none; }
-  .axiom-loader,
-  .axiom-loader-halo,
-  .axiom-loader-orbit,
-  .axiom-loader-draw,
-  .axiom-loader-mark-wrap,
-  .axiom-loader-mark,
-  .axiom-loader-sheen,
-  .axiom-loader-word i,
-  .axiom-loader-scan::after,
+  .axiom-loader-ring,
   .skeleton,
   .tj-skel { animation: none; }
-  .axiom-loader-mark,
-  .axiom-loader-word i { opacity: 1; filter: none; transform: none; color: inherit; }
 }

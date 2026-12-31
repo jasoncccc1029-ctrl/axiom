@@ -11,7 +11,7 @@ import { Chip, ChipRow, EmptyState, GLASS, LINE, PostSkeleton, StickyHeader, Tab
 import { AxiomLoader } from "@/components/ui/AxiomLoader";
 import { useAuth } from "@/lib/auth";
 import { useI18n } from "@/lib/i18n";
-import { listThreadPosts, SUBJECTS, toggleLike, type CommunityPost } from "@/lib/community";
+import { listThreadPosts, readSessionJson, SUBJECTS, toggleLike, writeSessionJson, type CommunityPost } from "@/lib/community";
 import { Suspense } from "react";
 import { cn } from "@/lib/utils";
 
@@ -46,10 +46,11 @@ function Feed() {
       loadMoreTimer.current = null;
     }
     setLoadingMore(false);
-    setLoading(true);
     setError(null);
     try {
-      setPosts(await listThreadPosts({ ...(tab ? { kind: tab } : {}), ...(board ? { board } : {}) }));
+      const rows = await listThreadPosts({ ...(tab ? { kind: tab } : {}), ...(board ? { board } : {}) });
+      setPosts(rows);
+      if (!tab && !board) writeSessionJson("axiom_feed_v1", rows);
       setVisible(PAGE_SIZE);
     } catch (err) {
       setError(err instanceof Error ? err.message : t("feed.loadFailed"));
@@ -57,6 +58,18 @@ function Feed() {
       setLoading(false);
     }
   }, [tab, board, t]);
+
+  useEffect(() => {
+    if (tab || board) {
+      setLoading(true);
+      return;
+    }
+    const cached = readSessionJson<CommunityPost[]>("axiom_feed_v1");
+    if (cached && cached.length > 0) {
+      setPosts(cached);
+      setLoading(false);
+    }
+  }, [tab, board]);
 
   useEffect(() => {
     void load();

@@ -209,6 +209,7 @@ def decorate_extra(post: CommunityPost, viewer_id: int | None, bookmarked: bool 
         "question_no": getattr(post, "question_no", "") or "",
         "exam_type": getattr(post, "exam_type", "") or "",
         "score": score,
+        "edited_at": _iso(getattr(post, "edited_at", None)),
         "hidden": bool(getattr(post, "hidden", False)),
         "group_id": getattr(post, "group_id", None),
         "bookmarked": bookmarked,
@@ -355,6 +356,7 @@ def update_my_profile(
     db: Session,
     user: User,
     *,
+    name: str | None = None,
     grade: str | None = None,
     city: str | None = None,
     bio: str | None = None,
@@ -364,6 +366,11 @@ def update_my_profile(
     share_progress: bool | None = None,
 ) -> dict:
     profile = ensure_profile(db, user)
+    if name is not None:
+        clean_name = _line(name, limit=40, empty="請填名字")
+        if clean_name.replace(" ", "") in {"匿名", "匿名同學"}:
+            raise HTTPException(status_code=400, detail="這個名字不能使用，請換一個")
+        user.name = clean_name
     if grade is not None:
         profile.grade = _optional_line(grade, limit=20)
     if city is not None:

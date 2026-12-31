@@ -21,9 +21,9 @@ import {
 import { AxiomMark } from "@/components/brand/AxiomMark";
 import { TongjieChromeProvider, useTongjieChrome } from "@/components/tongjie/chrome";
 import { LINE } from "@/components/tongjie/ui";
+import { getCountdown } from "@/lib/cohort";
 import {
   communityStats,
-  getCommunityHome,
   listThreadPosts,
   recommendedPosts,
   SUBJECTS,
@@ -260,8 +260,8 @@ function RightRail() {
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    void getCommunityHome()
-      .then((home) => setExam(home.exam))
+    void getCountdown()
+      .then((stage) => setExam(stage.exam))
       .catch(() => setExam(null));
     void listThreadPosts({})
       .then((rows) => {

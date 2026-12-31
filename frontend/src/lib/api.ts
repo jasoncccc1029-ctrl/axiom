@@ -45,6 +45,10 @@ export function setAuthToken(token: string | null): void {
   else window.localStorage.removeItem(AUTH_TOKEN_KEY);
 }
 
+export function apiHeaders(extra?: HeadersInit): HeadersInit {
+  return accessHeaders(extra);
+}
+
 function accessHeaders(extra?: HeadersInit): HeadersInit {
   const gate =
     process.env.NEXT_PUBLIC_AXIOM_ACCESS_TOKEN ||
@@ -312,13 +316,49 @@ async function parseError(res: Response): Promise<string> {
   }
 }
 
-export async function apiGet<T>(path: string): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
-    cache: "no-store",
-    headers: accessHeaders(),
-  });
-  if (!res.ok) throw new ApiError(await parseError(res), res.status);
-  return res.json() as Promise<T>;
+const getMemory = new Map<string, { at: number; value: unknown }>();
+const getInflight = new Map<string, Promise<unknown>>();
+
+function getCacheKey(path: string): string {
+  return `${getAuthToken()}\n${path}`;
+}
+
+export function invalidateApiCache(prefix = ""): void {
+  for (const key of [...getMemory.keys()]) {
+    if (!prefix || key.includes(prefix)) getMemory.delete(key);
+  }
+}
+
+export async function apiGet<T>(path: string, options?: { freshMs?: number }): Promise<T> {
+  const freshMs = options?.freshMs ?? 0;
+  const key = getCacheKey(path);
+  if (freshMs > 0) {
+    const hit = getMemory.get(key);
+    if (hit && Date.now() - hit.at < freshMs) return hit.value as T;
+    const pending = getInflight.get(key);
+    if (pending) return pending as Promise<T>;
+  }
+
+  const run = (async () => {
+    const res = await fetch(`${API_BASE}${path}`, {
+      cache: "no-store",
+      headers: accessHeaders(),
+    });
+    if (!res.ok) throw new ApiError(await parseError(res), res.status);
+    return res.json() as Promise<T>;
+  })();
+
+  if (freshMs > 0) {
+    getInflight.set(key, run);
+    try {
+      const value = await run;
+      getMemory.set(key, { at: Date.now(), value });
+      return value;
+    } finally {
+      getInflight.delete(key);
+    }
+  }
+  return run;
 }
 
 export async function apiDelete(path: string): Promise<void> {
@@ -327,6 +367,7 @@ export async function apiDelete(path: string): Promise<void> {
     headers: accessHeaders(),
   });
   if (!res.ok) throw new ApiError(await parseError(res), res.status);
+  if (path.startsWith("/api/community")) invalidateApiCache("/api/community");
 }
 
 export async function apiPostJson<T>(path: string, body: unknown): Promise<T> {
@@ -336,6 +377,7 @@ export async function apiPostJson<T>(path: string, body: unknown): Promise<T> {
     body: JSON.stringify(body),
   });
   if (!res.ok) throw new ApiError(await parseError(res), res.status);
+  if (path.startsWith("/api/community")) invalidateApiCache("/api/community");
   return res.json() as Promise<T>;
 }
 
@@ -346,6 +388,7 @@ export async function apiPatchJson<T>(path: string, body: unknown): Promise<T> {
     body: JSON.stringify(body),
   });
   if (!res.ok) throw new ApiError(await parseError(res), res.status);
+  if (path.startsWith("/api/community")) invalidateApiCache("/api/community");
   return res.json() as Promise<T>;
 }
 

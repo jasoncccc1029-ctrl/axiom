@@ -27,6 +27,7 @@ type AuthContextValue = {
   loginWithGoogle: (credential: string) => Promise<void>;
   logout: () => void;
   refresh: () => Promise<void>;
+  renameUser: (name: string) => void;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -88,9 +89,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
   }, []);
 
+  const renameUser = useCallback((name: string) => {
+    setUser((prev) => (prev ? { ...prev, name } : prev));
+  }, []);
+
   const value = useMemo(
-    () => ({ user, loading, login, register, loginWithGoogle, logout, refresh }),
-    [user, loading, login, register, loginWithGoogle, logout, refresh]
+    () => ({ user, loading, login, register, loginWithGoogle, logout, refresh, renameUser }),
+    [user, loading, login, register, loginWithGoogle, logout, refresh, renameUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

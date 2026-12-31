@@ -34,16 +34,17 @@ export function BookCover({
   const patternId = useId().replace(/:/g, "");
   if (cover && !broken) {
     return (
-      <div className={`relative aspect-[3/4] shrink-0 overflow-hidden rounded-[4px] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.22)] ring-1 ring-black/10 dark:bg-neutral-900 ${className}`}>
+      <div className={`tj-book-cover relative aspect-[3/4] h-auto min-h-0 shrink-0 self-start overflow-hidden rounded-[4px] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.22)] ring-1 ring-black/10 dark:bg-neutral-900 ${className}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={cover}
           alt={`${title} 封面`}
-          loading="lazy"
+          width={240}
+          height={320}
           decoding="async"
           draggable={false}
           onError={() => setBroken(true)}
-          className="h-full w-full object-cover"
+          className="block h-full w-full object-contain"
         />
         <span className="pointer-events-none absolute inset-y-0 left-0 w-[5%] bg-gradient-to-r from-black/30 to-transparent" />
       </div>
@@ -51,7 +52,7 @@ export function BookCover({
   }
   return (
     <div
-      className={`relative aspect-[3/4] shrink-0 overflow-hidden rounded-[3px] shadow-[6px_10px_24px_rgba(0,0,0,0.18)] ${className}`}
+      className={`tj-book-cover relative aspect-[3/4] h-auto min-h-0 shrink-0 self-start overflow-hidden rounded-[3px] shadow-[6px_10px_24px_rgba(0,0,0,0.18)] ${className}`}
       style={{ background: face.bg, color: face.fg }}
     >
       <span className="absolute inset-y-0 left-0 w-[7%] bg-black/25" />

@@ -10,6 +10,7 @@ import { VisionResultCard } from "@/components/learning/VisionResultCard";
 import { ErrorState, LoadingBlock, UploadProgress } from "@/components/ui/States";
 import { useToast } from "@/components/ui/Toast";
 import { useI18n } from "@/lib/i18n";
+import { useVisionAvailable } from "@/lib/vision";
 import { VerificationBadge } from "@/components/learning/VerificationBadge";
 import { RichMessage } from "@/components/learning/RichMessage";
 import {
@@ -40,6 +41,7 @@ function mapVisionSubject(raw: string | null | undefined): string | null {
 export default function SolverPage() {
   const { push } = useToast();
   const { t } = useI18n();
+  const visionAvailable = useVisionAvailable();
   const [problem, setProblem] = useState("");
   const [subject, setSubject] = useState("高二數學");
   const [topic, setTopic] = useState<string | null>(null);
@@ -118,13 +120,13 @@ export default function SolverPage() {
         "";
       if (text) {
         setProblem(text);
+        push("題目已從圖片辨識，可直接解題或先修改文字。", "success");
       } else {
         push("已上傳圖片，但未能辨識題目文字，請手動輸入或改拍清楚一點。", "error");
       }
       const mapped = mapVisionSubject(analyzed.analysis.subject);
       if (mapped) setSubject(mapped);
       if (analyzed.analysis.topic) setTopic(analyzed.analysis.topic);
-      push("題目已從圖片辨識，可直接解題或先修改文字。", "success");
     } catch (err) {
       const msg = err instanceof Error ? err.message : "圖片分析失敗";
       setImageError(msg);
@@ -138,7 +140,7 @@ export default function SolverPage() {
   async function handleSolve(e: React.FormEvent) {
     e.preventDefault();
     if (!problem.trim()) {
-      push(previewUrl ? "請等待圖片辨識完成，或手動輸入題目" : "請輸入題目或上傳圖片", "error");
+      push(previewUrl ? "請等待圖片辨識完成，或手動輸入題目" : visionAvailable ? "請輸入題目或上傳圖片" : "請輸入題目", "error");
       return;
     }
     try {
@@ -214,12 +216,14 @@ export default function SolverPage() {
           <div className="block text-sm">
             <div className="mb-1 flex items-center justify-between gap-2">
               <span className="text-xs text-ink-400">{t("solver.problem")}</span>
-              <FileUploader
-                accept="image/jpeg,image/jpg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
-                label={t("solver.upload")}
-                disabled={busy}
-                onSelect={(file) => void handleImageSelect(file)}
-              />
+              {visionAvailable ? (
+                <FileUploader
+                  accept="image/jpeg,image/jpg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                  label={t("solver.upload")}
+                  disabled={busy}
+                  onSelect={(file) => void handleImageSelect(file)}
+                />
+              ) : null}
             </div>
             <textarea
               value={problem}
@@ -288,7 +292,7 @@ export default function SolverPage() {
                       type="button"
                       className="text-xs text-ink-500 hover:text-ink-900 dark:hover:text-ink-100"
                       onClick={() => {
-                        const text = [result.final_answer, result.proposed_solution]
+                        const text = Array.from(new Set([result.final_answer, result.proposed_solution]))
                           .filter(Boolean)
                           .join("\n\n");
                         void navigator.clipboard.writeText(text).then(
@@ -312,9 +316,14 @@ export default function SolverPage() {
                   <div className="mt-2 text-[15px] leading-7 text-ink-900 dark:text-ink-50">
                     <RichMessage content={result.final_answer} />
                   </div>
+                  {result.verification_status === "PARTIALLY_VERIFIED" ? (
+                    <p className="mt-3 text-sm leading-6 text-amber-700 dark:text-amber-200">
+                      {t("solver.mismatch")}
+                    </p>
+                  ) : null}
                 </div>
               </section>
-              {result.proposed_solution ? (
+              {result.proposed_solution && result.proposed_solution !== result.final_answer ? (
                 <section className="panel p-5 sm:p-6">
                   <p className="text-[12px] text-ink-400">
                     {t("solver.process")}

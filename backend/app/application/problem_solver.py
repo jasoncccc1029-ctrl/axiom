@@ -14,6 +14,11 @@ from sqlalchemy.orm import Session
 from app.agent.context import ContextBuilder
 from app.agent.schemas import VerificationStatus
 from app.agent.verifier import Verifier
+from app.application.solution_check import (
+    check_solution,
+    extract_final_answer,
+    tidy_solution,
+)
 from app.application.student_learning_state import StudentLearningStateService
 from app.application.student_model import StudentModelService
 from app.application.subject_aliases import (
@@ -138,6 +143,50 @@ class ProblemSolverService:
             request.problem, subject=subject, context=context
         )
         proposed_answer = str(proposal.get("answer") or "")
+
+        structured = any(
+            (request.operation, request.expression, request.variable, request.matrix, request.values)
+        )
+        if not structured:
+            full_text = str(proposal.get("full_text") or proposed_answer)
+            check = check_solution(request.problem, full_text, subject)
+            solution = tidy_solution(full_text)
+            if check is None:
+                return ProblemSolveResponse(
+                    problem=request.problem,
+                    proposed_solution=solution,
+                    tool="none",
+                    tool_result={},
+                    final_answer=extract_final_answer(solution),
+                    verification_status=VerificationStatus.NOT_VERIFIABLE,
+                    provider=self.provider.name,
+                    model=self.provider.model,
+                    subject=subject,
+                    topic=topic,
+                    personalized=personalized,
+                )
+            return ProblemSolveResponse(
+                problem=request.problem,
+                proposed_solution=solution,
+                tool="math",
+                tool_result={
+                    "operation": check.operation,
+                    "result": check.result,
+                    "verified": check.matches,
+                    "engine": "sympy",
+                },
+                final_answer=check.display,
+                verification_status=(
+                    VerificationStatus.VERIFIED
+                    if check.matches
+                    else VerificationStatus.PARTIALLY_VERIFIED
+                ),
+                provider=self.provider.name,
+                model=self.provider.model,
+                subject=subject,
+                topic=topic,
+                personalized=personalized,
+            )
 
         use_python = (subject or "").lower() in {
             "python",

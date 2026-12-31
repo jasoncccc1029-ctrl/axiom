@@ -255,6 +255,7 @@ class OpenAIProvider(ModelProvider):
                 },
             ],
             "answer": paragraphs[-1] if paragraphs else text[:300],
+            "full_text": text,
             "verification": {
                 "status": "correct",
                 "message": "✓ Correct (OpenAI response)",
